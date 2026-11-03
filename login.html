@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso clientes: monitoreo de temperatura | Refrigeración RZ</title>
+  <meta name="description" content="Portal de clientes de Refrigeración RZ: monitorea la temperatura de tus congeladores y cámaras frías en San José, Cartago y Heredia.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B2A4A">
+
+  <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= ENCABEZADO (igual al sitio público) ================= -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48">
+        <span class="brand__text">
+          <span class="brand__name">Refrigeración RZ</span>
+          <span class="brand__tag">Residencial y comercial</span>
+        </span>
+      </a>
+      <nav aria-label="Principal">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div class="site-nav" id="site-nav">
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a class="nav-client" href="login.html" aria-current="page"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a></li>
+          </ul>
+          <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Agendar diagnóstico
+          </a>
+        </div>
+      </nav>
+      <a class="btn btn--primary nav-cta" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Agendar diagnóstico
+      </a>
+    </div>
+  </header>
+
+  <p class="aviso-file" data-aviso-file hidden>
+    El portal necesita abrirse desde un servidor: en VS Code haz clic derecho sobre login.html y elige «Open with Live Server».
+  </p>
+
+  <main id="main">
+    <div class="container login-layout">
+
+      <!-- ================= FORMULARIO DE ACCESO ================= -->
+      <div class="grid" style="gap:1.25rem">
+        <section class="card login-card" aria-labelledby="login-titulo">
+          <p class="eyebrow">Portal de clientes</p>
+          <h1 id="login-titulo">Entra a tu monitoreo</h1>
+          <p class="lead" style="font-size:1rem">Revisa la temperatura de tus congeladores y cámaras frías desde el celular.</p>
+
+          <form class="form" id="login-form" novalidate>
+            <div class="field">
+              <label for="correo">Correo</label>
+              <input id="correo" name="correo" type="email" autocomplete="username" required
+                     aria-describedby="correo-error" inputmode="email">
+              <p class="error" id="correo-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="clave">Contraseña</label>
+              <input id="clave" name="clave" type="password" autocomplete="current-password" required
+                     aria-describedby="clave-error">
+              <p class="error" id="clave-error" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Entrar
+            </button>
+            <button type="button" class="link-boton" id="olvido">¿Olvidaste tu contraseña?</button>
+            <p class="form-status" id="login-estado" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="login-demo" data-solo-demo hidden aria-labelledby="demo-titulo">
+          <h2 id="demo-titulo">¿Quieres ver cómo funciona?</h2>
+          <p>Entra al demo de <strong>Carnicería Demo</strong>, con 3 equipos y 30 días de datos simulados. No necesitas contraseña.</p>
+          <button type="button" class="btn btn--outline" id="entrar-demo">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Entrar al demo
+          </button>
+        </section>
+      </div>
+
+      <!-- ================= INFORMACIÓN ================= -->
+      <aside class="login-info" aria-labelledby="info-titulo">
+        <div class="card">
+          <h2 id="info-titulo" style="font-size:1.25rem">¿Cómo obtengo una cuenta?</h2>
+          <p>El acceso lo crea Refrigeración RZ al instalar el servicio de monitoreo en tu comercio. Por eso aquí no hay registro.</p>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-thermo"></use></svg> Un sensor en cada congelador o cámara fría reporta la temperatura cada 5 minutos.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg> Si la temperatura sube y se mantiene, recibes una alarma.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-wifioff"></use></svg> Si el sensor deja de reportar (corte de luz o de internet), también te avisamos.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Te ayuda a llevar tu registro diario de temperaturas.</li>
+          </ul>
+          <p style="margin-top:1.25rem"><strong>¿Te interesa el monitoreo?</strong> Escríbenos por WhatsApp y te contamos cómo funciona.</p>
+          <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20me%20interesa%20el%20monitoreo%20de%20temperatura%20para%20mi%20comercio." target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escribir por WhatsApp
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER (igual al sitio público) ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48" loading="lazy">
+            <span class="brand__text">
+              <span class="brand__name">Refrigeración RZ</span>
+              <span class="brand__tag">Residencial y comercial</span>
+            </span>
+          </a>
+          <p>Técnico en refrigeración a domicilio para hogares y comercios en San José, Cartago y Heredia. Más de 40 años de experiencia.</p>
+          <a class="social" href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Refrigeración RZ en Facebook">
+            <svg class="icon" aria-hidden="true"><use href="#i-facebook"></use></svg>
+          </a>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="footer-list">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> <a href="https://wa.me/50671738080" target="_blank" rel="noopener">WhatsApp 7173-8080</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"></use></svg> <a href="tel:+50671738080">+506 7173-8080</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> <a href="mailto:refrigeracionrz.cr@gmail.com">refrigeracionrz.cr@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Horario</h2>
+          <ul class="footer-list">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg> <span>Lunes a sábado<br>6:00 a. m. – 8:00 p. m.</span></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg> <span>Domingos<br>7:00 a. m. – 7:00 p. m.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Zonas</h2>
+          <ul class="footer-list">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> Cartago</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> Heredia</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+  </a>
+  <nav class="mobile-bar" aria-label="Contacto rápido">
+    <a class="btn btn--wa" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp
+    </a>
+    <a class="btn btn--call" href="tel:+50671738080">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Llamar
+    </a>
+  </nav>
+
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/portal/pages/login.js"></script>
+</body>
+</html>

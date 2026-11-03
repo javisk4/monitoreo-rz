@@ -1,0 +1,186 @@
+/* =========================================================
+   Refrigeración RZ — Utilidades de interfaz del portal
+   Encabezado, contador de alarmas, avisos, estados y panel demo.
+   ========================================================= */
+
+import { requireSession, cerrarSesion } from "./auth.js";
+import { getConfig } from "./data.js";
+import { PERFILES, TIPOS } from "./rules.js";
+import { formatTemp } from "./format.js";
+import {
+  registrarNotificador, notificadorConsola, crearNotificadorPantalla,
+  notificarNuevas, sonidoActivado, activarSonido, pitar
+} from "./notify.js";
+
+/** Escapa texto para insertarlo en HTML. */
+export function esc(texto) {
+  return String(texto ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/** Ícono del sprite de main.js. */
+export function icono(nombre, clase = "") {
+  return '<svg class="icon ' + clase + '" aria-hidden="true"><use href="#i-' + nombre + '"></use></svg>';
+}
+
+/** "Refrigeración · Res, cerdo, vísceras y embutidos" */
+export function descripcionEquipo(equipo) {
+  const perfil = PERFILES[equipo.perfil];
+  return TIPOS[equipo.tipo] + (perfil && equipo.tipo === "refrigeracion" ? " · " + perfil.nombre : "");
+}
+
+/** Chips de meta y umbral, con estilos distintos. */
+export function limitesHTML(equipo) {
+  return (
+    '<span class="limite limite--meta">' + icono("check", "icon--sm") + "Meta ≤ " + formatTemp(equipo.meta) + "</span>" +
+    '<span class="limite limite--umbral">' + icono("bell", "icon--sm") + "Alarma &gt; " + formatTemp(equipo.umbral_alarma) + "</span>"
+  );
+}
+
+/** Estado con ícono + texto (nunca solo color). */
+export function estadoHTML(estado, detalle = "") {
+  const mapa = {
+    ok: { clase: "ok", icono: "check", texto: "OK" },
+    alerta: { clase: "alerta", icono: "alert", texto: "Alerta: temperatura alta" },
+    sin_datos: { clase: "sin-datos", icono: "wifioff", texto: "Sin datos" }
+  };
+  const e = mapa[estado];
+  // El detalle va en su propia línea, fuera de la píldora, para que no se parta en móvil
+  const texto = detalle.replace(/^\s*·\s*/, "");
+  return '<span class="estado estado--' + e.clase + '">' + icono(e.icono, "icon--sm") + e.texto + "</span>" +
+    (texto ? '<span class="estado__detalle">' + esc(texto.charAt(0).toUpperCase() + texto.slice(1)) + "</span>" : "");
+}
+
+/** Etiqueta del estado de una alarma. */
+export function estadoAlarmaHTML(estado) {
+  const mapa = {
+    activa: { icono: "alert", texto: "Activa" },
+    reconocida: { icono: "check", texto: "Revisada" },
+    resuelta: { icono: "shield", texto: "Resuelta" }
+  };
+  const e = mapa[estado];
+  return '<span class="alarma-estado alarma-estado--' + estado + '">' + icono(e.icono, "icon--sm") + e.texto + "</span>";
+}
+
+export function tipoAlarmaTexto(tipo) {
+  return tipo === "sin_datos" ? "Sin datos" : "Temperatura alta";
+}
+
+/**
+ * Envuelve la función que dibuja la página: nunca corre dos veces a la vez
+ * y, si llega una actualización a medio dibujo, vuelve a dibujar al final.
+ */
+export function crearRepintado(dibujar) {
+  let corriendo = false;
+  let pendiente = false;
+  return async function repintar() {
+    if (corriendo) {
+      pendiente = true;
+      return;
+    }
+    corriendo = true;
+    try {
+      await dibujar();
+    } catch (e) {
+      console.error(e);
+      aviso("No pudimos actualizar los datos. Reintentamos en un momento.", "info");
+    } finally {
+      corriendo = false;
+      if (pendiente) {
+        pendiente = false;
+        repintar();
+      }
+    }
+  };
+}
+
+/* ---------- Avisos en pantalla ---------- */
+export function aviso(texto, tipo = "info") {
+  const zona = document.getElementById("avisos");
+  if (!zona) return;
+  const el = document.createElement("div");
+  el.className = "aviso aviso--" + tipo;
+  el.setAttribute("role", tipo === "alarma" ? "alert" : "status");
+  el.innerHTML = icono(tipo === "alarma" ? "alert" : "check") + "<p></p>" +
+    '<button type="button" class="aviso__cerrar" aria-label="Cerrar aviso">' + icono("close", "icon--sm") + "</button>";
+  el.querySelector("p").textContent = texto;
+  el.querySelector("button").addEventListener("click", () => el.remove());
+  zona.appendChild(el);
+  setTimeout(() => el.remove(), tipo === "alarma" ? 15000 : 5000);
+}
+
+/* ---------- Arranque común de cada página protegida ---------- */
+export async function iniciarPortal() {
+  const { datos, sesion } = await requireSession();
+  const config = await getConfig();
+
+  document.querySelectorAll("[data-logout]").forEach((b) => b.addEventListener("click", cerrarSesion));
+  document.querySelectorAll("[data-usuario]").forEach((el) => { el.textContent = sesion.email; });
+  if (datos.modo === "demo") document.querySelectorAll("[data-demo-strip]").forEach((el) => { el.hidden = false; });
+
+  const [comercio, equipos] = await Promise.all([datos.getComercio(), datos.listEquipos()]);
+  document.querySelectorAll("[data-comercio]").forEach((el) => { el.textContent = comercio.nombre; });
+
+  registrarNotificador(notificadorConsola);
+  registrarNotificador(crearNotificadorPantalla(aviso));
+
+  document.body.classList.remove("portal-cargando");
+  return {
+    datos,
+    sesion,
+    config,
+    comercio,
+    equipos,
+    equiposPorId: new Map(equipos.map((e) => [e.id, e]))
+  };
+}
+
+/** Actualiza el contador del menú y avisa las alarmas activas nuevas. */
+export async function revisarAlarmas(ctx, alarmas) {
+  const activas = alarmas.filter((a) => a.estado === "activa").length;
+  document.querySelectorAll("[data-alarmas-badge]").forEach((el) => {
+    el.textContent = activas;
+    el.hidden = activas === 0;
+    el.setAttribute("aria-label", activas + (activas === 1 ? " alarma activa" : " alarmas activas"));
+  });
+  await notificarNuevas(alarmas, ctx.equiposPorId, ctx.comercio);
+}
+
+/* ---------- Botón de sonido ---------- */
+export function montarBotonSonido(boton, porDefecto) {
+  if (!boton) return;
+  const pintar = () => {
+    const activo = sonidoActivado(porDefecto);
+    boton.setAttribute("aria-pressed", String(activo));
+    boton.innerHTML = icono(activo ? "sound" : "mute") + (activo ? "Sonido activado" : "Sonido apagado");
+  };
+  boton.addEventListener("click", () => {
+    const activo = !sonidoActivado(porDefecto);
+    activarSonido(activo);
+    if (activo) pitar(); // el toque del usuario habilita el audio en el navegador
+    pintar();
+  });
+  pintar();
+}
+
+/* ---------- Panel "Simular" (solo modo demo) ---------- */
+export function montarPanelDemo(contenedor, datos) {
+  if (!contenedor || datos.modo !== "demo" || !datos.simulacion) return;
+  contenedor.hidden = false;
+  const acciones = {
+    corte: () => {
+      datos.simulacion.cortarSenal();
+      aviso("Simulado: el nodo del Congelador 1 dejó de reportar hace 20 min.");
+    },
+    puerta: () => {
+      datos.simulacion.abrirPuerta();
+      aviso("Simulado: la puerta de la vitrina quedó abierta 10 min. Es un pico corto: no dispara alarma.");
+    },
+    restablecer: () => {
+      datos.simulacion.restablecer();
+      aviso("El demo volvió al escenario inicial.");
+    }
+  };
+  contenedor.querySelectorAll("[data-simular]").forEach((b) => {
+    b.addEventListener("click", () => acciones[b.dataset.simular]());
+  });
+}

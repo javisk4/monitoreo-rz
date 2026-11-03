@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pruebas de reglas | Refrigeración RZ</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; color: #263043; background: #fff; }
+    h1 { color: #1b2a4a; }
+    li { padding: .4rem 0; border-bottom: 1px solid #eceff4; list-style: none; }
+    .ok { color: #1f7a4d; }
+    .fallo { color: #a33a2b; }
+    small { display: block; margin-left: 1.6rem; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas de <code>js/portal/rules.js</code></h1>
+  <p id="resumen" role="status">Ejecutando…</p>
+  <ul id="lista"></ul>
+
+  <script type="module">
+    import { correr } from "./rules.test.js";
+
+    const resultados = correr();
+    const lista = document.getElementById("lista");
+    for (const r of resultados) {
+      const li = document.createElement("li");
+      li.className = r.ok ? "ok" : "fallo";
+      li.textContent = (r.ok ? "✔ " : "✘ ") + r.nombre;
+      if (!r.ok) {
+        const detalle = document.createElement("small");
+        detalle.textContent = r.error;
+        li.appendChild(detalle);
+      }
+      lista.appendChild(li);
+    }
+    const fallidas = resultados.filter((r) => !r.ok).length;
+    const resumen = document.getElementById("resumen");
+    resumen.textContent = (resultados.length - fallidas) + " de " + resultados.length + " pruebas pasaron.";
+    resumen.className = fallidas ? "fallo" : "ok";
+    document.body.dataset.resultado = fallidas ? "fallo" : "ok";
+  </script>
+</body>
+</html>

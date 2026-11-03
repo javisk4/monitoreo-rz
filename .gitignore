@@ -1,0 +1,16 @@
+# Configuración local con claves del proyecto (usar js/config.example.js como base)
+js/config.js
+
+# Respaldos comprimidos locales
+_respaldo/
+
+# Supabase CLI y variables de entorno
+supabase/.temp/
+supabase/.branches/
+.env
+.env.*
+
+# Node / sistema
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+  "name": "refrigeracion-rz",
+  "private": true,
+  "type": "module",
+  "description": "Sitio y portal de clientes de Refrigeración RZ (HTML/CSS/JS sin frameworks).",
+  "scripts": {
+    "test": "node tests/run-node.js"
+  }
+}

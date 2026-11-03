@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle del equipo | Portal Refrigeración RZ</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B2A4A">
+  <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="portal portal-cargando">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= ENCABEZADO DEL PORTAL ================= -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="portal.html">
+        <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48">
+        <span class="brand__text">
+          <span class="brand__name">Refrigeración RZ</span>
+          <span class="brand__tag">Portal de clientes</span>
+        </span>
+      </a>
+      <nav aria-label="Portal">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div class="site-nav" id="site-nav">
+          <ul>
+            <li><a href="portal.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Panel</a></li>
+            <li><a href="alarmas.html"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg> Alarmas <span class="contador" data-alarmas-badge hidden></span></a></li>
+            <li><a href="bitacora.html"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Bitácora</a></li>
+          </ul>
+          <div class="portal-cuenta">
+            <span class="portal-cuenta__usuario" data-usuario></span>
+            <button type="button" class="portal-salir" data-logout>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-logout"></use></svg> Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="demo-strip" data-demo-strip hidden>
+    <div class="container">
+      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>
+      <span><strong>Modo demo:</strong> datos simulados.</span>
+      <a href="portal.html#simular">Simular eventos</a>
+    </div>
+  </div>
+  <p class="aviso-file" data-aviso-file hidden>
+    El portal necesita abrirse desde un servidor: en VS Code haz clic derecho sobre portal.html y elige «Open with Live Server».
+  </p>
+
+  <main id="main" aria-busy="true" data-contenido>
+    <section class="equipo-cabecera" data-cabecera>
+      <div class="container">
+        <a class="volver" href="portal.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg> Volver al panel</a>
+        <h1 data-nombre>Cargando…</h1>
+        <p class="equipo-cabecera__desc" data-descripcion></p>
+        <p class="limites" data-limites></p>
+        <div class="equipo-cabecera__actual">
+          <p class="equipo-cabecera__temp"><span class="sr-only">Temperatura actual: </span><span data-temp-actual>—</span></p>
+          <p data-estado style="margin:0"></p>
+          <p class="equipo-cabecera__ultimo" data-ultimo></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container portal-contenido">
+      <section class="panel" aria-labelledby="grafica-titulo">
+        <div class="panel-cabecera">
+          <h2 id="grafica-titulo">Temperatura</h2>
+          <div class="rango-selector" role="group" aria-label="Rango de la gráfica">
+            <button type="button" data-rango="24h" aria-pressed="true">24 h</button>
+            <button type="button" data-rango="7d" aria-pressed="false">7 días</button>
+            <button type="button" data-rango="30d" aria-pressed="false">30 días</button>
+          </div>
+        </div>
+        <div class="grafica-caja">
+          <canvas id="grafica" role="img" aria-label="Gráfica de temperatura"></canvas>
+        </div>
+        <ul class="leyenda" aria-label="Leyenda de la gráfica">
+          <li><span class="muestra" aria-hidden="true"></span> Temperatura</li>
+          <li><span class="muestra muestra--meta" aria-hidden="true"></span> Meta</li>
+          <li><span class="muestra muestra--umbral" aria-hidden="true"></span> Umbral de alarma</li>
+          <li><span class="muestra muestra--banda" aria-hidden="true"></span> Rango permitido</li>
+        </ul>
+      </section>
+
+      <div class="equipo-layout">
+        <div class="grid" style="gap:1.25rem">
+          <section class="panel" aria-labelledby="stats-titulo">
+            <h2 id="stats-titulo">Estadísticas</h2>
+            <dl class="stats" data-stats></dl>
+            <p class="stats-rango" data-stats-rango></p>
+          </section>
+
+          <section class="panel" aria-labelledby="eventos-titulo">
+            <h2 id="eventos-titulo">Eventos y alarmas</h2>
+            <div data-eventos></div>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="param-titulo">
+          <h2 id="param-titulo">Configuración del equipo</h2>
+          <dl class="parametros" data-parametros></dl>
+          <p class="stats-rango">¿Necesitas ajustar estos valores? Escríbenos y lo configuramos contigo.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PIE DEL PORTAL ================= -->
+  <footer class="site-footer portal-footer">
+    <div class="container">
+      <p>¿Necesitas ayuda con tu monitoreo? <a href="https://wa.me/50671738080?text=Hola%2C%20necesito%20ayuda%20con%20el%20portal%20de%20monitoreo." target="_blank" rel="noopener">WhatsApp 7173-8080</a> · <a href="mailto:refrigeracionrz.cr@gmail.com">refrigeracionrz.cr@gmail.com</a></p>
+      <p class="footer-bottom">© <span data-year>2026</span> Refrigeración RZ · <a href="index.html">Ir al sitio</a></p>
+    </div>
+  </footer>
+  <div class="avisos" id="avisos"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/portal/pages/equipo.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+/* =========================================================
+   Refrigeración RZ — Proveedor de datos con SUPABASE
+   Misma interfaz que demo-data.js (ver data.js).
+
+   Seguridad: usa solo la anon key. Lo que cada usuario puede ver lo
+   decide Row Level Security en la base (supabase/schema.sql).
+   Las alarmas las crea el servidor (Edge Function evaluar-alarmas,
+   programada con pg_cron); el navegador solo las lee y las reconoce.
+
+   ESTADO: preparado, pero no probado contra un proyecto real.
+   ========================================================= */
+
+import { resumenDiario } from "./stats.js";
+import { claveDiaCR, inicioDiaCR } from "./format.js";
+
+// Versión fija de supabase-js (ESM desde jsDelivr)
+const SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+const PAGINA = 1000;        // PostgREST devuelve hasta 1000 filas por consulta
+const DIA = 24 * 60 * 60 * 1000;
+const RETENCION_DIAS = 30;  // lecturas crudas disponibles
+
+const iso = (ms) => new Date(ms).toISOString();
+
+function mapAlarma(f) {
+  return {
+    id: f.id,
+    equipo_id: f.equipo_id,
+    tipo: f.tipo,
+    inicio: Date.parse(f.inicio),
+    fin: f.fin ? Date.parse(f.fin) : null,
+    valorMax: f.valor_max === null ? null : Number(f.valor_max),
+    estado: f.estado,
+    revisada_por: f.revisada_por,
+    revisada_en: f.revisada_en ? Date.parse(f.revisada_en) : null
+  };
+}
+
+function mapEquipo(f) {
+  return {
+    ...f,
+    umbral_alarma: Number(f.umbral_alarma),
+    meta: Number(f.meta),
+    min_persistencia: Number(f.min_persistencia),
+    min_sin_datos: Number(f.min_sin_datos)
+  };
+}
+
+function mensajeError(error) {
+  if (/invalid login credentials/i.test(error.message)) return "Correo o contraseña incorrectos.";
+  if (/email not confirmed/i.test(error.message)) return "Tu cuenta todavía no está confirmada. Revisa tu correo.";
+  return "No pudimos completar la operación. Intenta de nuevo en un momento.";
+}
+
+export async function crearProveedorSupabase(config) {
+  const { createClient } = await import(SUPABASE_JS);
+  const sb = createClient(config.supabaseUrl, config.supabaseAnonKey);
+
+  async function verificar(respuesta) {
+    if (respuesta.error) {
+      console.error(respuesta.error);
+      throw new Error(mensajeError(respuesta.error));
+    }
+    return respuesta.data;
+  }
+
+  return {
+    modo: "supabase",
+
+    async getSession() {
+      const { data } = await sb.auth.getSession();
+      const s = data.session;
+      return s ? { email: s.user.email, userId: s.user.id, demo: false } : null;
+    },
+
+    async signIn(email, password) {
+      await verificar(await sb.auth.signInWithPassword({ email, password }));
+      return this.getSession();
+    },
+
+    async signInDemo() {
+      throw new Error("El demo no está disponible en este modo.");
+    },
+
+    async signOut() {
+      await sb.auth.signOut();
+    },
+
+    async resetPassword(email) {
+      await verificar(await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: new URL("login.html", location.href).href
+      }));
+      return { demo: false };
+    },
+
+    async getComercio() {
+      const sesion = await this.getSession();
+      // Un usuario normalmente pertenece a un comercio; si tiene varios, se usa el primero.
+      const fila = await verificar(await sb
+        .from("usuarios_comercio")
+        .select("rol, comercio:comercios(id, nombre, tipo, provincia, telefono_contacto)")
+        .eq("user_id", sesion.userId)
+        .limit(1)
+        .maybeSingle());
+      if (!fila) throw new Error("Tu usuario no tiene un comercio asignado. Escríbenos por WhatsApp.");
+      return { ...fila.comercio, rol: fila.rol };
+    },
+
+    async listEquipos() {
+      const filas = await verificar(await sb
+        .from("equipos").select("*").eq("activo", true).order("nombre"));
+      return filas.map(mapEquipo);
+    },
+
+    async getLecturas(equipoId, desde, hasta = Date.now()) {
+      const filas = [];
+      for (let desdeFila = 0; ; desdeFila += PAGINA) {
+        const pagina = await verificar(await sb
+          .from("lecturas")
+          .select("registrado_en, temperatura_c")
+          .eq("equipo_id", equipoId)
+          .gte("registrado_en", iso(desde))
+          .lte("registrado_en", iso(hasta))
+          .order("registrado_en", { ascending: true })
+          .range(desdeFila, desdeFila + PAGINA - 1));
+        filas.push(...pagina);
+        if (pagina.length < PAGINA) break;
+      }
+      return filas.map((f) => ({ t: Date.parse(f.registrado_en), temp: Number(f.temperatura_c) }));
+    },
+
+    async listAlarmas({ equipoId = null, estados = null, desde = null } = {}) {
+      let q = sb.from("alarmas").select("*").order("inicio", { ascending: false });
+      if (equipoId) q = q.eq("equipo_id", equipoId);
+      if (estados) q = q.in("estado", estados);
+      if (desde) q = q.or("fin.is.null,inicio.gte." + iso(desde));
+      return (await verificar(await q)).map(mapAlarma);
+    },
+
+    async reconocerAlarma(alarmaId) {
+      // Función SQL security definer: solo cambia el estado de una alarma
+      // activa de un equipo del propio comercio.
+      await verificar(await sb.rpc("reconocer_alarma", { p_alarma_id: alarmaId }));
+    },
+
+    async getBitacora(equipoId, desde, hasta = Date.now()) {
+      const equipo = mapEquipo(await verificar(await sb.from("equipos").select("*").eq("id", equipoId).single()));
+      const limiteCrudas = inicioDiaCR(Date.now() - RETENCION_DIAS * DIA);
+      const filas = [];
+
+      // Días anteriores a la retención: resumen guardado en bitacora_diaria
+      if (desde < limiteCrudas) {
+        const guardadas = await verificar(await sb
+          .from("bitacora_diaria").select("*")
+          .eq("equipo_id", equipoId)
+          .gte("fecha", claveDiaCR(desde))
+          .lt("fecha", claveDiaCR(limiteCrudas))
+          .order("fecha"));
+        filas.push(...guardadas.map((f) => ({
+          fecha: f.fecha,
+          inicio: inicioDiaCR(Date.parse(f.fecha + "T12:00:00-06:00")),
+          n: f.n_lecturas,
+          min: f.temp_min === null ? null : Number(f.temp_min),
+          max: f.temp_max === null ? null : Number(f.temp_max),
+          prom: f.temp_prom === null ? null : Number(f.temp_prom),
+          referencias: [
+            { etiqueta: "7:00", temp: f.lectura_0700 === null ? null : Number(f.lectura_0700) },
+            { etiqueta: "12:00", temp: f.lectura_1200 === null ? null : Number(f.lectura_1200) },
+            { etiqueta: "17:00", temp: f.lectura_1700 === null ? null : Number(f.lectura_1700) }
+          ],
+          minutosFuera: f.minutos_fuera,
+          alarmas: [],
+          observaciones: f.observaciones
+        })));
+      }
+
+      // Días recientes: se calculan con las lecturas crudas
+      const desdeCrudas = Math.max(desde, limiteCrudas);
+      const lecturas = await this.getLecturas(equipoId, desdeCrudas, hasta);
+      const alarmas = await this.listAlarmas({ equipoId, desde: desdeCrudas });
+      filas.push(...resumenDiario(lecturas, equipo, alarmas, desdeCrudas, hasta));
+      return filas;
+    },
+
+    subscribe({ onLectura, onAlarma } = {}) {
+      const canal = sb.channel("rz-portal")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "lecturas" }, (p) => {
+          if (onLectura) onLectura({ equipo_id: p.new.equipo_id, t: Date.parse(p.new.registrado_en), temp: Number(p.new.temperatura_c) });
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "alarmas" }, () => {
+          if (onAlarma) onAlarma();
+        })
+        .subscribe();
+
+      // El silencio no genera eventos: se refresca la vista cada minuto para
+      // que "Sin datos" y "hace X min" se actualicen aunque no llegue nada.
+      const temporizador = setInterval(() => { if (onLectura) onLectura(null); }, 60 * 1000);
+
+      return () => {
+        clearInterval(temporizador);
+        sb.removeChannel(canal);
+      };
+    }
+  };
+}

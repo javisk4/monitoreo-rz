@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alarmas | Portal Refrigeración RZ</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B2A4A">
+  <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="portal portal-cargando">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= ENCABEZADO DEL PORTAL ================= -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="portal.html">
+        <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48">
+        <span class="brand__text">
+          <span class="brand__name">Refrigeración RZ</span>
+          <span class="brand__tag">Portal de clientes</span>
+        </span>
+      </a>
+      <nav aria-label="Portal">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div class="site-nav" id="site-nav">
+          <ul>
+            <li><a href="portal.html"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Panel</a></li>
+            <li><a href="alarmas.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg> Alarmas <span class="contador" data-alarmas-badge hidden></span></a></li>
+            <li><a href="bitacora.html"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Bitácora</a></li>
+          </ul>
+          <div class="portal-cuenta">
+            <span class="portal-cuenta__usuario" data-usuario></span>
+            <button type="button" class="portal-salir" data-logout>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-logout"></use></svg> Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="demo-strip" data-demo-strip hidden>
+    <div class="container">
+      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>
+      <span><strong>Modo demo:</strong> datos simulados.</span>
+      <a href="portal.html#simular">Simular eventos</a>
+    </div>
+  </div>
+  <p class="aviso-file" data-aviso-file hidden>
+    El portal necesita abrirse desde un servidor: en VS Code haz clic derecho sobre portal.html y elige «Open with Live Server».
+  </p>
+
+  <main id="main" aria-busy="true">
+    <section class="portal-top">
+      <div class="container">
+        <p class="eyebrow" data-comercio>Cargando…</p>
+        <h1>Alarmas</h1>
+        <p style="margin:0;max-width:40rem">Cuando marcas una alarma como revisada, deja de avisar, pero queda guardada en el historial.</p>
+      </div>
+    </section>
+
+    <div class="container portal-contenido">
+      <div class="filtros">
+        <div class="field">
+          <label for="filtro-equipo">Equipo</label>
+          <select id="filtro-equipo">
+            <option value="">Todos los equipos</option>
+          </select>
+        </div>
+      </div>
+
+      <section aria-labelledby="abiertas-titulo">
+        <h2 id="abiertas-titulo" class="seccion-titulo">En curso <span class="contador" data-n-abiertas>0</span></h2>
+        <div data-abiertas></div>
+      </section>
+
+      <section aria-labelledby="historial-titulo">
+        <h2 id="historial-titulo" class="seccion-titulo">Historial (últimos 30 días) <span class="contador" data-n-historial>0</span></h2>
+        <div data-historial></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= PIE DEL PORTAL ================= -->
+  <footer class="site-footer portal-footer">
+    <div class="container">
+      <p>¿Necesitas ayuda con tu monitoreo? <a href="https://wa.me/50671738080?text=Hola%2C%20necesito%20ayuda%20con%20el%20portal%20de%20monitoreo." target="_blank" rel="noopener">WhatsApp 7173-8080</a> · <a href="mailto:refrigeracionrz.cr@gmail.com">refrigeracionrz.cr@gmail.com</a></p>
+      <p class="footer-bottom">© <span data-year>2026</span> Refrigeración RZ · <a href="index.html">Ir al sitio</a></p>
+    </div>
+  </footer>
+  <div class="avisos" id="avisos"></div>
+
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/portal/pages/alarmas.js"></script>
+</body>
+</html>
