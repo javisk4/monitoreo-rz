@@ -1,7 +1,7 @@
 /* =========================================================
    Refrigeración RZ — Proveedor de datos del MODO DEMO
    Genera en el navegador 30 días de lecturas cada 5 minutos para
-   "Carnicería Demo". Implementa la misma interfaz que
+   "Carnicería Puriscaleña" (2 congeladores). Implementa la misma interfaz que
    data-supabase.js (ver data.js).
 
    Las lecturas son DETERMINISTAS: cada valor sale de su franja de
@@ -11,16 +11,16 @@
    reinicia con "Restablecer demo".
 
    NOTA: en producción la detección de alarmas (incluida "sin datos")
-   corre en el servidor cada 5 min. Aquí se simula en el navegador
+   corre en el servidor cada pocos minutos. Aquí se simula en el navegador
    con las mismas funciones de rules.js.
    ========================================================= */
 
-import { detectarAlarmas, estadoAlarma } from "./rules.js";
+import { detectarAlarmas, estadoAlarma, INTERVALO_LECTURA_MIN, VALORES_POR_DEFECTO } from "./rules.js";
 import { inicioDiaCR, horaDelDiaCR } from "./format.js";
 import { resumenDiario } from "./stats.js";
 
 const MIN = 60 * 1000;
-const PASO = 5 * MIN;
+const PASO = INTERVALO_LECTURA_MIN * MIN; // una lectura cada 5 min
 const HORA = 60 * MIN;
 const DIA = 24 * HORA;
 const DIAS_HISTORIAL = 30;
@@ -36,8 +36,8 @@ const CLAVES = {
 };
 
 const COMERCIO = {
-  id: "demo-carniceria",
-  nombre: "Carnicería Demo",
+  id: "demo-puriscalena",
+  nombre: "Carnicería Puriscaleña",
   tipo: "Carnicería",
   provincia: "San José",
   telefono_contacto: null
@@ -46,19 +46,14 @@ const COMERCIO = {
 /* Equipos del demo. "sim" solo lo usa el generador; no sale de este módulo. */
 const EQUIPOS = [
   {
-    id: "camara-res", nombre: "Cámara fría de res", tipo: "refrigeracion", perfil: "res-cerdo",
-    umbral_alarma: 7, meta: 5, min_persistencia: 15, min_sin_datos: 15, device_id: "rz-demo-01", activo: true,
-    sim: { base: 3.4, amplitud: 0.9, periodoMin: 40, semilla: 11, diurno: 0, apagonSubida: 5.2, recuperacion: 0.04 }
-  },
-  {
     id: "congelador-1", nombre: "Congelador 1", tipo: "congelacion", perfil: "congelado",
-    umbral_alarma: -12, meta: -18, min_persistencia: 15, min_sin_datos: 15, device_id: "rz-demo-02", activo: true,
-    sim: { base: -19.2, amplitud: 1.2, periodoMin: 60, semilla: 23, diurno: 0, apagonSubida: 5.0, recuperacion: 0.06 }
+    umbral_alarma: -12, meta: -18, ...VALORES_POR_DEFECTO, device_id: "rz-0001", activo: true,
+    sim: { base: -19.2, amplitud: 1.2, periodoMin: 60, semilla: 23, diurno: 0, apagonSubida: 8.5, recuperacion: 0.12 }
   },
   {
-    id: "vitrina", nombre: "Vitrina de exhibición", tipo: "refrigeracion", perfil: "res-cerdo",
-    umbral_alarma: 7, meta: 5, min_persistencia: 15, min_sin_datos: 15, device_id: "rz-demo-03", activo: true,
-    sim: { base: 3.9, amplitud: 0.8, periodoMin: 36, semilla: 37, diurno: 0.5, apagonSubida: 2.2, recuperacion: 0.05 }
+    id: "congelador-2", nombre: "Congelador 2", tipo: "congelacion", perfil: "congelado",
+    umbral_alarma: -12, meta: -18, ...VALORES_POR_DEFECTO, device_id: "rz-0002", activo: true,
+    sim: { base: -19.6, amplitud: 1.0, periodoMin: 50, semilla: 37, diurno: 0.6, apagonSubida: 6.0, recuperacion: 0.1 }
   }
 ];
 
@@ -97,7 +92,7 @@ function eventos() {
     epoca: e,
     // 1. Apagón nocturno hace 3 noches, 1:10 a 3:40 a. m., todos los equipos
     apagon: { desde: horaDelDiaCR(nocheApagon, 1, 10), hasta: horaDelDiaCR(nocheApagon, 3, 40) },
-    // 2. Puerta abierta ayer a las 11:20 a. m. en la vitrina (10 min, no alarma)
+    // 2. Puerta abierta ayer a las 11:20 a. m. en el Congelador 2 (10 min, no alarma)
     puerta: horaDelDiaCR(e - DIA, 11, 20),
     // 3. Falla real del Congelador 1, iniciada 2 h antes de entrar al demo
     falla: alinear(e - 2 * HORA),
@@ -132,8 +127,8 @@ function senalNormal(eq, t) {
   return v;
 }
 
-// Pico de puerta abierta: 3 lecturas sobre el umbral (10 min) y una de bajada
-const PICO_PUERTA = [4.7, 5.2, 4.3, 1.4];
+// Pico de puerta abierta en un congelador: 3 lecturas sobre el umbral (10 min) y una de bajada
+const PICO_PUERTA = [8.2, 9.1, 8.0, 3.0];
 function picoPuerta(t, desde) {
   if (desde === undefined || desde === null) return 0;
   const i = Math.round((t - desde) / PASO);
@@ -154,7 +149,7 @@ function valorEn(eq, t, ev) {
     v += Math.max(0, eq.sim.apagonSubida - eq.sim.recuperacion * min);
   }
 
-  if (eq.id === "vitrina") {
+  if (eq.id === "congelador-2") {
     v += picoPuerta(t, ev.puerta);
     v += picoPuerta(t, ev.sim.puertaDesde);
   }
@@ -337,7 +332,7 @@ export function crearProveedorDemo() {
         guardar(CLAVES.simulacion, { ...leer(CLAVES.simulacion, {}), corteDesde: alinear(Date.now()) - 20 * MIN });
         avisarCambio();
       },
-      // La puerta de la vitrina quedó abierta hace 10 min (pico que no alarma)
+      // La puerta del Congelador 2 quedó abierta hace 10 min (pico que no alarma)
       abrirPuerta() {
         guardar(CLAVES.simulacion, { ...leer(CLAVES.simulacion, {}), puertaDesde: alinear(Date.now()) - 10 * MIN });
         avisarCambio();

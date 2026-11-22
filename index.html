@@ -17,6 +17,8 @@
   <meta property="og:image" content="assets/img/hero-camara-fria.jpg">
 
   <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
@@ -120,6 +122,10 @@
               <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Llamar 7173-8080
             </a>
           </div>
+          <p class="hero__monitoreo">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>
+            ¿Ya tiene el monitoreo de temperatura? <a href="login.html">Ingrese aquí a ver sus equipos</a>
+          </p>
           <ul class="hero__checks">
             <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg> Atendemos los 7 días, incluidos los domingos</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg> Diagnóstico con mediciones, no con suposiciones</li>
@@ -132,6 +138,39 @@
                alt="Cámara fría de acero inoxidable con la puerta abierta junto a un congelador comercial de dos puertas de vidrio con productos"
                width="754" height="720" fetchpriority="high">
         </figure>
+      </div>
+    </section>
+
+    <!-- ================= MONITOREO DE TEMPERATURA (acceso al portal) ================= -->
+    <section class="section section--navy monitoreo" id="monitoreo" aria-labelledby="monitoreo-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Monitoreo de temperatura 24/7</p>
+          <h2 id="monitoreo-title">Vea la temperatura de sus equipos desde el celular</h2>
+          <p class="lead">Un sensor en cada congelador o cámara fría mide la temperatura y le avisa si algo falla, aunque no haya nadie en el local.</p>
+        </div>
+        <div class="trust">
+          <div class="trust__item reveal">
+            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-thermo"></use></svg></span>
+            <div><strong>Mide cada 5 minutos</strong><p>Una sonda dentro del equipo envía la temperatura por el Wi-Fi del local.</p></div>
+          </div>
+          <div class="trust__item reveal">
+            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg></span>
+            <div><strong>Alarma si algo falla</strong><p>Si la temperatura sube o el sensor deja de reportar, aparece la alarma.</p></div>
+          </div>
+          <div class="trust__item reveal">
+            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+            <div><strong>Historial y bitácora</strong><p>Gráficas de 12 h a 30 días y registro diario para imprimir.</p></div>
+          </div>
+        </div>
+        <div class="btn-row monitoreo__acciones">
+          <a class="btn btn--primary" href="login.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Ingresar al monitoreo
+          </a>
+          <a class="btn btn--light" href="https://wa.me/50671738080?text=Hola%2C%20me%20interesa%20el%20monitoreo%20de%20temperatura%20para%20mi%20comercio." target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Quiero el monitoreo
+          </a>
+        </div>
       </div>
     </section>
 
@@ -422,5 +461,6 @@
   </nav>
 
   <script src="js/main.js" defer></script>
+  <script src="js/pwa.js" defer></script>
 </body>
 </html>

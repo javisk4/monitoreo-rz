@@ -102,8 +102,9 @@ export function minigrafica(lecturas, equipo, desde, hasta) {
 // Marcas del eje X alineadas a horas/días de Costa Rica
 function marcasX(desde, hasta, rango) {
   const marcas = [];
-  if (rango === "24h") {
-    for (let t = inicioDiaCR(desde); t <= hasta; t += 4 * HORA) if (t >= desde) marcas.push(t);
+  if (rango === "12h" || rango === "24h") {
+    const paso = rango === "12h" ? 2 * HORA : 4 * HORA;
+    for (let t = inicioDiaCR(desde); t <= hasta; t += paso) if (t >= desde) marcas.push(t);
   } else {
     const salto = rango === "7d" ? 1 : 5;
     for (let t = inicioDiaCR(desde); t <= hasta; t = inicioDiaCR(t + salto * DIA + 2 * HORA)) if (t >= desde) marcas.push(t);
@@ -159,7 +160,7 @@ function etiqueta(ctx, area, yPix, texto, color) {
 
 /**
  * Crea (o reemplaza) la gráfica de temperatura en un <canvas>.
- * @param rango "24h" | "7d" | "30d" (formato del eje X)
+ * @param rango "12h" | "24h" | "7d" | "30d" (formato del eje X)
  */
 export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, rango }) {
   const Chart = window.Chart;
@@ -186,7 +187,7 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
         data: datos,
         borderColor: COLOR.linea,
         borderWidth: 2,
-        pointRadius: 0,
+        pointRadius: rango === "12h" ? 2.5 : 0, // en 12 h se ve cada lectura
         pointHoverRadius: 4,
         pointHoverBackgroundColor: COLOR.linea,
         spanGaps: false,
@@ -209,7 +210,7 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
           ticks: {
             color: COLOR.texto,
             maxRotation: 0,
-            callback: (v) => (rango === "24h" ? formatHora(v) : formatFecha(v))
+            callback: (v) => (rango === "12h" || rango === "24h" ? formatHora(v) : formatFecha(v))
           },
           grid: { color: COLOR.rejilla }
         },

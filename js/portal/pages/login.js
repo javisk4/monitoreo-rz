@@ -17,6 +17,13 @@ const botonDemo = document.getElementById("entrar-demo");
 
 if (datos.modo === "demo") {
   document.querySelectorAll("[data-solo-demo]").forEach((el) => { el.hidden = false; });
+} else if (datos.modo === "local") {
+  // Servidor local de laboratorio: acceso rápido para ver los datos de los sensores
+  document.querySelectorAll("[data-solo-demo]").forEach((el) => { el.hidden = false; });
+  document.getElementById("demo-titulo").textContent = "Servidor local del laboratorio";
+  document.getElementById("demo-titulo").nextElementSibling.textContent =
+    "Vea las lecturas que envían los sensores (o el simulador) a este servidor. Datos reales, sin contraseña.";
+  botonDemo.lastChild.textContent = " Entrar al laboratorio";
 } else {
   botonDemo.closest("[data-solo-demo]").remove();
 }
@@ -56,7 +63,7 @@ form.addEventListener("submit", async (e) => {
 });
 
 document.getElementById("olvido").addEventListener("click", async () => {
-  if (datos.modo === "demo") {
+  if (datos.modo !== "supabase") {
     mostrar("En el demo no hay contraseñas que recuperar. Con el servicio real te llega un correo para crear una nueva.", "ok");
     return;
   }

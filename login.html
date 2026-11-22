@@ -9,6 +9,8 @@
   <meta name="theme-color" content="#1B2A4A">
 
   <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
@@ -87,11 +89,14 @@
             <button type="button" class="link-boton" id="olvido">¿Olvidaste tu contraseña?</button>
             <p class="form-status" id="login-estado" role="status" aria-live="polite"></p>
           </form>
+          <button type="button" class="btn btn--outline login-instalar" data-instalar hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Instalar la app en este dispositivo
+          </button>
         </section>
 
         <section class="login-demo" data-solo-demo hidden aria-labelledby="demo-titulo">
           <h2 id="demo-titulo">¿Quieres ver cómo funciona?</h2>
-          <p>Entra al demo de <strong>Carnicería Demo</strong>, con 3 equipos y 30 días de datos simulados. No necesitas contraseña.</p>
+          <p>Entra al demo de <strong>Carnicería Puriscaleña</strong>, con 2 congeladores y 30 días de datos simulados. No necesitas contraseña.</p>
           <button type="button" class="btn btn--outline" id="entrar-demo">
             <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Entrar al demo
           </button>
@@ -176,6 +181,7 @@
   </nav>
 
   <script src="js/main.js" defer></script>
+  <script src="js/pwa.js" defer></script>
   <script type="module" src="js/portal/pages/login.js"></script>
 </body>
 </html>

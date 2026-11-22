@@ -4,6 +4,9 @@
   "type": "module",
   "description": "Sitio y portal de clientes de Refrigeración RZ (HTML/CSS/JS sin frameworks).",
   "scripts": {
-    "test": "node tests/run-node.js"
+    "test": "node tests/run-node.js",
+    "servidor": "node servidor/servidor-local.js",
+    "simulador": "node herramientas/simulador-esp32.js",
+    "simulador:rapido": "node herramientas/simulador-esp32.js --intervalo 10"
   }
 }

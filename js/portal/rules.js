@@ -29,6 +29,12 @@ export const TIPOS = {
   congelacion: "Congelación"
 };
 
+/* Cada nodo mide y envía una lectura cada 5 min. Con ese intervalo:
+   - 15 min de persistencia = 4 lecturas seguidas sobre el umbral.
+     Un pico corto (puerta abierta) no alarma.
+   - 15 min sin datos = 3 lecturas perdidas seguidas. */
+export const INTERVALO_LECTURA_MIN = 5;
+
 export const VALORES_POR_DEFECTO = {
   min_persistencia: 15, // minutos fuera de rango antes de alarmar
   min_sin_datos: 15     // minutos sin lecturas (3 lecturas perdidas)

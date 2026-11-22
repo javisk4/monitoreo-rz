@@ -1,10 +1,15 @@
 -- =========================================================
 -- Refrigeración RZ — Esquema del portal de monitoreo (Supabase / Postgres)
 --
--- Cómo usarlo: Supabase Dashboard → SQL Editor → pegar y ejecutar.
--- Es idempotente en lo posible (if not exists / or replace).
+-- Cómo usarlo: Supabase Dashboard → SQL Editor → pegar y ejecutar (paso 1).
+-- Después: datos-puriscalena.sql (paso 2). Guía: docs/nube-paso-a-paso.md
+-- Es idempotente en lo posible (if not exists / or replace): se puede
+-- volver a ejecutar completo sin perder datos.
 --
--- ESTADO: preparado, NO ejecutado contra un proyecto real todavía.
+-- Todo funciona con SQL, sin Edge Functions:
+--   - ingesta(...)        recibe lecturas por HTTP (POST /rest/v1/rpc/ingesta)
+--   - evaluar_alarmas()   abre y cierra alarmas (pg_cron, cada minuto)
+--   - simular_sensores()  simulador de los nodos (pg_cron, cada 5 min)
 -- Zona horaria del negocio: America/Costa_Rica (UTC−6, sin horario de verano).
 -- =========================================================
 
@@ -306,80 +311,292 @@ end;
 $$;
 
 
+
+-- Estas funciones son internas: nadie las llama desde el navegador
+revoke execute on function public.cerrar_bitacora(date) from public, anon, authenticated;
+revoke execute on function public.lectura_cercana(uuid, timestamptz) from public, anon, authenticated;
+
+
 -- =========================================================
--- 5. TAREAS PROGRAMADAS (pg_cron)
--- La detección de "sin datos" NO puede depender del navegador del
--- cliente: corre aquí, en el servidor, cada 5 minutos.
+-- 5. INGESTA: la "puerta" por donde entran las lecturas
+-- POST https://TU-PROYECTO.supabase.co/rest/v1/rpc/ingesta
+--   encabezados: apikey: <clave pública>, X-Device-Token: <token del nodo>
+--   cuerpo:      {"device_id":"rz-0001","ts":1794875225,"temperatura_c":-18.4}
+--            o:  {"device_id":"rz-0001","lecturas":[{"ts":...,"temperatura_c":...}, ...]}
+-- Contrato completo: docs/esp32-api.md. Mismas reglas que servidor/ingesta.js.
+-- La usan el ESP32 real, el simulador de la nube y el simulador de la PC.
 -- =========================================================
 
--- 00:15 hora CR (06:15 UTC): resumen del día anterior
+-- Parámetro jsonb SIN nombre: Supabase le pasa el cuerpo completo de la petición
+create or replace function public.ingesta(jsonb)
+returns jsonb
+language plpgsql security definer set search_path = public, extensions
+as $$
+declare
+  p          jsonb := $1;
+  v_headers  jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
+  v_token    text  := v_headers ->> 'x-device-token';
+  v_disp     dispositivos;
+  v_ahora    timestamptz := now();
+  v_lista    jsonb;
+  v_item     jsonb;
+  v_ts       timestamptz;
+  v_temp     numeric;
+  v_i        int := -1;
+  v_ok       int := 0;
+  v_ultima   timestamptz;
+  v_rech     jsonb := '[]'::jsonb;
+begin
+  select * into v_disp from dispositivos where device_id = p ->> 'device_id';
+
+  -- Misma respuesta para "no existe" y "token incorrecto"
+  if v_disp.device_id is null or not v_disp.activo or v_disp.equipo_id is null
+     or v_token is null or v_disp.token_hash <> encode(digest(v_token, 'sha256'), 'hex') then
+    raise sqlstate 'PT401' using message = 'No autorizado.';
+  end if;
+
+  -- Una lectura suelta o un lote (lecturas acumuladas tras un corte de internet)
+  v_lista := case when jsonb_typeof(p -> 'lecturas') = 'array' then p -> 'lecturas'
+                  else jsonb_build_array(jsonb_build_object('ts', p -> 'ts', 'temperatura_c', p -> 'temperatura_c')) end;
+  if jsonb_array_length(v_lista) = 0 or jsonb_array_length(v_lista) > 288 then
+    raise sqlstate 'PT400' using message = 'Envía entre 1 y 288 lecturas.';
+  end if;
+
+  for v_item in select value from jsonb_array_elements(v_lista) loop
+    v_i := v_i + 1;
+    begin
+      v_ts := case jsonb_typeof(v_item -> 'ts')
+                when 'number' then to_timestamp((v_item ->> 'ts')::double precision)
+                when 'string' then (v_item ->> 'ts')::timestamptz
+                else v_ahora end;   -- sin ts: hora de llegada
+    exception when others then
+      v_rech := v_rech || jsonb_build_object('indice', v_i, 'motivo', 'ts inválido');
+      continue;
+    end;
+    begin
+      v_temp := (v_item ->> 'temperatura_c')::numeric;
+    exception when others then
+      v_temp := null;
+    end;
+
+    if v_ts > v_ahora + interval '2 minutes' then
+      v_rech := v_rech || jsonb_build_object('indice', v_i, 'motivo', 'ts en el futuro');
+    elsif v_ts < v_ahora - interval '30 days' then
+      v_rech := v_rech || jsonb_build_object('indice', v_i, 'motivo', 'ts demasiado antiguo');
+    elsif v_temp is null or v_temp < -50 or v_temp > 60 then
+      v_rech := v_rech || jsonb_build_object('indice', v_i, 'motivo', 'temperatura fuera de rango (posible sonda desconectada)');
+    else
+      -- Reenviar es seguro: la misma lectura (equipo + hora) se ignora
+      insert into lecturas (equipo_id, temperatura_c, registrado_en)
+      values (v_disp.equipo_id, round(v_temp, 2), v_ts)
+      on conflict (equipo_id, registrado_en) do nothing;
+      v_ok := v_ok + 1;
+      v_ultima := greatest(v_ultima, v_ts);
+    end if;
+  end loop;
+
+  update dispositivos set ultimo_contacto = v_ahora where device_id = v_disp.device_id;
+  if v_ok = 0 then
+    raise sqlstate 'PT422' using message = 'Todas las lecturas fueron rechazadas.', detail = v_rech::text;
+  end if;
+
+  -- Solo avanza: un lote viejo reenviado no retrocede la hora del último dato
+  update equipos set ultimo_dato_en = v_ultima
+   where id = v_disp.equipo_id and (ultimo_dato_en is null or ultimo_dato_en < v_ultima);
+
+  return jsonb_build_object('aceptadas', v_ok, 'rechazadas', v_rech,
+                            'servidor_ts', floor(extract(epoch from v_ahora)));
+end;
+$$;
+
+revoke execute on function public.ingesta(jsonb) from public;
+grant execute on function public.ingesta(jsonb) to anon, authenticated;
+
+
+-- =========================================================
+-- 6. EVALUACIÓN DE ALARMAS (corre en el servidor cada minuto)
+-- Mismas reglas que js/portal/rules.js:
+--   - temperatura_alta: lecturas seguidas sobre el umbral durante
+--     min_persistencia (15 min). Se cierra con la primera lectura en rango.
+--   - sin_datos: más de min_sin_datos (15 min) sin lecturas.
+--     El silencio también avisa. Se cierra cuando vuelve a llegar un dato.
+-- Así la alarma existe aunque nadie tenga el portal abierto.
+-- =========================================================
+create or replace function public.evaluar_alarmas()
+returns void
+language plpgsql security definer set search_path = public
+as $$
+declare
+  e        record;
+  v_ult    record;
+  v_inicio timestamptz;
+  v_max    numeric;
+begin
+  for e in select * from equipos where activo loop
+    select registrado_en as t, temperatura_c as temp into v_ult
+      from lecturas where equipo_id = e.id
+     order by registrado_en desc limit 1;
+
+    -- 1. Sin datos
+    if v_ult.t is null or now() - v_ult.t > make_interval(mins => e.min_sin_datos) then
+      insert into alarmas (equipo_id, tipo, inicio, estado)
+      values (e.id, 'sin_datos', coalesce(v_ult.t, e.creado_en), 'activa')
+      on conflict (equipo_id, tipo) where fin is null do nothing;
+    else
+      update alarmas a
+         set fin = coalesce((select min(l.registrado_en) from lecturas l
+                              where l.equipo_id = e.id and l.registrado_en > a.inicio), now()),
+             estado = 'resuelta'
+       where a.equipo_id = e.id and a.tipo = 'sin_datos' and a.fin is null;
+    end if;
+
+    -- 2. Temperatura alta
+    if v_ult.t is not null and v_ult.temp > e.umbral_alarma then
+      -- Inicio del tramo actual: primera lectura después de la última lectura en rango
+      select min(l.registrado_en) into v_inicio
+        from lecturas l
+       where l.equipo_id = e.id
+         and l.registrado_en > coalesce((select max(l2.registrado_en) from lecturas l2
+                                          where l2.equipo_id = e.id and l2.temperatura_c <= e.umbral_alarma),
+                                        '-infinity'::timestamptz);
+      select max(l.temperatura_c) into v_max
+        from lecturas l where l.equipo_id = e.id and l.registrado_en >= v_inicio;
+
+      if v_ult.t - v_inicio >= make_interval(mins => e.min_persistencia) then
+        insert into alarmas (equipo_id, tipo, inicio, valor_max, estado)
+        values (e.id, 'temperatura_alta', v_inicio, v_max, 'activa')
+        on conflict (equipo_id, tipo) where fin is null do update set valor_max = excluded.valor_max;
+      end if;
+    elsif v_ult.t is not null then
+      update alarmas a
+         set fin = coalesce((select min(l.registrado_en) from lecturas l
+                              where l.equipo_id = e.id and l.registrado_en > a.inicio
+                                and l.temperatura_c <= e.umbral_alarma), now()),
+             estado = 'resuelta'
+       where a.equipo_id = e.id and a.tipo = 'temperatura_alta' and a.fin is null;
+    end if;
+  end loop;
+end;
+$$;
+
+revoke execute on function public.evaluar_alarmas() from public, anon, authenticated;
+
+
+-- =========================================================
+-- 7. SIMULADOR DE SENSORES EN LA NUBE
+-- Reemplaza al ESP32 mientras no hay hardware. Cada 5 min "mide" cada
+-- congelador y envía la lectura por HTTP a la ingesta, igual que lo hará
+-- el nodo real (con su propio token).
+--
+-- Para simular un evento: Table Editor → tabla "simulador" → columna
+-- "escenario" → cambie el valor y guarde:
+--   normal     funcionamiento normal
+--   falla      el congelador deja de enfriar (+0,5 °C/min): alarma en ~30 min
+--   puerta     puerta abierta: pico de 10 min que NO debe alarmar
+--   sin_senal  el nodo deja de reportar: alarma "Sin datos" a los 15 min
+-- =========================================================
+create table if not exists public.simulador (
+  device_id        text primary key references public.dispositivos (device_id) on delete cascade,
+  token            text not null,            -- token del nodo, solo lo usa el simulador
+  base             numeric(5,2) not null,    -- temperatura normal del equipo (°C)
+  amplitud         numeric(4,2) not null default 1.0,  -- ciclo del compresor (°C)
+  periodo_min      int not null default 60,
+  escenario        text not null default 'normal'
+                   check (escenario in ('normal', 'falla', 'puerta', 'sin_senal')),
+  escenario_desde  timestamptz not null default now()
+);
+-- Dirección del proyecto y clave pública, para que el simulador llame a la ingesta
+create table if not exists public.simulador_config (
+  id             int primary key default 1 check (id = 1),
+  url_proyecto   text not null,
+  clave_publica  text not null
+);
+-- Sin políticas: ningún usuario del portal puede leer estas tablas (contienen tokens)
+alter table public.simulador        enable row level security;
+alter table public.simulador_config enable row level security;
+
+-- Al cambiar el escenario, se anota la hora (la falla y la puerta cuentan desde ahí)
+create or replace function public.simulador_marcar_escenario()
+returns trigger language plpgsql as $$
+begin
+  if new.escenario is distinct from old.escenario then
+    new.escenario_desde := now();
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists simulador_escenario on public.simulador;
+create trigger simulador_escenario before update on public.simulador
+  for each row execute function public.simulador_marcar_escenario();
+
+create or replace function public.simular_sensores()
+returns int
+language plpgsql security definer set search_path = public, extensions
+as $$
+declare
+  c      simulador_config;
+  s      simulador;
+  v_min  numeric;
+  v_temp numeric;
+  v_n    int := 0;
+begin
+  select * into c from simulador_config where id = 1;
+  if c.id is null or c.url_proyecto like '%TU-PROYECTO%' then
+    raise notice 'Falta configurar la tabla simulador_config (paso 4 de la guía).';
+    return 0;
+  end if;
+
+  for s in select * from simulador loop
+    continue when s.escenario = 'sin_senal';   -- el nodo "se calla"
+    v_min := extract(epoch from now() - s.escenario_desde) / 60;
+
+    -- Normal: temperatura base + ciclo del compresor + ruido de la sonda
+    v_temp := s.base
+            + s.amplitud * sin(extract(epoch from now()) / (s.periodo_min * 60) * 2 * pi())
+            + (random() - 0.5) * 0.3;
+    if s.escenario = 'falla' then
+      v_temp := least(s.base + 0.5 * v_min, 5) + (random() - 0.5) * 0.3;
+    elsif s.escenario = 'puerta' and v_min <= 10 then
+      v_temp := v_temp + 8.5;
+    end if;
+
+    perform net.http_post(
+      url     := rtrim(c.url_proyecto, '/') || '/rest/v1/rpc/ingesta',
+      body    := jsonb_build_object('device_id', s.device_id,
+                                    'ts', floor(extract(epoch from now())),
+                                    'temperatura_c', round(v_temp, 2)),
+      headers := jsonb_build_object('Content-Type', 'application/json',
+                                    'apikey', c.clave_publica,
+                                    'X-Device-Token', s.token)
+                 -- La clave "anon" antigua (empieza con eyJ) también va como Bearer
+                 || case when c.clave_publica like 'eyJ%'
+                         then jsonb_build_object('Authorization', 'Bearer ' || c.clave_publica)
+                         else '{}'::jsonb end
+    );
+    v_n := v_n + 1;
+  end loop;
+  return v_n;
+end;
+$$;
+
+revoke execute on function public.simular_sensores() from public, anon, authenticated;
+
+
+-- =========================================================
+-- 8. TAREAS PROGRAMADAS (pg_cron)
+-- Volver a ejecutar estas líneas no duplica tareas: se reemplazan por nombre.
+-- Para ver si corren: Integrations → Cron (o la tabla cron.job_run_details).
+-- =========================================================
+
+-- Cada 5 minutos: el simulador envía una lectura de cada congelador
+select cron.schedule('rz-simular-sensores', '*/5 * * * *', $$ select public.simular_sensores(); $$);
+
+-- Cada minuto: abrir y cerrar alarmas (el silencio también avisa)
+select cron.schedule('rz-evaluar-alarmas', '* * * * *', $$ select public.evaluar_alarmas(); $$);
+
+-- 00:15 hora CR (06:15 UTC): resumen del día anterior para la bitácora
 select cron.schedule('rz-cerrar-bitacora', '15 6 * * *', $$ select public.cerrar_bitacora(); $$);
 
 -- 03:30 hora CR (09:30 UTC): borrar lecturas crudas de más de 30 días
 select cron.schedule('rz-purgar-lecturas', '30 9 * * *',
   $$ delete from public.lecturas where registrado_en < now() - interval '30 days'; $$);
-
--- Cada 5 minutos: llamar a la Edge Function que evalúa alarmas.
--- PENDIENTE: reemplazar TU-PROYECTO y guardar el secreto en Vault antes de activarlo:
---   select vault.create_secret('<un secreto largo y aleatorio>', 'rz_cron_secret');
--- (el mismo valor va en la variable CRON_SECRET de la Edge Function)
---
--- select cron.schedule('rz-evaluar-alarmas', '*/5 * * * *', $$
---   select net.http_post(
---     url     := 'https://TU-PROYECTO.supabase.co/functions/v1/evaluar-alarmas',
---     headers := jsonb_build_object(
---       'Content-Type', 'application/json',
---       'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'rz_cron_secret')
---     ),
---     body    := '{}'::jsonb
---   );
--- $$);
-
-
--- =========================================================
--- 6. DATOS DE DEMO
--- Mismo escenario que el modo demo del navegador: "Carnicería Demo".
--- =========================================================
-
-insert into public.comercios (id, nombre, tipo, provincia, telefono_contacto) values
-  ('00000000-0000-4000-8000-000000000001', 'Carnicería Demo', 'Carnicería', 'San José', null)
-on conflict (id) do nothing;
-
-insert into public.equipos (id, comercio_id, nombre, tipo, perfil, umbral_alarma, meta, device_id) values
-  ('00000000-0000-4000-8000-000000000101', '00000000-0000-4000-8000-000000000001',
-   'Cámara fría de res', 'refrigeracion', 'res-cerdo', 7.0, 5.0, 'rz-demo-01'),
-  ('00000000-0000-4000-8000-000000000102', '00000000-0000-4000-8000-000000000001',
-   'Congelador 1', 'congelacion', 'congelado', -12.0, -18.0, 'rz-demo-02'),
-  ('00000000-0000-4000-8000-000000000103', '00000000-0000-4000-8000-000000000001',
-   'Vitrina de exhibición', 'refrigeracion', 'res-cerdo', 7.0, 5.0, 'rz-demo-03')
-on conflict (id) do nothing;
-
--- Tokens de prueba de los nodos. CAMBIARLOS en producción: cada nodo real
--- debe tener un token largo y aleatorio, distinto para cada dispositivo.
-insert into public.dispositivos (device_id, equipo_id, token_hash) values
-  ('rz-demo-01', '00000000-0000-4000-8000-000000000101', encode(extensions.digest('token-demo-01-cambiar', 'sha256'), 'hex')),
-  ('rz-demo-02', '00000000-0000-4000-8000-000000000102', encode(extensions.digest('token-demo-02-cambiar', 'sha256'), 'hex')),
-  ('rz-demo-03', '00000000-0000-4000-8000-000000000103', encode(extensions.digest('token-demo-03-cambiar', 'sha256'), 'hex'))
-on conflict (device_id) do nothing;
-
--- 30 días de lecturas sintéticas cada 5 minutos (ciclo de compresor + ruido)
-insert into public.lecturas (equipo_id, temperatura_c, registrado_en)
-select e.id,
-       round((s.base + s.amp * sin(extract(epoch from t) / (s.periodo * 60) * 2 * pi())
-              + (random() - 0.5) * 0.3)::numeric, 2),
-       t
-  from (values
-          ('00000000-0000-4000-8000-000000000101'::uuid,   3.4, 0.45, 40),
-          ('00000000-0000-4000-8000-000000000102'::uuid, -19.2, 0.60, 60),
-          ('00000000-0000-4000-8000-000000000103'::uuid,   3.9, 0.40, 36)
-       ) as s (equipo_id, base, amp, periodo)
-  join public.equipos e on e.id = s.equipo_id
- cross join generate_series(date_trunc('hour', now()) - interval '30 days', now(), interval '5 minutes') as t
-on conflict (equipo_id, registrado_en) do nothing;
-
--- Usuario demo: primero créalo en Dashboard → Authentication → Users
--- (correo demo@refrigeracionrz.cr) y luego ejecuta esto para asignarle el comercio.
-insert into public.usuarios_comercio (user_id, comercio_id, rol)
-select id, '00000000-0000-4000-8000-000000000001', 'dueño'
-  from auth.users where email = 'demo@refrigeracionrz.cr'
-on conflict do nothing;

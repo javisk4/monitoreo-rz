@@ -7,6 +7,8 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1B2A4A">
   <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
@@ -39,6 +41,9 @@
             <li><a href="bitacora.html"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Bitácora</a></li>
           </ul>
           <div class="portal-cuenta">
+            <button type="button" class="portal-salir" data-instalar hidden>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg> Instalar app
+            </button>
             <span class="portal-cuenta__usuario" data-usuario></span>
             <button type="button" class="portal-salir" data-logout>
               <svg class="icon icon--sm" aria-hidden="true"><use href="#i-logout"></use></svg> Cerrar sesión
@@ -79,6 +84,7 @@
         <div class="panel-cabecera">
           <h2 id="grafica-titulo">Temperatura</h2>
           <div class="rango-selector" role="group" aria-label="Rango de la gráfica">
+            <button type="button" data-rango="12h" aria-pressed="false">12 h</button>
             <button type="button" data-rango="24h" aria-pressed="true">24 h</button>
             <button type="button" data-rango="7d" aria-pressed="false">7 días</button>
             <button type="button" data-rango="30d" aria-pressed="false">30 días</button>
@@ -129,6 +135,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/pwa.js" defer></script>
   <script type="module" src="js/portal/pages/equipo.js"></script>
 </body>
 </html>

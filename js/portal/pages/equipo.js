@@ -11,8 +11,8 @@ import { graficoTemperatura } from "../charts.js";
 
 const MIN = 60 * 1000;
 const DIA = 24 * 60 * MIN;
-const RANGOS = { "24h": DIA, "7d": 7 * DIA, "30d": 30 * DIA };
-const NOMBRE_RANGO = { "24h": "últimas 24 horas", "7d": "últimos 7 días", "30d": "últimos 30 días" };
+const RANGOS = { "12h": DIA / 2, "24h": DIA, "7d": 7 * DIA, "30d": 30 * DIA };
+const NOMBRE_RANGO = { "12h": "últimas 12 horas", "24h": "últimas 24 horas", "7d": "últimos 7 días", "30d": "últimos 30 días" };
 
 const ctx = await iniciarPortal();
 const { datos } = ctx;
@@ -81,8 +81,8 @@ function eventosHTML(alarmas, lecturas, desde, ahora) {
       html:
         '<li class="evento evento--pico">' + icono("door") +
           '<div><p class="evento__titulo">Pico breve sobre el umbral · máxima ' + formatTemp(ex.valorMax) + "</p>" +
-          '<p class="evento__meta">' + formatFechaHora(ex.inicio, ahora) + " · " + formatDuracion(ex.ultimo - ex.inicio || 5 * MIN) +
-            " sobre " + formatTemp(equipo.umbral_alarma) + "</p>" +
+          '<p class="evento__meta">' + formatFechaHora(ex.inicio, ahora) + " · " +
+            (ex.ultimo > ex.inicio ? formatDuracion(ex.ultimo - ex.inicio) : "1 lectura") + " sobre " + formatTemp(equipo.umbral_alarma) + "</p>" +
           '<p class="evento__meta">No generó alarma: duró menos de ' + equipo.min_persistencia + " min (por ejemplo, una puerta abierta).</p></div>" +
           '<span class="alarma-estado alarma-estado--info">' + icono("check", "icon--sm") + "Sin alarma</span>" +
         "</li>"

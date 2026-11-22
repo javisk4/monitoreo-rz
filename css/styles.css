@@ -766,3 +766,19 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   .site-nav .nav-client:hover { border-color: var(--navy-700); background: var(--white); }
   .site-nav .nav-client[aria-current="page"] { border-color: var(--navy); box-shadow: none; border-radius: 999px; }
 }
+
+/* ---------- Monitoreo de temperatura (acceso al portal desde el inicio) ---------- */
+.hero__monitoreo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin: 1.25rem 0 0;
+  color: var(--gray-200);
+}
+.hero__monitoreo .icon { color: var(--amber); }
+.hero__monitoreo a { color: var(--white); font-weight: 600; text-underline-offset: 3px; }
+.hero__monitoreo a:hover { color: var(--amber); }
+
+.monitoreo { background: var(--navy-900); border-top: 1px solid var(--navy-700); }
+.monitoreo__acciones { margin-top: 2rem; }
+@media (min-width: 64em) {
+  .monitoreo .trust { grid-template-columns: repeat(3, 1fr); }
+}

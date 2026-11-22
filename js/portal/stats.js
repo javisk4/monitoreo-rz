@@ -4,6 +4,7 @@
    ========================================================= */
 
 import { claveDiaCR, inicioDiaCR, horaDelDiaCR } from "./format.js";
+import { INTERVALO_LECTURA_MIN } from "./rules.js";
 
 const MINUTO = 60 * 1000;
 
@@ -52,7 +53,7 @@ export function lecturaCercana(lecturas, objetivo) {
  * @param desde, hasta  límites del período (ms)
  * @param intervaloMin  minutos entre lecturas (5 por defecto)
  */
-export function resumenDiario(lecturas, equipo, alarmas, desde, hasta, intervaloMin = 5) {
+export function resumenDiario(lecturas, equipo, alarmas, desde, hasta, intervaloMin = INTERVALO_LECTURA_MIN) {
   // Agrupar lecturas por día
   const porDia = new Map();
   for (const l of lecturas) {

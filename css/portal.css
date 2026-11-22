@@ -40,6 +40,7 @@ body.portal { padding-bottom: 0; background: var(--gray-50); }
   font-weight: 700;
   line-height: 1;
 }
+.contador[hidden] { display: none; }
 
 .portal-cuenta { display: grid; gap: .5rem; padding-top: 1rem; }
 .portal-cuenta__usuario { font-size: .85rem; color: var(--gray-600); overflow-wrap: anywhere; }
@@ -458,3 +459,6 @@ body.portal { padding-bottom: 0; background: var(--gray-50); }
 @media (prefers-reduced-motion: reduce) {
   .equipo-card:hover { transform: none; }
 }
+
+/* Botón «Instalar app» (PWA): solo aparece cuando Chrome lo permite */
+.login-instalar { margin-top: 1.25rem; width: 100%; justify-content: center; }

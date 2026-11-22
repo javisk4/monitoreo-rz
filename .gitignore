@@ -14,3 +14,6 @@ supabase/.branches/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Lecturas del servidor local de laboratorio
+servidor/datos/

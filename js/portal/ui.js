@@ -116,6 +116,13 @@ export async function iniciarPortal() {
   document.querySelectorAll("[data-logout]").forEach((b) => b.addEventListener("click", cerrarSesion));
   document.querySelectorAll("[data-usuario]").forEach((el) => { el.textContent = sesion.email; });
   if (datos.modo === "demo") document.querySelectorAll("[data-demo-strip]").forEach((el) => { el.hidden = false; });
+  if (datos.modo === "local") {
+    document.querySelectorAll("[data-demo-strip]").forEach((el) => {
+      el.hidden = false;
+      el.querySelector("span").innerHTML = "<strong>Modo laboratorio:</strong> datos reales del servidor local (sensores o simulador).";
+      el.querySelector("a")?.remove();
+    });
+  }
 
   const [comercio, equipos] = await Promise.all([datos.getComercio(), datos.listEquipos()]);
   document.querySelectorAll("[data-comercio]").forEach((el) => { el.textContent = comercio.nombre; });
@@ -173,7 +180,7 @@ export function montarPanelDemo(contenedor, datos) {
     },
     puerta: () => {
       datos.simulacion.abrirPuerta();
-      aviso("Simulado: la puerta de la vitrina quedó abierta 10 min. Es un pico corto: no dispara alarma.");
+      aviso("Simulado: la puerta del Congelador 2 quedó abierta 10 min. Es un pico corto: no dispara alarma.");
     },
     restablecer: () => {
       datos.simulacion.restablecer();

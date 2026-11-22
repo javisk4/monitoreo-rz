@@ -37,7 +37,7 @@ Los tiempos son un ejemplo: conviene configurarlos por comercio. Una carnicería
 
 ### Dónde se implementa
 
-En la Edge Function `evaluar-alarmas` (cada 5 min con pg_cron), después de abrir y cerrar alarmas:
+En la función `evaluar_alarmas()` de `supabase/schema.sql` (cada minuto con pg_cron), después de abrir y cerrar alarmas:
 
 ```ts
 // Pseudocódigo de escalarAvisos(supabase, ahora)
@@ -73,6 +73,6 @@ La tabla `alarmas` ya tiene las columnas `nivel_aviso` y `ultimo_aviso_en` para 
 
 - **Resolución:** avisar también cuando la alarma se resuelve ("Congelador 1 volvió a −18,2 °C"), para que nadie haga un viaje innecesario.
 - **Horario silencioso:** no aplica a alarmas. Las alarmas de temperatura deben sonar a cualquier hora; esa es la razón del servicio.
-- **Agrupar:** si un apagón dispara "sin datos" en todos los equipos del comercio a la vez, enviar **un** aviso ("Carnicería Demo: 3 equipos sin datos, posible corte de luz") en lugar de tres.
+- **Agrupar:** si un apagón dispara "sin datos" en todos los equipos del comercio a la vez, enviar **un** aviso ("Carnicería Puriscaleña: 2 equipos sin datos, posible corte de luz") en lugar de tres.
 - **Registro:** guardar cada aviso enviado (canal, hora, resultado) en una tabla `avisos` para auditoría.
 - **Vigilar al vigilante:** si la tarea de las 5 min deja de correr, nadie se entera. Conviene un *heartbeat* externo que avise a RZ.

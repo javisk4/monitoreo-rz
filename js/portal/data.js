@@ -3,6 +3,7 @@
    Las páginas SOLO usan este módulo. Según CONFIG.mode carga:
    - demo-data.js      → datos simulados en el navegador
    - data-supabase.js  → Supabase (Auth + Postgres + RLS + Realtime)
+   - data-local.js     → servidor local de laboratorio (npm run servidor)
 
    Interfaz común de ambos proveedores (tiempos en ms epoch):
    - getSession()                       → { email, userId, demo } | null
@@ -49,6 +50,9 @@ export function obtenerDatos() {
       if (config.mode === "supabase") {
         const { crearProveedorSupabase } = await import("./data-supabase.js");
         proveedor = await crearProveedorSupabase(config);
+      } else if (config.mode === "local") {
+        const { crearProveedorLocal } = await import("./data-local.js");
+        proveedor = crearProveedorLocal(config);
       } else {
         const { crearProveedorDemo } = await import("./demo-data.js");
         proveedor = crearProveedorDemo(config);
