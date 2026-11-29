@@ -6,7 +6,7 @@
 
 import {
   PERFILES, equipoDesdePerfil, excursiones, detectarAlarmas,
-  estadoEquipo, estadoAlarma, debeNotificar
+  estadoEquipo, estadoAlarma, debeNotificar, reglasVigentes
 } from "../js/portal/rules.js";
 
 const MIN = 60 * 1000;
@@ -147,6 +147,21 @@ caso("Una alarma revisada no vuelve a avisar", () => {
   igual(debeNotificar(activa), true, "la activa avisa");
   igual(revisada.estado, "reconocida", "estado revisada");
   igual(debeNotificar(revisada), false, "la revisada no avisa");
+});
+
+caso("Modo presentación: 1 min sobre el umbral (lecturas cada 10 s) → alarma", () => {
+  const l = Array.from({ length: 8 }, (_, i) => ({ t: T0 + i * 10000, temp: i === 0 ? -18 : -10 }));
+  const ahora = ultimoT(l) + 1000;
+  const enPresentacion = { ...congelador, presentacion_hasta: ahora + 4 * MIN };
+  igual(detectarAlarmas(enPresentacion, l, ahora).length, 1, "alarma en presentación");
+  igual(detectarAlarmas(congelador, l, ahora).length, 0, "sin presentación no alarma (faltan 15 min)");
+  igual(reglasVigentes(enPresentacion, ahora).en_presentacion, true, "marca de presentación");
+});
+
+caso("Modo presentación vencido → vuelven las reglas normales", () => {
+  const vencido = { ...congelador, presentacion_hasta: T0 - MIN };
+  igual(reglasVigentes(vencido, T0).min_persistencia, 15, "persistencia normal");
+  igual(reglasVigentes(vencido, T0).min_sin_datos, 15, "sin datos normal");
 });
 
 /* ---------- Ejecución ---------- */

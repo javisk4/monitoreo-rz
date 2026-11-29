@@ -80,8 +80,10 @@ export function crearProveedorLocal(config = {}) {
       return { ...(await obtenerInfo()).comercio };
     },
 
+    // Siempre pide la lista al servidor: puede cambiar el modo presentación
     async listEquipos() {
-      return (await obtenerInfo()).equipos.map((e) => ({ ...e }));
+      info = await pedir(base + "/api/local/info");
+      return info.equipos.map((e) => ({ ...e }));
     },
 
     async getLecturas(equipoId, desde, hasta = Date.now()) {

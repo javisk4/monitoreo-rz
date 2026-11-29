@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Simulador de sensores | Refrigeración RZ</title>
+  <link rel="icon" type="image/png" href="../assets/img/icono-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
+  <link rel="stylesheet" href="simulador.css">
+</head>
+<body>
+  <!-- ================= Barra superior ================= -->
+  <header class="barra">
+    <div class="barra__marca">
+      <img src="../assets/img/icono-192.png" alt="" width="40" height="40">
+      <div>
+        <h1>Simulador de sensores</h1>
+        <p>Carnicería Puriscaleña · 2 congeladores · proyecto CEM-904</p>
+      </div>
+    </div>
+    <div class="barra__controles">
+      <div class="modo" role="group" aria-label="Velocidad de la simulación">
+        <button type="button" data-modo="real" aria-pressed="false">Real · cada 5 min</button>
+        <button type="button" data-modo="presentacion" aria-pressed="true">Presentación · cada 10 s</button>
+      </div>
+      <button type="button" class="boton boton--claro" id="abrir-conexion">⚙ Conexión</button>
+      <a class="boton boton--claro" id="ver-portal" href="../login.html" target="_blank" rel="noopener">Ver portal ↗</a>
+    </div>
+  </header>
+
+  <p class="estado-destino" id="estado-destino" role="status"></p>
+
+  <main>
+    <!-- ================= Esquema ================= -->
+    <section class="esquema" aria-label="Esquema del sistema: sensores, nodos ESP32, router e internet">
+      <svg viewBox="0 0 1200 470" id="svg" role="img" aria-labelledby="svg-titulo">
+        <title id="svg-titulo">Sensores dentro de 2 congeladores, conectados a nodos ESP32 que envían por Wi-Fi al router del local, y de ahí por internet a Supabase y a la app del cliente.</title>
+        <defs>
+          <linearGradient id="g-nube" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7eef8"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Zonas -->
+        <rect class="zona" x="16" y="16" width="812" height="438" rx="18"/>
+        <text class="zona__titulo" x="36" y="46">EN EL LOCAL DEL CLIENTE</text>
+        <rect class="zona zona--internet" x="848" y="16" width="336" height="438" rx="18"/>
+        <text class="zona__titulo" x="868" y="46">EN INTERNET</text>
+        <rect class="apagon" id="apagon" x="16" y="16" width="812" height="438" rx="18"/>
+
+        <!-- Cables de las sondas y conexiones (debajo de los equipos) -->
+        <path class="cable" d="M100 118 C100 78, 250 78, 262 112"/>
+        <path class="cable" d="M420 118 C420 78, 570 78, 582 112"/>
+        <path class="wifi" id="ruta-1" d="M278 168 C330 300, 560 330, 690 345"/>
+        <path class="wifi" id="ruta-2" d="M598 168 C630 250, 680 300, 712 330"/>
+        <path class="enlace" id="ruta-internet" d="M792 350 C860 350, 880 190, 940 175"/>
+        <path class="enlace" id="ruta-app" d="M1030 230 C1030 270, 1030 290, 1030 318"/>
+
+        <!-- Congelador 1 -->
+        <g class="congelador" id="cong-1" transform="translate(60 118)">
+          <rect class="congelador__cuerpo" width="150" height="300" rx="12"/>
+          <rect class="congelador__interior" x="10" y="10" width="130" height="280" rx="6"/>
+          <line class="repisa" x1="18" y1="90" x2="132" y2="90"/><line class="repisa" x1="18" y1="170" x2="132" y2="170"/><line class="repisa" x1="18" y1="240" x2="132" y2="240"/>
+          <line class="cable" x1="40" y1="113" x2="40" y2="0"/><circle class="sonda" cx="40" cy="120" r="7"/>
+          <g class="congelador__puerta"><rect x="6" y="6" width="138" height="288" rx="8"/><rect class="manija" x="120" y="110" width="8" height="70" rx="4"/></g>
+          <g class="pantalla"><rect x="52" y="22" width="88" height="36" rx="6"/><text class="congelador__temp" x="96" y="47" text-anchor="middle">—</text></g>
+          <text class="congelador__nombre" x="75" y="322" text-anchor="middle">Congelador 1</text>
+          <g class="falla-icono"><circle cx="128" cy="22" r="15"/><text x="128" y="28" text-anchor="middle">!</text></g>
+        </g>
+        <g class="nodo" id="nodo-1" transform="translate(230 112)">
+          <rect class="nodo__placa" width="96" height="56" rx="8"/>
+          <rect class="nodo__chip" x="30" y="14" width="36" height="28" rx="3"/>
+          <circle class="nodo__led" cx="84" cy="12" r="6"/>
+          <text class="nodo__titulo" x="48" y="76" text-anchor="middle">ESP32 · rz-0001</text>
+          <text class="nodo__bufer" x="48" y="94" text-anchor="middle"></text>
+        </g>
+
+        <!-- Congelador 2 -->
+        <g class="congelador" id="cong-2" transform="translate(380 118)">
+          <rect class="congelador__cuerpo" width="150" height="300" rx="12"/>
+          <rect class="congelador__interior" x="10" y="10" width="130" height="280" rx="6"/>
+          <line class="repisa" x1="18" y1="90" x2="132" y2="90"/><line class="repisa" x1="18" y1="170" x2="132" y2="170"/><line class="repisa" x1="18" y1="240" x2="132" y2="240"/>
+          <line class="cable" x1="40" y1="113" x2="40" y2="0"/><circle class="sonda" cx="40" cy="120" r="7"/>
+          <g class="congelador__puerta"><rect x="6" y="6" width="138" height="288" rx="8"/><rect class="manija" x="120" y="110" width="8" height="70" rx="4"/></g>
+          <g class="pantalla"><rect x="52" y="22" width="88" height="36" rx="6"/><text class="congelador__temp" x="96" y="47" text-anchor="middle">—</text></g>
+          <text class="congelador__nombre" x="75" y="322" text-anchor="middle">Congelador 2</text>
+          <g class="falla-icono"><circle cx="128" cy="22" r="15"/><text x="128" y="28" text-anchor="middle">!</text></g>
+        </g>
+        <g class="nodo" id="nodo-2" transform="translate(550 112)">
+          <rect class="nodo__placa" width="96" height="56" rx="8"/>
+          <rect class="nodo__chip" x="30" y="14" width="36" height="28" rx="3"/>
+          <circle class="nodo__led" cx="84" cy="12" r="6"/>
+          <text class="nodo__titulo" x="48" y="76" text-anchor="middle">ESP32 · rz-0002</text>
+          <text class="nodo__bufer" x="48" y="94" text-anchor="middle"></text>
+        </g>
+
+        <!-- Router -->
+        <g class="router" id="router" transform="translate(672 318)">
+          <line class="router__antena" x1="22" y1="0" x2="14" y2="-26"/><line class="router__antena" x1="98" y1="0" x2="106" y2="-26"/>
+          <rect class="router__caja" width="120" height="58" rx="10"/>
+          <circle class="router__led" cx="26" cy="38" r="5"/><circle class="router__led" cx="44" cy="38" r="5"/><circle class="router__led router__led--internet" cx="62" cy="38" r="5"/>
+          <text class="router__titulo" x="60" y="84" text-anchor="middle">Router / módem</text>
+          <text class="router__estado" x="60" y="102" text-anchor="middle">Internet OK</text>
+        </g>
+
+        <!-- Nube -->
+        <g class="nube" transform="translate(930 110)">
+          <path d="M40 110 C0 110 0 60 38 58 C40 20 95 10 112 42 C130 22 172 32 170 66 C205 68 205 110 172 110 Z"/>
+          <text class="nube__titulo" x="100" y="78" text-anchor="middle">Supabase</text>
+          <text class="nube__texto" x="100" y="96" text-anchor="middle">ingesta · 30 días · alarmas</text>
+          <text class="nube__estado" id="nube-estado" x="100" y="136" text-anchor="middle">Esperando lecturas…</text>
+        </g>
+
+        <!-- Teléfono -->
+        <g class="telefono" transform="translate(992 318)">
+          <rect width="76" height="124" rx="14"/>
+          <rect class="telefono__pantalla" x="7" y="14" width="62" height="92" rx="4"/>
+          <text class="telefono__texto" x="38" y="50" text-anchor="middle">App</text>
+          <text class="telefono__texto" x="38" y="66" text-anchor="middle">cliente</text>
+        </g>
+
+        <g id="paquetes"></g>
+      </svg>
+      <ul class="leyenda" aria-label="Leyenda">
+        <li><span class="punto punto--ok"></span>Lectura enviada</li>
+        <li><span class="punto punto--bufer"></span>Guardada en memoria (sin internet)</li>
+        <li><span class="punto punto--error"></span>Error o rechazo</li>
+        <li><span class="linea linea--wifi"></span>Wi-Fi</li>
+        <li><span class="linea linea--internet"></span>Internet (HTTPS)</li>
+      </ul>
+    </section>
+
+    <!-- ================= Controles ================= -->
+    <section class="controles" aria-label="Controles de la simulación">
+      <template id="plantilla-equipo">
+        <article class="tarjeta equipo">
+          <header class="tarjeta__cabeza">
+            <h2 data-nombre></h2>
+            <span class="etiqueta" data-estado></span>
+          </header>
+          <div class="lecturas">
+            <div><span class="lecturas__titulo">Temperatura dentro</span><strong class="lecturas__valor" data-temp>—</strong></div>
+            <div><span class="lecturas__titulo">Última lectura enviada</span><strong class="lecturas__valor lecturas__valor--chico" data-enviada>—</strong><small data-hace></small></div>
+          </div>
+          <div class="botones">
+            <button type="button" class="boton" data-accion="puerta" aria-pressed="false">🚪 Abrir puerta</button>
+            <button type="button" class="boton" data-accion="falla" aria-pressed="false">⚠ Falla del equipo</button>
+            <button type="button" class="boton" data-accion="sensor" aria-pressed="false">🔌 Desconectar sensor</button>
+            <button type="button" class="boton boton--claro" data-accion="enviar">📡 Enviar lectura ahora</button>
+          </div>
+          <div class="manual">
+            <label class="interruptor"><input type="checkbox" data-manual> Control manual de temperatura</label>
+            <div class="manual__deslizador">
+              <input type="range" min="-30" max="15" step="0.5" value="-18" data-valor aria-label="Temperatura manual en grados Celsius" disabled>
+              <output data-valor-texto>−18,0 °C</output>
+            </div>
+          </div>
+        </article>
+      </template>
+      <div id="equipos" class="equipos"></div>
+
+      <article class="tarjeta local">
+        <header class="tarjeta__cabeza"><h2>Local y red</h2></header>
+        <div class="botones">
+          <button type="button" class="boton" data-accion-local="internet" aria-pressed="false">🌐 Cortar internet</button>
+          <button type="button" class="boton" data-accion-local="luz" aria-pressed="false">💡 Corte de luz</button>
+          <button type="button" class="boton boton--claro" data-accion-local="normal">↺ Todo a la normalidad</button>
+        </div>
+        <p class="proxima" id="proxima"></p>
+      </article>
+    </section>
+
+    <!-- ================= Registro ================= -->
+    <section class="tarjeta registro" aria-labelledby="registro-titulo">
+      <header class="tarjeta__cabeza">
+        <h2 id="registro-titulo">Qué está pasando</h2>
+        <button type="button" class="boton boton--claro boton--chico" id="limpiar">Limpiar</button>
+      </header>
+      <ol id="registro" aria-live="polite"></ol>
+    </section>
+  </main>
+
+  <!-- ================= Conexión ================= -->
+  <dialog id="dialogo-conexion" aria-labelledby="conexion-titulo">
+    <form method="dialog" id="form-conexion">
+      <h2 id="conexion-titulo">¿A dónde envían los sensores?</h2>
+      <fieldset class="destinos">
+        <label><input type="radio" name="destino" value="local"> <strong>Laboratorio en esta PC</strong><br><small>Servidor local (<code>npm.cmd run servidor</code>). Sin internet ni cuentas.</small></label>
+        <label><input type="radio" name="destino" value="supabase"> <strong>Supabase (internet)</strong><br><small>Lo que ve el cliente en su teléfono.</small></label>
+      </fieldset>
+      <div class="campos" data-campos="local">
+        <label>Dirección del servidor local <input name="urlLocal" type="url" placeholder="http://localhost:8080"></label>
+      </div>
+      <div class="campos" data-campos="supabase">
+        <label>Project URL <input name="urlSupabase" type="url" placeholder="https://abcd.supabase.co"></label>
+        <label>Clave pública (publishable o anon) <input name="clave" type="text" placeholder="sb_publishable_…" autocomplete="off"></label>
+        <label>Token del nodo rz-0001 <input name="token1" type="text" autocomplete="off"></label>
+        <label>Token del nodo rz-0002 <input name="token2" type="text" autocomplete="off"></label>
+        <label>Dirección del portal (opcional) <input name="portal" type="url" placeholder="https://usuario.github.io/monitoreo-rz/"></label>
+        <p class="ayuda">Los tokens están en Supabase → Table Editor → <code>simulador</code>. Todo se guarda solo en este navegador.</p>
+      </div>
+      <div class="dialogo__botones">
+        <button type="button" class="boton boton--claro" value="cancelar" id="cancelar-conexion">Cancelar</button>
+        <button type="submit" class="boton boton--primario" value="guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="simulador.js"></script>
+</body>
+</html>

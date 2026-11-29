@@ -131,14 +131,31 @@ export async function iniciarPortal() {
   registrarNotificador(crearNotificadorPantalla(aviso));
 
   document.body.classList.remove("portal-cargando");
-  return {
-    datos,
-    sesion,
-    config,
-    comercio,
-    equipos,
-    equiposPorId: new Map(equipos.map((e) => [e.id, e]))
-  };
+  const equiposPorId = new Map(equipos.map((e) => [e.id, e]));
+
+  /* Con cada aviso de tiempo real se vuelve a leer la configuración de los
+     equipos (por ejemplo, si entró o salió del modo presentación). Se
+     actualizan los mismos objetos, así las páginas no tienen que hacer nada. */
+  async function refrescarEquipos() {
+    try {
+      for (const nuevo of await datos.listEquipos()) {
+        const actual = equiposPorId.get(nuevo.id);
+        if (actual) {
+          delete actual.presentacion_hasta;
+          Object.assign(actual, nuevo);
+        }
+      }
+    } catch (e) {
+      console.warn("No se pudo refrescar la configuración de los equipos", e);
+    }
+  }
+  const suscribir = datos.subscribe.bind(datos);
+  datos.subscribe = ({ onLectura, onAlarma } = {}) => suscribir({
+    onLectura: onLectura && (async (l) => { await refrescarEquipos(); onLectura(l); }),
+    onAlarma: onAlarma && (async () => { await refrescarEquipos(); onAlarma(); })
+  });
+
+  return { datos, sesion, config, comercio, equipos, equiposPorId };
 }
 
 /** Actualiza el contador del menú y avisa las alarmas activas nuevas. */

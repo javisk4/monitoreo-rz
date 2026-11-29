@@ -6,10 +6,12 @@
 -- Es idempotente en lo posible (if not exists / or replace): se puede
 -- volver a ejecutar completo sin perder datos.
 --
--- Todo funciona con SQL, sin Edge Functions:
---   - ingesta(...)        recibe lecturas por HTTP (POST /rest/v1/rpc/ingesta)
---   - evaluar_alarmas()   abre y cierra alarmas (pg_cron, cada minuto)
---   - simular_sensores()  simulador de los nodos (pg_cron, cada 5 min)
+-- Piezas principales (todo en SQL salvo los avisos push):
+--   - ingesta(...)          recibe lecturas por HTTP (POST /rest/v1/rpc/ingesta)
+--   - evaluar_alarmas()     abre y cierra alarmas (pg_cron, cada minuto)
+--   - simular_sensores()    respaldo en la nube si el simulador visual está cerrado
+--   - simulador_latido()    el simulador visual avisa que sigue abierto
+--   - avisar_alarma()       llama a la función enviar-avisos (notificaciones)
 -- Zona horaria del negocio: America/Costa_Rica (UTC−6, sin horario de verano).
 -- =========================================================
 
@@ -80,6 +82,9 @@ create table if not exists public.equipos (
   constraint meta_menor_que_umbral check (meta < umbral_alarma)
 );
 create index if not exists equipos_comercio_idx on public.equipos (comercio_id);
+-- Modo presentación: mientras esté en el futuro, las alarmas usan 1 min en vez
+-- de 15 (lo activa el simulador visual). Mismas reglas que rules.js → reglasVigentes.
+alter table public.equipos add column if not exists presentacion_hasta timestamptz;
 
 -- Nodos ESP32. El token se guarda como hash SHA-256 (hex), nunca en claro.
 -- Ningún usuario del portal puede leer esta tabla (RLS sin políticas).
@@ -179,6 +184,14 @@ alter table public.dispositivos         enable row level security;  -- sin polí
 alter table public.lecturas             enable row level security;
 alter table public.alarmas              enable row level security;
 alter table public.bitacora_diaria      enable row level security;
+
+-- Permisos de lectura para quien inició sesión. Los proyectos nuevos de
+-- Supabase ya no los dan solos. Qué filas ve cada usuario lo deciden las
+-- políticas de abajo (RLS). "anon" (sin sesión) no recibe ningún permiso.
+grant usage on schema public to authenticated;
+grant select on public.comercios, public.usuarios_comercio, public.perfiles_temperatura,
+                public.equipos, public.lecturas, public.alarmas, public.bitacora_diaria
+  to authenticated;
 
 -- Solo lectura para usuarios autenticados. Los INSERT/UPDATE los hace el
 -- servidor con service_role (que ignora RLS) o funciones security definer.
@@ -335,7 +348,8 @@ as $$
 declare
   p          jsonb := $1;
   v_headers  jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
-  v_token    text  := v_headers ->> 'x-device-token';
+  -- El token va en el encabezado (ESP32) o en el cuerpo (simulador visual del navegador)
+  v_token    text  := coalesce(v_headers ->> 'x-device-token', $1 ->> 'token');
   v_disp     dispositivos;
   v_ahora    timestamptz := now();
   v_lista    jsonb;
@@ -404,6 +418,11 @@ begin
   update equipos set ultimo_dato_en = v_ultima
    where id = v_disp.equipo_id and (ultimo_dato_en is null or ultimo_dato_en < v_ultima);
 
+  -- Modo presentación: alarmas en ~1 min mientras el simulador lo pida (se apaga solo)
+  if (p ->> 'presentacion')::boolean is true then
+    update equipos set presentacion_hasta = v_ahora + interval '5 minutes' where id = v_disp.equipo_id;
+  end if;
+
   return jsonb_build_object('aceptadas', v_ok, 'rechazadas', v_rech,
                             'servidor_ts', floor(extract(epoch from v_ahora)));
 end;
@@ -432,13 +451,17 @@ declare
   v_inicio timestamptz;
   v_max    numeric;
 begin
-  for e in select * from equipos where activo loop
+  -- Reglas vigentes: en modo presentación, 1 min en vez de min_persistencia / min_sin_datos
+  for e in select q.*,
+                  case when q.presentacion_hasta > now() then 1 else q.min_persistencia end as persistencia,
+                  case when q.presentacion_hasta > now() then 1 else q.min_sin_datos end as sin_datos
+             from equipos q where q.activo loop
     select registrado_en as t, temperatura_c as temp into v_ult
       from lecturas where equipo_id = e.id
      order by registrado_en desc limit 1;
 
     -- 1. Sin datos
-    if v_ult.t is null or now() - v_ult.t > make_interval(mins => e.min_sin_datos) then
+    if v_ult.t is null or now() - v_ult.t > make_interval(mins => e.sin_datos) then
       insert into alarmas (equipo_id, tipo, inicio, estado)
       values (e.id, 'sin_datos', coalesce(v_ult.t, e.creado_en), 'activa')
       on conflict (equipo_id, tipo) where fin is null do nothing;
@@ -462,7 +485,7 @@ begin
       select max(l.temperatura_c) into v_max
         from lecturas l where l.equipo_id = e.id and l.registrado_en >= v_inicio;
 
-      if v_ult.t - v_inicio >= make_interval(mins => e.min_persistencia) then
+      if v_ult.t - v_inicio >= make_interval(mins => e.persistencia) then
         insert into alarmas (equipo_id, tipo, inicio, valor_max, estado)
         values (e.id, 'temperatura_alta', v_inicio, v_max, 'activa')
         on conflict (equipo_id, tipo) where fin is null do update set valor_max = excluded.valor_max;
@@ -483,13 +506,17 @@ revoke execute on function public.evaluar_alarmas() from public, anon, authentic
 
 
 -- =========================================================
--- 7. SIMULADOR DE SENSORES EN LA NUBE
--- Reemplaza al ESP32 mientras no hay hardware. Cada 5 min "mide" cada
--- congelador y envía la lectura por HTTP a la ingesta, igual que lo hará
--- el nodo real (con su propio token).
+-- 7. SIMULADOR DE RESPALDO EN LA NUBE
+-- El simulador principal es el VISUAL (simulador/index.html), que corre en
+-- la PC y envía por internet. Mientras está abierto manda un "latido" cada
+-- minuto (simulador_latido) y este respaldo NO envía nada.
+-- Si el simulador visual se cierra (o la PC se apaga), en ≤ 3 min este
+-- respaldo toma el relevo: cada 5 min "mide" cada congelador y envía la
+-- lectura por HTTP a la ingesta, igual que lo hará el nodo real. Así el
+-- teléfono del cliente siempre tiene datos.
 --
--- Para simular un evento: Table Editor → tabla "simulador" → columna
--- "escenario" → cambie el valor y guarde:
+-- También se pueden simular eventos aquí: Table Editor → tabla "simulador"
+-- → columna "escenario" → cambie el valor y guarde:
 --   normal     funcionamiento normal
 --   falla      el congelador deja de enfriar (+0,5 °C/min): alarma en ~30 min
 --   puerta     puerta abierta: pico de 10 min que NO debe alarmar
@@ -511,6 +538,8 @@ create table if not exists public.simulador_config (
   url_proyecto   text not null,
   clave_publica  text not null
 );
+-- Hasta cuándo se considera abierto el simulador visual (lo renueva su latido)
+alter table public.simulador_config add column if not exists visual_activo_hasta timestamptz;
 -- Sin políticas: ningún usuario del portal puede leer estas tablas (contienen tokens)
 alter table public.simulador        enable row level security;
 alter table public.simulador_config enable row level security;
@@ -542,7 +571,11 @@ declare
 begin
   select * into c from simulador_config where id = 1;
   if c.id is null or c.url_proyecto like '%TU-PROYECTO%' then
-    raise notice 'Falta configurar la tabla simulador_config (paso 4 de la guía).';
+    raise notice 'Falta configurar la tabla simulador_config (paso A5 de la guía).';
+    return 0;
+  end if;
+  -- El simulador visual está abierto: él envía las lecturas, el respaldo descansa
+  if c.visual_activo_hasta > now() then
     return 0;
   end if;
 
@@ -581,14 +614,125 @@ $$;
 
 revoke execute on function public.simular_sensores() from public, anon, authenticated;
 
+-- Latido del simulador visual: "sigo abierto". Pide un token de nodo válido
+-- para que nadie más pueda apagar el respaldo.
+create or replace function public.simulador_latido(jsonb)
+returns jsonb
+language plpgsql security definer set search_path = public, extensions
+as $$
+begin
+  if not exists (select 1 from dispositivos
+                  where activo and token_hash = encode(digest(coalesce($1 ->> 'token', ''), 'sha256'), 'hex')) then
+    raise sqlstate 'PT401' using message = 'No autorizado.';
+  end if;
+  update simulador_config set visual_activo_hasta = now() + interval '3 minutes' where id = 1;
+  return jsonb_build_object('ok', true, 'respaldo_en_pausa_hasta', now() + interval '3 minutes');
+end;
+$$;
+revoke execute on function public.simulador_latido(jsonb) from public;
+grant execute on function public.simulador_latido(jsonb) to anon, authenticated;
+
 
 -- =========================================================
--- 8. TAREAS PROGRAMADAS (pg_cron)
+-- 8. AVISOS AL TELÉFONO (notificaciones push de la app)
+-- Cuando se abre o se resuelve una alarma, la base llama a la función
+-- "enviar-avisos" (supabase/functions/enviar-avisos), que manda la
+-- notificación a cada teléfono del comercio que activó los avisos.
+-- Configuración: paso A7 de docs/nube-paso-a-paso.md.
+-- =========================================================
+
+-- Teléfonos (o computadoras) que activaron los avisos
+create table if not exists public.suscripciones_push (
+  endpoint     text primary key,
+  user_id      uuid not null references auth.users (id) on delete cascade,
+  p256dh       text not null,
+  auth         text not null,
+  dispositivo  text,
+  creado_en    timestamptz not null default now()
+);
+alter table public.suscripciones_push enable row level security;  -- solo por las funciones de abajo
+
+-- El usuario guarda (o actualiza) la suscripción de SU teléfono
+create or replace function public.guardar_suscripcion(p_endpoint text, p_p256dh text, p_auth text, p_dispositivo text default null)
+returns void
+language plpgsql security definer set search_path = public
+as $$
+begin
+  if auth.uid() is null then
+    raise sqlstate 'PT401' using message = 'Inicie sesión para activar los avisos.';
+  end if;
+  insert into suscripciones_push (endpoint, user_id, p256dh, auth, dispositivo)
+  values (p_endpoint, auth.uid(), p_p256dh, p_auth, left(p_dispositivo, 200))
+  on conflict (endpoint) do update
+    set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth,
+        dispositivo = excluded.dispositivo, creado_en = now();
+end;
+$$;
+
+create or replace function public.borrar_suscripcion(p_endpoint text)
+returns void
+language sql security definer set search_path = public
+as $$
+  delete from suscripciones_push where endpoint = p_endpoint and user_id = auth.uid();
+$$;
+
+revoke execute on function public.guardar_suscripcion(text, text, text, text) from public, anon;
+revoke execute on function public.borrar_suscripcion(text) from public, anon;
+grant execute on function public.guardar_suscripcion(text, text, text, text) to authenticated;
+grant execute on function public.borrar_suscripcion(text) to authenticated;
+
+-- Dirección de la función y secreto compartido (privado: sin políticas)
+create table if not exists public.avisos_config (
+  id           int primary key default 1 check (id = 1),
+  url_funcion  text not null,
+  secreto      text not null
+);
+alter table public.avisos_config enable row level security;
+
+-- Al abrirse o resolverse una alarma, pedir a la función que avise
+create or replace function public.avisar_alarma()
+returns trigger
+language plpgsql security definer set search_path = public
+as $$
+declare
+  c        avisos_config;
+  v_evento text;
+begin
+  if tg_op = 'INSERT' then
+    v_evento := 'nueva';
+  elsif new.estado = 'resuelta' and old.estado is distinct from 'resuelta' then
+    v_evento := 'resuelta';
+  else
+    return new;
+  end if;
+
+  select * into c from avisos_config where id = 1;
+  if c.id is null or c.url_funcion like '%TU-PROYECTO%' then
+    return new;   -- avisos todavía no configurados: la alarma igual se ve en la app
+  end if;
+
+  perform net.http_post(
+    url     := c.url_funcion,
+    body    := jsonb_build_object('alarma_id', new.id, 'evento', v_evento),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer ' || c.secreto)
+  );
+  return new;
+end;
+$$;
+revoke execute on function public.avisar_alarma() from public, anon, authenticated;
+
+drop trigger if exists alarmas_avisar on public.alarmas;
+create trigger alarmas_avisar after insert or update of estado on public.alarmas
+  for each row execute function public.avisar_alarma();
+
+
+-- =========================================================
+-- 9. TAREAS PROGRAMADAS (pg_cron)
 -- Volver a ejecutar estas líneas no duplica tareas: se reemplazan por nombre.
 -- Para ver si corren: Integrations → Cron (o la tabla cron.job_run_details).
 -- =========================================================
 
--- Cada 5 minutos: el simulador envía una lectura de cada congelador
+-- Cada 5 minutos: el simulador de respaldo (solo si el visual está cerrado)
 select cron.schedule('rz-simular-sensores', '*/5 * * * *', $$ select public.simular_sensores(); $$);
 
 -- Cada minuto: abrir y cerrar alarmas (el silencio también avisa)

@@ -782,3 +782,10 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (min-width: 64em) {
   .monitoreo .trust { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- Página única: cómo funciona y contacto ---------- */
+.nota-centro { text-align: center; margin: 1.75rem auto 0; max-width: 40rem; color: var(--gray-600, #5b6475); }
+.contacto__botones { margin-top: 1.5rem; }
+.contacto__correo { display: flex; align-items: center; gap: .45rem; margin-top: 1rem; }
+.contacto__correo .icon { color: var(--navy-700); }
+html { scroll-padding-top: 5rem; } /* las anclas no quedan debajo del encabezado fijo */

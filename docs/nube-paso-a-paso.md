@@ -3,19 +3,19 @@
 Con esta guía, el portal de **Carnicería Puriscaleña** queda funcionando las 24 horas en internet, **sin la computadora encendida**:
 
 - Se abre como página web en la computadora.
-- Se instala como app en el teléfono (desde Chrome).
-- Los dos ven **los mismos datos**, porque leen de la misma base de datos.
-- Un **simulador en la nube** hace de sensor: cada 5 min envía la temperatura de los 2 congeladores.
+- Se instala como app en el teléfono (desde Chrome) y **avisa con notificaciones** cuando hay una alarma.
+- Los dos ven **los mismos datos**, porque leen de la misma base de datos (30 días de lecturas).
+- El **simulador visual** (en su PC) hace de sensores: sus lecturas salen por internet hasta Supabase. Si lo cierra, un **respaldo en la nube** sigue enviando lecturas normales cada 5 min.
 
 ```
-Simulador (Supabase, cada 5 min) ──HTTP──► Ingesta ──► Base de datos ◄── Alarmas (cada minuto)
-                                                             ▲
-                         Computadora (página web) ───────────┤
-                         Teléfono (app instalada) ───────────┘
-            Página publicada en GitHub Pages (con HTTPS)
+ESTA PC                                  INTERNET (Supabase)                         CLIENTE
+Simulador visual ──HTTPS──► Ingesta ──► Base de datos (30 días) ◄── Alarmas (cada minuto)
+(sensor, ESP32, router)                        │        └─► enviar-avisos ──► Notificación
+   │ "latido": sigo abierto                    ▼                               en el teléfono
+   └─► si se cierra, el respaldo en la nube envía cada 5 min      Teléfono (app) y PC (página web)
 ```
 
-Necesita dos cuentas gratuitas: **Supabase** (base de datos) y **GitHub** (publicar la página). Tiempo aproximado: 40 minutos.
+Necesita dos cuentas gratuitas: **Supabase** (base de datos) y **GitHub** (publicar la página). Tiempo aproximado: 1 hora.
 
 ---
 
@@ -79,12 +79,24 @@ select status_code, content, created from net._http_response order by created de
 
 Un `401` o `404` casi siempre significa que la URL o la clave del paso A5 quedaron mal copiadas. Corríjalas en **Table Editor → simulador_config**.
 
+### A7. Avisos al teléfono (notificaciones push)
+1. En VS Code, terminal: `npm.cmd run claves-push`. Aparecen 4 valores; **no cierre la terminal** todavía.
+2. En Supabase: **Edge Functions → Deploy a new function → Via Editor**.
+   - Nombre: `enviar-avisos`
+   - Borre el ejemplo y pegue todo el archivo `supabase/functions/enviar-avisos/index.ts`.
+   - Toque **Deploy function**.
+3. En la función, abra **Details** (o *Settings*) y **desactive *Verify JWT*** (o *Enforce JWT Verification*). Guarde. La función usa su propio secreto.
+4. **Edge Functions → Secrets → Add new secret**: agregue los 4 valores que mostró la terminal (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` con su correo y `AVISOS_SECRETO`).
+5. En el **SQL Editor**, pegue la instrucción `insert into avisos_config ...` que mostró la terminal. Antes, reemplace `TU-PROYECTO` y luego toque **Run**.
+
+La clave **privada** y el **secreto** solo van en Supabase: nunca en el código ni en GitHub.
+
 ---
 
 ## Parte B: GitHub Pages (publicar la página)
 
 ### B1. Conectar el portal con Supabase
-**Envíeme por el chat la Project URL y la clave pública** (las del paso A4). Con ellas creo el archivo `js/config.js` y hago el commit. Desde ese momento el portal usa los datos de la nube en lugar del modo demo.
+**Envíeme por el chat** la Project URL, la clave pública (paso A4) y la `VAPID_PUBLIC_KEY` (paso A7). Las tres son públicas. Con ellas creo `js/config.js` y hago el commit. Desde ese momento el portal usa los datos de la nube en lugar del modo demo.
 
 ### B2. Crear la cuenta de GitHub
 Entre a **https://github.com/signup** y cree la cuenta. El nombre de usuario aparecerá en la dirección de la página: `https://SU-USUARIO.github.io/monitoreo-rz/`.
@@ -115,24 +127,39 @@ En Supabase: **Authentication → URL Configuration → Site URL** → pegue `ht
 | **Teléfono Android** | En **Chrome**, abra la misma dirección e inicie sesión. Toque **Instalar la app en este dispositivo**, o el menú **⋮ → Instalar app** (o *Agregar a la pantalla principal*). Aparece el ícono **Monitoreo RZ**. |
 | **iPhone** | En **Safari**, abra la dirección → botón **Compartir** → **Agregar a inicio**. |
 
-Con la misma cuenta, la computadora y el teléfono muestran **exactamente los mismos datos**. La pantalla se actualiza sola cada vez que llega una lectura (cada 5 min).
+Con la misma cuenta, la computadora y el teléfono muestran **exactamente los mismos datos**. La pantalla se actualiza sola cada vez que llega una lectura.
+
+**Activar los avisos:** en el panel, toque **Activar avisos** y acepte el permiso. Aparece una notificación de prueba. Desde ese momento, cada alarma nueva o resuelta llega como notificación, aunque la app esté cerrada. En iPhone primero hay que instalar la app (iOS 16.4 o superior).
 
 ---
 
-## Parte D: Simular eventos para la presentación
+## Parte D: El simulador visual (para explicar y presentar)
 
-En Supabase: **Table Editor → simulador**. Haga doble clic en la celda **escenario** del congelador, escriba el valor y guarde:
+El simulador muestra el local del cliente: los 2 congeladores con su sensor, un nodo ESP32 por congelador, el router y el camino hasta internet. Cada lectura viaja animada, y el panel **"Qué está pasando"** explica cada paso y muestra la petición HTTP real.
 
-| Escenario | Qué simula | Qué se ve en el portal |
+**Abrirlo** (en esta PC):
+- Con Live Server: clic derecho sobre `simulador/index.html` → **Open with Live Server**.
+- O con `npm.cmd run servidor` → `http://localhost:8080/simulador/`.
+
+**Conectarlo a Supabase** (una sola vez): toque **⚙ Conexión** → *Supabase (internet)* y complete:
+- Project URL y clave pública (paso A4).
+- Tokens de `rz-0001` y `rz-0002`: Supabase → **Table Editor → simulador**, columna `token`.
+- Dirección del portal (la de GitHub Pages), para el botón **Ver portal**.
+
+Todo se guarda solo en ese navegador. Con *Laboratorio en esta PC* envía al servidor local en lugar de Supabase.
+
+| Control | Qué simula | Qué ve el cliente en el teléfono |
 |---|---|---|
-| `normal` | Funcionamiento normal | Todo en verde |
-| `falla` | El congelador deja de enfriar (+0,5 °C por minuto) | Pasa de −12 °C a los ~15 min. **Alarma de temperatura alta** unos 15 min después |
-| `puerta` | Puerta abierta 10 min | Sube y baja sola. **No** alarma (no dura 15 min) |
-| `sin_senal` | El sensor deja de reportar (corte de luz o de internet) | **Alarma "Sin datos"** a los 15 min |
+| 🚪 Abrir / cerrar puerta | Puerta abierta: la temperatura sube | Si se cierra a tiempo, **no** hay alarma (pico normal) |
+| ⚠ Falla del equipo | El compresor deja de enfriar | **Alarma de temperatura alta** + notificación |
+| 🔌 Desconectar sensor | La sonda da −127 °C y la ESP32 no envía | **Alarma "Sin datos"**: el silencio también avisa |
+| Control manual | Usted fija la temperatura con el deslizador | La lectura exacta que eligió |
+| 🌐 Cortar internet | Las ESP32 guardan las lecturas en memoria | "Sin datos"; al volver llega todo en un lote y la gráfica queda completa |
+| 💡 Corte de luz | Se apagan compresores, nodos y router | "Sin datos" y un hueco en la gráfica |
 
-Las alarmas tardan **minutos reales** (el simulador envía cada 5 min). Para la presentación, ponga `falla` en el Congelador 1 **unos 35 minutos antes**. Al terminar, vuelva a poner `normal`.
+**Modo presentación** (arriba a la derecha): una lectura cada 10 s, física 10× más rápida, y el servidor usa reglas de **1 minuto** en lugar de 15. Una falla se ve en el teléfono en unos 2–3 minutos. Se apaga solo 5 minutos después de la última lectura. **Modo real:** una lectura cada 5 min, alarmas a los 15 min.
 
-Para mostrar en vivo de dónde salen los datos: **Table Editor → lecturas** (cada fila es una lectura que llegó) e **Integrations → Cron** (las tareas que corren cada 5 min y cada minuto).
+**Respaldo en la nube:** mientras el simulador está abierto, cada minuto le avisa a Supabase "sigo abierto". Si lo cierra o apaga la PC, en menos de 3 minutos la nube toma el relevo y envía lecturas normales cada 5 min, así el teléfono siempre tiene datos. También puede simular eventos desde **Table Editor → simulador → escenario** (`falla`, `puerta`, `sin_senal`, `normal`).
 
 ---
 
@@ -142,7 +169,9 @@ Para mostrar en vivo de dónde salen los datos: **Table Editor → lecturas** (c
 |---|---|
 | "Correo o contraseña incorrectos" | Revise el usuario en Authentication → Users. Debe estar confirmado (paso A3). |
 | "Tu usuario no tiene un comercio asignado" | Ejecute otra vez la sección `-- 5.` de `datos-puriscalena.sql`. |
-| No llegan lecturas nuevas | Paso A6. |
+| No llegan lecturas nuevas | Paso A6. Si usa el simulador visual, revise el panel "Qué está pasando": muestra el error exacto. |
+| El simulador dice "401" | Los tokens de ⚙ Conexión no coinciden con la tabla `simulador`. |
+| No llegan notificaciones | Revise el paso A7 (función desplegada, *Verify JWT* desactivado, 4 secretos, fila en `avisos_config`). En **Edge Functions → enviar-avisos → Logs** se ve cada envío. |
 | La página de GitHub muestra el **modo demo** | Falta el paso B1 (`js/config.js`). |
 | El teléfono no ofrece "Instalar app" | Use Chrome y la dirección `https://...github.io/...`. Con `http://` no se puede instalar. |
 | El proyecto de Supabase dice **Paused** | Los proyectos gratuitos se pausan tras 7 días sin uso. Entre a supabase.com y toque **Restore**. Abra el portal al menos una vez por semana. |
@@ -150,5 +179,5 @@ Para mostrar en vivo de dónde salen los datos: **Table Editor → lecturas** (c
 ## Límites (para mencionar en la presentación)
 
 - **Es un prototipo:** los datos son simulados y el plan gratuito de Supabase no garantiza funcionamiento continuo. Para clientes reales haría falta el plan Pro y un servicio externo que vigile que las tareas sigan corriendo.
-- **Avisos:** las alarmas se ven en el portal. Enviarlas por WhatsApp, Telegram o SMS es la fase siguiente (`docs/notificaciones.md`).
+- **Avisos:** llegan como notificación de la app. En iPhone solo con la app instalada (iOS 16.4+). WhatsApp o SMS serían una fase siguiente (`docs/notificaciones.md`).
 - **El ESP32 real** usará la misma dirección y el mismo formato que el simulador (`docs/esp32-api.md`). Solo cambia de dónde salen los datos.

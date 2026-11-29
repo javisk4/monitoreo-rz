@@ -41,7 +41,8 @@ function mapEquipo(f) {
     umbral_alarma: Number(f.umbral_alarma),
     meta: Number(f.meta),
     min_persistencia: Number(f.min_persistencia),
-    min_sin_datos: Number(f.min_sin_datos)
+    min_sin_datos: Number(f.min_sin_datos),
+    presentacion_hasta: f.presentacion_hasta ? Date.parse(f.presentacion_hasta) : null
   };
 }
 
@@ -179,6 +180,17 @@ export async function crearProveedorSupabase(config) {
       const alarmas = await this.listAlarmas({ equipoId, desde: desdeCrudas });
       filas.push(...resumenDiario(lecturas, equipo, alarmas, desdeCrudas, hasta));
       return filas;
+    },
+
+    /* Avisos push: guarda o borra la suscripción de ESTE dispositivo */
+    async guardarSuscripcion({ endpoint, p256dh, auth, dispositivo }) {
+      await verificar(await sb.rpc("guardar_suscripcion", {
+        p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth, p_dispositivo: dispositivo
+      }));
+    },
+
+    async borrarSuscripcion(endpoint) {
+      await verificar(await sb.rpc("borrar_suscripcion", { p_endpoint: endpoint }));
     },
 
     subscribe({ onLectura, onAlarma } = {}) {

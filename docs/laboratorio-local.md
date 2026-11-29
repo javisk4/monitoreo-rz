@@ -9,6 +9,8 @@ Sensor DS18B20 → ESP32 → Wi-Fi / módem → servidor → portal web
 
 El servidor local usa **el mismo contrato** que Supabase (ver `esp32-api.md`): la misma dirección `/rest/v1/rpc/ingesta`, el encabezado `X-Device-Token` y el mismo JSON.
 
+> **Simulador visual:** con el servidor corriendo, abra `http://localhost:8080/simulador/`. Es el mismo simulador de la presentación (botones de puerta, falla, sensor, internet y luz) y por defecto envía a este servidor local.
+
 ## 1. Arrancar (dos terminales en VS Code)
 
 **Terminal 1: el servidor**

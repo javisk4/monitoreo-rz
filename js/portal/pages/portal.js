@@ -7,6 +7,7 @@ import {
 import { estadoEquipo } from "../rules.js";
 import { formatTemp, formatHora, formatHace, formatFechaHora } from "../format.js";
 import { minigrafica } from "../charts.js";
+import { montarBotonAvisos } from "../push.js";
 
 const DIA = 24 * 60 * 60 * 1000;
 
@@ -18,6 +19,7 @@ const contBanner = document.querySelector("[data-banner-alarmas]");
 const resumen = document.querySelector("[data-resumen]");
 
 montarBotonSonido(document.querySelector("[data-sonido]"), ctx.config.sonido);
+montarBotonAvisos(document.querySelector("[data-avisos]"), datos, ctx.config);
 montarPanelDemo(document.querySelector("[data-panel-demo]"), datos);
 
 function tarjeta(equipo, lecturas, alarmasEquipo, ahora) {

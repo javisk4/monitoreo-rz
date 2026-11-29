@@ -83,12 +83,17 @@
       <section class="panel" aria-labelledby="grafica-titulo">
         <div class="panel-cabecera">
           <h2 id="grafica-titulo">Temperatura</h2>
-          <div class="rango-selector" role="group" aria-label="Rango de la gráfica">
-            <button type="button" data-rango="12h" aria-pressed="false">12 h</button>
-            <button type="button" data-rango="24h" aria-pressed="true">24 h</button>
-            <button type="button" data-rango="7d" aria-pressed="false">7 días</button>
-            <button type="button" data-rango="30d" aria-pressed="false">30 días</button>
-          </div>
+          <label class="rango-selector">
+            <span>Ver</span>
+            <select data-rango-select aria-label="Período de la gráfica">
+              <option value="1h">Última hora</option>
+              <option value="4h">Últimas 4 horas</option>
+              <option value="12h">Últimas 12 horas</option>
+              <option value="24h" selected>Últimas 24 horas</option>
+              <option value="7d">Últimos 7 días</option>
+              <option value="30d">Últimos 30 días</option>
+            </select>
+          </label>
         </div>
         <div class="grafica-caja">
           <canvas id="grafica" role="img" aria-label="Gráfica de temperatura"></canvas>

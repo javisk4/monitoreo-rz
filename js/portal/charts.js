@@ -11,6 +11,7 @@ import {
 
 const MIN = 60 * 1000;
 const HORA = 60 * MIN;
+const POR_HORAS = new Set(["1h", "4h", "12h", "24h"]); // eje X con horas; el resto, con fechas
 const DIA = 24 * HORA;
 
 const COLOR = {
@@ -102,8 +103,9 @@ export function minigrafica(lecturas, equipo, desde, hasta) {
 // Marcas del eje X alineadas a horas/días de Costa Rica
 function marcasX(desde, hasta, rango) {
   const marcas = [];
-  if (rango === "12h" || rango === "24h") {
-    const paso = rango === "12h" ? 2 * HORA : 4 * HORA;
+  if (POR_HORAS.has(rango)) {
+    // Marcas cada 10 min (1 h), 30 min (4 h), 2 h (12 h) o 4 h (24 h)
+    const paso = { "1h": 10 * MIN, "4h": 30 * MIN, "12h": 2 * HORA, "24h": 4 * HORA }[rango];
     for (let t = inicioDiaCR(desde); t <= hasta; t += paso) if (t >= desde) marcas.push(t);
   } else {
     const salto = rango === "7d" ? 1 : 5;
@@ -160,7 +162,7 @@ function etiqueta(ctx, area, yPix, texto, color) {
 
 /**
  * Crea (o reemplaza) la gráfica de temperatura en un <canvas>.
- * @param rango "12h" | "24h" | "7d" | "30d" (formato del eje X)
+ * @param rango "1h" | "4h" | "12h" | "24h" | "7d" | "30d" (formato del eje X)
  */
 export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, rango }) {
   const Chart = window.Chart;
@@ -187,7 +189,7 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
         data: datos,
         borderColor: COLOR.linea,
         borderWidth: 2,
-        pointRadius: rango === "12h" ? 2.5 : 0, // en 12 h se ve cada lectura
+        pointRadius: { "1h": 4, "4h": 3, "12h": 2.5 }[rango] || 0, // en rangos cortos se ve cada lectura
         pointHoverRadius: 4,
         pointHoverBackgroundColor: COLOR.linea,
         spanGaps: false,
@@ -210,7 +212,7 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
           ticks: {
             color: COLOR.texto,
             maxRotation: 0,
-            callback: (v) => (rango === "12h" || rango === "24h" ? formatHora(v) : formatFecha(v))
+            callback: (v) => (POR_HORAS.has(rango) ? formatHora(v) : formatFecha(v))
           },
           grid: { color: COLOR.rejilla }
         },

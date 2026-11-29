@@ -4,15 +4,20 @@ import {
   iniciarPortal, revisarAlarmas, crearRepintado, esc, icono,
   estadoHTML, estadoAlarmaHTML, limitesHTML, descripcionEquipo
 } from "../ui.js";
-import { estadoEquipo, excursiones } from "../rules.js";
+import { estadoEquipo, excursiones, reglasVigentes } from "../rules.js";
 import { estadisticas } from "../stats.js";
 import { formatTemp, formatNumero, formatFechaHora, formatDuracion, formatHace } from "../format.js";
 import { graficoTemperatura } from "../charts.js";
 
 const MIN = 60 * 1000;
 const DIA = 24 * 60 * MIN;
-const RANGOS = { "12h": DIA / 2, "24h": DIA, "7d": 7 * DIA, "30d": 30 * DIA };
-const NOMBRE_RANGO = { "12h": "últimas 12 horas", "24h": "últimas 24 horas", "7d": "últimos 7 días", "30d": "últimos 30 días" };
+const HORA = 60 * MIN;
+const RANGOS = { "1h": HORA, "4h": 4 * HORA, "12h": 12 * HORA, "24h": DIA, "7d": 7 * DIA, "30d": 30 * DIA };
+// Texto del período, con su artículo: "Sin eventos en «la última hora»"
+const NOMBRE_RANGO = {
+  "1h": "la última hora", "4h": "las últimas 4 horas", "12h": "las últimas 12 horas",
+  "24h": "las últimas 24 horas", "7d": "los últimos 7 días", "30d": "los últimos 30 días"
+};
 
 const ctx = await iniciarPortal();
 const { datos } = ctx;
@@ -32,22 +37,29 @@ document.title = equipo.nombre + " | Portal Refrigeración RZ";
 document.querySelector("[data-nombre]").textContent = equipo.nombre;
 document.querySelector("[data-descripcion]").textContent = descripcionEquipo(equipo);
 document.querySelector("[data-limites]").innerHTML = limitesHTML(equipo);
-document.querySelector("[data-parametros]").innerHTML =
-  "<div><dt>Alarma si supera</dt><dd>" + formatTemp(equipo.umbral_alarma) + "</dd></div>" +
-  "<div><dt>Meta</dt><dd>≤ " + formatTemp(equipo.meta) + "</dd></div>" +
-  "<div><dt>Tiempo antes de alarmar</dt><dd>" + equipo.min_persistencia + " min</dd></div>" +
-  "<div><dt>Alarma «Sin datos» tras</dt><dd>" + equipo.min_sin_datos + " min sin lecturas</dd></div>" +
-  "<div><dt>Sensor</dt><dd>" + esc(equipo.device_id || "—") + "</dd></div>";
+function pintarParametros(ahora) {
+  const r = reglasVigentes(equipo, ahora);
+  const nota = r.en_presentacion ? " <small>(modo presentación)</small>" : "";
+  document.querySelector("[data-parametros]").innerHTML =
+    "<div><dt>Alarma si supera</dt><dd>" + formatTemp(equipo.umbral_alarma) + "</dd></div>" +
+    "<div><dt>Meta</dt><dd>≤ " + formatTemp(equipo.meta) + "</dd></div>" +
+    "<div><dt>Tiempo antes de alarmar</dt><dd>" + r.min_persistencia + " min" + nota + "</dd></div>" +
+    "<div><dt>Alarma «Sin datos» tras</dt><dd>" + r.min_sin_datos + " min sin lecturas" + nota + "</dd></div>" +
+    "<div><dt>Sensor</dt><dd>" + esc(equipo.device_id || "—") + "</dd></div>";
+}
+pintarParametros(Date.now());
 
 /* ---------- Selector de rango ---------- */
+// Lista desplegable; la elección se recuerda en este dispositivo
+const CLAVE_RANGO = "rz-portal-rango";
+const selectorRango = document.querySelector("[data-rango-select]");
 let rango = "24h";
-const botonesRango = document.querySelectorAll("[data-rango]");
-botonesRango.forEach((b) => {
-  b.addEventListener("click", () => {
-    rango = b.dataset.rango;
-    botonesRango.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    pintar();
-  });
+try { const guardado = localStorage.getItem(CLAVE_RANGO); if (RANGOS[guardado]) rango = guardado; } catch { /* modo privado */ }
+selectorRango.value = rango;
+selectorRango.addEventListener("change", () => {
+  rango = selectorRango.value;
+  try { localStorage.setItem(CLAVE_RANGO, rango); } catch { /* modo privado */ }
+  pintar();
 });
 
 /* ---------- Eventos: alarmas + picos que no alarmaron ---------- */
@@ -74,7 +86,7 @@ function eventosHTML(alarmas, lecturas, desde, ahora) {
     });
   }
 
-  for (const ex of excursiones(equipo, lecturas)) {
+  for (const ex of excursiones(reglasVigentes(equipo, ahora), lecturas)) {
     if (ex.alarma || ex.inicio < desde) continue;
     items.push({
       t: ex.inicio,
@@ -89,7 +101,7 @@ function eventosHTML(alarmas, lecturas, desde, ahora) {
     });
   }
 
-  if (!items.length) return '<p class="vacio-texto">Sin eventos en las ' + NOMBRE_RANGO[rango] + ".</p>";
+  if (!items.length) return '<p class="vacio-texto">Sin eventos en ' + NOMBRE_RANGO[rango] + ".</p>";
   return '<ul class="eventos">' + items.sort((a, b) => b.t - a.t).map((i) => i.html).join("") + "</ul>";
 }
 
@@ -104,6 +116,7 @@ const pintar = crearRepintado(async () => {
   const alarmas = todas.filter((a) => a.equipo_id === equipo.id && (a.fin === null || a.fin >= desde));
 
   // Estado actual
+  pintarParametros(ahora);
   const est = estadoEquipo(equipo, lecturas, ahora);
   const abierta = alarmas.find((a) => a.fin === null);
   document.querySelector("[data-temp-actual]").textContent = est.ultima ? formatTemp(est.ultima.temp) : "—";
@@ -122,12 +135,13 @@ const pintar = crearRepintado(async () => {
     stat("Máxima", formatTemp(s.max)) +
     stat("Promedio", formatTemp(s.prom)) +
     stat("Tiempo en rango", s.pctEnRango === null ? "—" : formatNumero(s.pctEnRango) + " %");
-  document.querySelector("[data-stats-rango]").textContent = NOMBRE_RANGO[rango] + " · " + s.n + " lecturas";
+  const periodo = NOMBRE_RANGO[rango].replace(/^\S+ /, ""); // sin el artículo
+  document.querySelector("[data-stats-rango]").textContent = periodo.charAt(0).toUpperCase() + periodo.slice(1) + " · " + s.n + " lecturas";
 
   // Gráfica
   const canvas = document.getElementById("grafica");
   canvas.setAttribute("aria-label",
-    "Gráfica de temperatura de las " + NOMBRE_RANGO[rango] + ". Mínima " + formatTemp(s.min) +
+    "Gráfica de temperatura de " + NOMBRE_RANGO[rango] + ". Mínima " + formatTemp(s.min) +
     ", máxima " + formatTemp(s.max) + ". Umbral de alarma " + formatTemp(equipo.umbral_alarma) +
     ", meta " + formatTemp(equipo.meta) + ".");
   graficoTemperatura(canvas, { lecturas, equipo, desde, hasta: ahora, rango });

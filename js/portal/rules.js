@@ -40,6 +40,21 @@ export const VALORES_POR_DEFECTO = {
   min_sin_datos: 15     // minutos sin lecturas (3 lecturas perdidas)
 };
 
+/* ---------- Modo presentación ----------
+   Mientras equipo.presentacion_hasta (ms) esté en el futuro, las mismas
+   reglas usan tiempos cortos para que una falla se vea en ~1 min durante
+   una exposición. Lo activa el simulador visual al enviar lecturas con
+   "presentacion": true; se apaga solo a los 5 min de no recibirlas. */
+export const REGLAS_PRESENTACION = { min_persistencia: 1, min_sin_datos: 1 };
+
+/** Configuración de reglas vigente para el equipo en el instante "ahora". */
+export function reglasVigentes(equipo, ahora) {
+  if (equipo.presentacion_hasta && ahora < equipo.presentacion_hasta) {
+    return { ...equipo, ...REGLAS_PRESENTACION, en_presentacion: true };
+  }
+  return equipo;
+}
+
 /** Crea la configuración de un equipo a partir de un perfil, con ajustes opcionales. */
 export function equipoDesdePerfil(perfil, ajustes = {}) {
   const base = PERFILES[perfil];
@@ -98,6 +113,7 @@ function cerrarTramo(tramo, fin, persistencia) {
      "ahora", mayor que min_sin_datos. El silencio también avisa.
    fin === null significa que la condición sigue ocurriendo. */
 export function detectarAlarmas(equipo, lecturas, ahora) {
+  equipo = reglasVigentes(equipo, ahora);
   const silencio = equipo.min_sin_datos * MINUTO;
   const episodios = [];
 
@@ -129,6 +145,7 @@ export function detectarAlarmas(equipo, lecturas, ahora) {
    - vigilando: la última lectura pasó el umbral pero aún no persiste
      lo suficiente para ser alarma. */
 export function estadoEquipo(equipo, lecturas, ahora) {
+  equipo = reglasVigentes(equipo, ahora);
   const ultima = lecturas[lecturas.length - 1] || null;
   if (!ultima || ahora - ultima.t > equipo.min_sin_datos * MINUTO) {
     return { estado: "sin_datos", ultima, sobreMeta: false, vigilando: false };

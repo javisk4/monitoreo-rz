@@ -42,7 +42,9 @@ const dispositivos = new Map(config.equipos.map((eq) => [eq.device_id, {
   tokenHash: sha256(eq.token),
   ultimoContacto: null
 }]));
-const equiposPublicos = config.equipos.map(({ token, ...publico }) => publico);
+// Lista pública de equipos (sin tokens), con el modo presentación vigente
+const equiposPublicos = () => config.equipos.map(({ token, ...publico }) => publico);
+const PRESENTACION_MS = 5 * 60 * 1000; // se apaga solo a los 5 min sin lecturas "presentacion"
 const equipoPorId = new Map(config.equipos.map((eq) => [eq.id, eq]));
 
 /* ---------- Almacenamiento ---------- */
@@ -167,7 +169,8 @@ async function ingesta(req, res) {
   if (!cuerpo || typeof cuerpo !== "object") return json(res, 400, { error: "El cuerpo no es JSON válido." });
 
   const deviceId = typeof cuerpo.device_id === "string" ? cuerpo.device_id : "";
-  const token = req.headers["x-device-token"] ?? "";
+  // El token va en el encabezado (ESP32) o en el cuerpo (simulador visual del navegador)
+  const token = req.headers["x-device-token"] ?? (typeof cuerpo.token === "string" ? cuerpo.token : "");
   if (!deviceId || !token) return json(res, 401, { error: "Faltan device_id o X-Device-Token." });
 
   // Misma respuesta para "no existe" y "token incorrecto"
@@ -182,6 +185,8 @@ async function ingesta(req, res) {
   if (resultado.error) return json(res, 400, { error: resultado.error });
 
   const { filas, rechazadas } = resultado;
+  // Modo presentación: alarmas en ~1 min mientras el simulador visual lo pida
+  if (cuerpo.presentacion === true) disp.equipo.presentacion_hasta = ahora + PRESENTACION_MS;
   const serie = datos.lecturas[disp.equipo.id];
   const ultimaAntes = serie.length ? serie[serie.length - 1].t : 0;
   const nuevas = agregarSinDuplicar(serie, filas);
@@ -214,7 +219,7 @@ async function api(req, res, url) {
   const ruta = url.pathname.slice("/api/local/".length);
 
   if (req.method === "GET" && ruta === "info") {
-    return json(res, 200, { comercio: config.comercio, equipos: equiposPublicos });
+    return json(res, 200, { comercio: config.comercio, equipos: equiposPublicos() });
   }
 
   if (req.method === "POST" && ruta === "login") {
@@ -284,7 +289,7 @@ const CONFIG_LOCAL = `export const CONFIG = { mode: "local", sonido: false };\n`
 async function archivo(req, res, url) {
   let ruta;
   try { ruta = decodeURIComponent(url.pathname); } catch { return json(res, 400, { error: "Ruta inválida." }); }
-  if (ruta === "/") ruta = "/index.html";
+  if (ruta.endsWith("/")) ruta += "index.html"; // "/" y "/simulador/"
   if (ruta === "/js/config.js") {
     res.writeHead(200, { "Content-Type": TIPOS[".js"], "Cache-Control": "no-store" });
     return res.end(CONFIG_LOCAL);
@@ -314,6 +319,11 @@ const servidor = http.createServer(async (req, res) => {
   try {
     // Misma dirección que en Supabase (/rest/v1/rpc/ingesta); se aceptan también las anteriores
     if (["/rest/v1/rpc/ingesta", "/functions/v1/ingesta", "/ingesta"].includes(url.pathname)) {
+      // El simulador visual puede abrirse desde otra dirección (Live Server): permitir CORS
+      res.setHeader("Access-Control-Allow-Origin", "*");
+      res.setHeader("Access-Control-Allow-Headers", "content-type, apikey, authorization, x-device-token");
+      res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+      if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
       if (req.method !== "POST") return json(res, 405, { error: "Usa POST." });
       return await ingesta(req, res);
     }
