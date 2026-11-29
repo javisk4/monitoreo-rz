@@ -1,5 +1,5 @@
-# Configuración local con claves del proyecto (usar js/config.example.js como base)
-js/config.js
+# js/config.js SÍ se publica: solo tiene la dirección de Supabase y claves públicas
+# (la seguridad de los datos la da Row Level Security en Supabase).
 
 # Respaldos comprimidos locales
 _respaldo/
