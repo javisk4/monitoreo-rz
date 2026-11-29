@@ -1,5 +1,5 @@
 {
-  "_nota": "Configuración del servidor LOCAL de laboratorio. Los tokens son de prueba y solo sirven en su PC. En la nube (Supabase) los tokens se generan al azar y no están en el código.",
+  "_nota": "Configuración del servidor LOCAL de laboratorio. Los tokens son de prueba y solo sirven en su PC. En la nube (Supabase) los tokens se generan al azar y no están en el código. \"clave_configuracion\" es la contraseña de la página Configuración solo en el laboratorio local.",
   "comercio": {
     "id": "local-puriscalena",
     "nombre": "Carnicería Puriscaleña",
@@ -13,14 +13,31 @@
   },
   "equipos": [
     {
-      "id": "congelador-1", "nombre": "Congelador 1", "tipo": "congelacion", "perfil": "congelado",
-      "umbral_alarma": -12, "meta": -18, "min_persistencia": 15, "min_sin_datos": 15,
-      "device_id": "rz-0001", "token": "token-local-0001", "activo": true
+      "id": "congelador-1",
+      "nombre": "Congelador 1",
+      "tipo": "congelacion",
+      "perfil": "congelado",
+      "umbral_alarma": -12,
+      "meta": -18,
+      "min_persistencia": 15,
+      "min_sin_datos": 15,
+      "device_id": "rz-0001",
+      "token": "token-local-0001",
+      "activo": true
     },
     {
-      "id": "congelador-2", "nombre": "Congelador 2", "tipo": "congelacion", "perfil": "congelado",
-      "umbral_alarma": -12, "meta": -18, "min_persistencia": 15, "min_sin_datos": 15,
-      "device_id": "rz-0002", "token": "token-local-0002", "activo": true
+      "id": "congelador-2",
+      "nombre": "Congelador 2",
+      "tipo": "congelacion",
+      "perfil": "congelado",
+      "umbral_alarma": -12,
+      "meta": -18,
+      "min_persistencia": 15,
+      "min_sin_datos": 15,
+      "device_id": "rz-0002",
+      "token": "token-local-0002",
+      "activo": true
     }
-  ]
+  ],
+  "clave_configuracion": "Prueba#1"
 }

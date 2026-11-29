@@ -1,0 +1,163 @@
+/* =========================================================
+   Refrigeración RZ — configuracion.html
+   Configuración de equipos con contraseña de técnico.
+   1. Pide la contraseña (la verifica Supabase; no está en el código).
+   2. Muestra un formulario por equipo: nombre, temperatura ideal,
+      alarma y minutos. Al guardar, Supabase vuelve a verificar la
+      contraseña y revisa que los valores tengan sentido.
+   La contraseña solo se guarda en memoria mientras la página esté
+   abierta: al recargar o salir, hay que escribirla de nuevo.
+   ========================================================= */
+
+import { iniciarPortal, revisarAlarmas, aviso, esc } from "../ui.js";
+import { formatTemp } from "../format.js";
+
+const ctx = await iniciarPortal();
+const { datos, equipos } = ctx;
+document.getElementById("main").setAttribute("aria-busy", "false");
+datos.listAlarmas().then((a) => revisarAlarmas(ctx, a)).catch(() => {});
+
+const secAcceso = document.querySelector("[data-acceso]");
+const secEditor = document.querySelector("[data-editor]");
+const contEquipos = document.querySelector("[data-equipos-config]");
+let clave = null; // solo en memoria
+
+if (typeof datos.verificarClaveAdmin !== "function") {
+  document.querySelector("[data-solo-nube]").hidden = false;
+} else {
+  secAcceso.hidden = false;
+}
+
+/* ---------- Paso 1: contraseña ---------- */
+const formAcceso = document.getElementById("form-acceso");
+const campoClave = document.getElementById("clave-admin");
+const estadoAcceso = document.getElementById("acceso-estado");
+
+function estado(el, texto, tipo) {
+  el.className = "form-status" + (tipo ? " is-" + tipo : "");
+  el.textContent = texto;
+}
+
+formAcceso.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!campoClave.value) {
+    estado(estadoAcceso, "Escriba la contraseña.", "error");
+    campoClave.focus();
+    return;
+  }
+  const boton = formAcceso.querySelector("button");
+  boton.disabled = true;
+  estado(estadoAcceso, "Verificando…");
+  try {
+    if (await datos.verificarClaveAdmin(campoClave.value)) {
+      clave = campoClave.value;
+      campoClave.value = "";
+      estado(estadoAcceso, "");
+      secAcceso.hidden = true;
+      pintarEditor();
+      secEditor.hidden = false;
+      secEditor.querySelector("input")?.focus();
+    } else {
+      estado(estadoAcceso, "Contraseña incorrecta. Después de 5 intentos se bloquea 10 minutos.", "error");
+      campoClave.select();
+    }
+  } catch (err) {
+    estado(estadoAcceso, err.message, "error");
+  } finally {
+    boton.disabled = false;
+  }
+});
+
+document.querySelector("[data-salir-config]").addEventListener("click", () => {
+  clave = null;
+  secEditor.hidden = true;
+  secAcceso.hidden = false;
+  campoClave.focus();
+});
+
+/* ---------- Paso 2: un formulario por equipo ---------- */
+const numero = (v) => String(v).replace(".", ",");
+const leerNumero = (v) => Number(String(v).trim().replace(",", ".").replace("−", "-"));
+
+function formularioHTML(eq) {
+  const id = esc(eq.id);
+  return (
+    '<form class="card config-equipo" data-equipo="' + id + '" novalidate>' +
+      "<h2>" + esc(eq.nombre) + "</h2>" +
+      '<p class="config-equipo__sensor">Sensor ' + esc(eq.device_id || "—") + "</p>" +
+      campo(id, "nombre", "Nombre del equipo", '<input type="text" maxlength="40" value="' + esc(eq.nombre) + '">',
+        "Como lo verá el cliente. Por ejemplo: Congelador de carnes.") +
+      campo(id, "meta", "Temperatura ideal (°C)", '<input type="text" inputmode="decimal" value="' + numero(eq.meta) + '">',
+        "La temperatura a la que debería estar. Para congeladores suele ser −18.") +
+      campo(id, "umbral_alarma", "Alarma si sube de (°C)", '<input type="text" inputmode="decimal" value="' + numero(eq.umbral_alarma) + '">',
+        "Si la temperatura pasa de este valor y se mantiene, se activa la alarma. Debe ser más caliente que la ideal.") +
+      campo(id, "min_persistencia", "Minutos antes de alarmar", '<input type="number" min="5" max="240" step="1" value="' + eq.min_persistencia + '">',
+        "Cuánto tiempo seguido debe estar sobre la alarma. Evita avisos por abrir la puerta un momento. (5 a 240)") +
+      campo(id, "min_sin_datos", "Minutos sin datos antes de alarmar", '<input type="number" min="10" max="240" step="1" value="' + eq.min_sin_datos + '">',
+        "Si el sensor deja de reportar este tiempo (corte de luz o de internet), se avisa. (10 a 240)") +
+      '<div class="config-equipo__pie">' +
+        '<button type="submit" class="btn btn--primary">Guardar cambios</button>' +
+        '<p class="form-status" role="status" aria-live="polite"></p>' +
+      "</div>" +
+    "</form>"
+  );
+}
+
+function campo(id, nombre, etiqueta, control, ayuda) {
+  const idCampo = "cfg-" + id + "-" + nombre;
+  return (
+    '<div class="field">' +
+      '<label for="' + idCampo + '">' + etiqueta + "</label>" +
+      control.replace("<input ", '<input id="' + idCampo + '" name="' + nombre + '" aria-describedby="' + idCampo + '-ayuda" ') +
+      '<small class="field__ayuda" id="' + idCampo + '-ayuda">' + ayuda + "</small>" +
+    "</div>"
+  );
+}
+
+function pintarEditor() {
+  contEquipos.innerHTML = equipos.map(formularioHTML).join("");
+  contEquipos.querySelectorAll("form").forEach((f) => f.addEventListener("submit", guardar));
+}
+
+/** Las mismas reglas que revisa Supabase, para avisar antes de enviar. */
+function validar(v) {
+  if (v.nombre.length < 2 || v.nombre.length > 40) return "El nombre debe tener entre 2 y 40 caracteres.";
+  if (!Number.isFinite(v.meta) || !Number.isFinite(v.umbral_alarma)) return "Escriba las temperaturas como números, por ejemplo −18 o −12,5.";
+  if (v.meta < -40 || v.umbral_alarma > 20) return "Las temperaturas deben estar entre −40 °C y 20 °C.";
+  if (v.meta >= v.umbral_alarma) return "La temperatura ideal debe ser más fría que la de alarma.";
+  if (!(v.min_persistencia >= 5 && v.min_persistencia <= 240)) return "Los minutos antes de alarmar deben estar entre 5 y 240.";
+  if (!(v.min_sin_datos >= 10 && v.min_sin_datos <= 240)) return "Los minutos sin datos deben estar entre 10 y 240.";
+  return "";
+}
+
+async function guardar(e) {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const eq = ctx.equiposPorId.get(f.dataset.equipo);
+  const salida = f.querySelector(".form-status");
+  const v = {
+    id: eq.id,
+    nombre: f.elements.nombre.value.trim(),
+    meta: leerNumero(f.elements.meta.value),
+    umbral_alarma: leerNumero(f.elements.umbral_alarma.value),
+    min_persistencia: Math.round(Number(f.elements.min_persistencia.value)),
+    min_sin_datos: Math.round(Number(f.elements.min_sin_datos.value))
+  };
+  const problema = validar(v);
+  if (problema) return estado(salida, problema, "error");
+
+  const boton = f.querySelector("button");
+  boton.disabled = true;
+  estado(salida, "Guardando…");
+  try {
+    await datos.guardarEquipo(clave, v);
+    Object.assign(eq, { ...v, meta: Math.round(v.meta * 10) / 10, umbral_alarma: Math.round(v.umbral_alarma * 10) / 10 });
+    f.querySelector("h2").textContent = eq.nombre;
+    estado(salida, "Guardado: ideal " + formatTemp(eq.meta) + " o más frío, alarma si sube de " + formatTemp(eq.umbral_alarma) + ".", "ok");
+    aviso("Cambios guardados en " + eq.nombre + ".");
+  } catch (err) {
+    estado(salida, err.message, "error");
+  } finally {
+    boton.disabled = false;
+  }
+}

@@ -118,6 +118,16 @@ export function crearProveedorLocal(config = {}) {
       return resumenDiario(lecturas, equipo, alarmas, desde, hasta);
     },
 
+    /* Configuración de equipos (contraseña del laboratorio en servidor/equipos-local.json) */
+    async verificarClaveAdmin(clave) {
+      return (await pedir(base + "/api/local/admin/verificar", { method: "POST", body: JSON.stringify({ clave }) })).ok === true;
+    },
+
+    async guardarEquipo(clave, datos) {
+      const r = await pedir(base + "/api/local/admin/equipo", { method: "POST", body: JSON.stringify({ clave, ...datos }) });
+      if (r.ok !== true) throw new Error(r.error || "No se pudo guardar.");
+    },
+
     subscribe({ onLectura, onAlarma } = {}) {
       // Agrupa avisos seguidos (un lote de 3 nodos) en un solo repintado
       let pendiente = null;

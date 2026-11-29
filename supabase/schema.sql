@@ -748,5 +748,103 @@ select cron.schedule('rz-cerrar-bitacora', '15 6 * * *', $$ select public.cerrar
 select cron.schedule('rz-purgar-lecturas', '30 9 * * *',
   $$ delete from public.lecturas where registrado_en < now() - interval '30 days'; $$);
 
+-- =========================================================
+-- 10. CONFIGURACIÓN DE EQUIPOS (página configuracion.html)
+-- Dentro del portal, con una contraseña de técnico aparte. Permite
+-- cambiar nombre, temperatura ideal, alarma y minutos de cada equipo.
+-- La contraseña se guarda CIFRADA (bcrypt) y nunca va en el código.
+-- Para fijarla o cambiarla (en el SQL Editor, con SU contraseña):
+--   insert into admin_config (id, clave_hash) values (1, extensions.crypt('SU-CLAVE', extensions.gen_salt('bf')))
+--   on conflict (id) do update set clave_hash = excluded.clave_hash;
+-- Protección: tras 5 intentos fallidos, 10 minutos de bloqueo por usuario.
+-- =========================================================
+create table if not exists public.admin_config (
+  id          int primary key default 1 check (id = 1),
+  clave_hash  text not null
+);
+create table if not exists public.admin_intentos (
+  user_id    uuid not null,
+  intento_en timestamptz not null default now()
+);
+create index if not exists admin_intentos_idx on public.admin_intentos (user_id, intento_en desc);
+alter table public.admin_config   enable row level security;  -- sin políticas: privadas
+alter table public.admin_intentos enable row level security;
+
+create or replace function public.verificar_clave_admin(p_clave text)
+returns boolean
+language plpgsql security definer set search_path = public, extensions
+as $$
+declare
+  v_hash text;
+begin
+  if auth.uid() is null then
+    raise sqlstate 'PT401' using message = 'Inicie sesión primero.';
+  end if;
+  if (select count(*) from admin_intentos
+       where user_id = auth.uid() and intento_en > now() - interval '10 minutes') >= 5 then
+    raise sqlstate 'PT429' using message = 'Demasiados intentos. Espere 10 minutos e intente de nuevo.';
+  end if;
+  select clave_hash into v_hash from admin_config where id = 1;
+  if v_hash is null then
+    raise sqlstate 'PT409' using message = 'Todavía no hay contraseña de configuración. Fíjela en Supabase (schema.sql, sección 10).';
+  end if;
+  if crypt(coalesce(p_clave, ''), v_hash) = v_hash then
+    delete from admin_intentos where user_id = auth.uid();
+    return true;
+  end if;
+  insert into admin_intentos (user_id) values (auth.uid());
+  return false;
+end;
+$$;
+
+create or replace function public.guardar_equipo(
+  p_clave text, p_equipo_id uuid, p_nombre text, p_meta numeric, p_umbral numeric,
+  p_min_persistencia int, p_min_sin_datos int
+)
+returns jsonb
+language plpgsql security definer set search_path = public, extensions
+as $$
+declare
+  v_nombre text := btrim(coalesce(p_nombre, ''));
+begin
+  -- Si la contraseña es incorrecta se RESPONDE (no se lanza error): así el
+  -- intento fallido queda guardado y cuenta para el bloqueo de 5 intentos.
+  if not verificar_clave_admin(p_clave) then
+    return jsonb_build_object('ok', false, 'error', 'Contraseña de configuración incorrecta.');
+  end if;
+  if not puede_ver_equipo(p_equipo_id) then
+    raise sqlstate 'PT403' using message = 'Ese equipo no pertenece a su comercio.';
+  end if;
+  -- Validaciones en palabras sencillas (también se revisan en la página)
+  if length(v_nombre) < 2 or length(v_nombre) > 40 then
+    raise sqlstate 'PT400' using message = 'El nombre debe tener entre 2 y 40 caracteres.';
+  end if;
+  if p_meta is null or p_umbral is null or p_meta < -40 or p_umbral > 20 then
+    raise sqlstate 'PT400' using message = 'Revise las temperaturas: deben estar entre −40 °C y 20 °C.';
+  end if;
+  if p_meta >= p_umbral then
+    raise sqlstate 'PT400' using message = 'La temperatura ideal debe ser más fría que la de alarma.';
+  end if;
+  if p_min_persistencia is null or p_min_persistencia not between 5 and 240 then
+    raise sqlstate 'PT400' using message = 'Los minutos antes de alarmar deben estar entre 5 y 240.';
+  end if;
+  if p_min_sin_datos is null or p_min_sin_datos not between 10 and 240 then
+    raise sqlstate 'PT400' using message = 'Los minutos sin datos deben estar entre 10 y 240.';
+  end if;
+
+  update equipos
+     set nombre = v_nombre, meta = round(p_meta, 1), umbral_alarma = round(p_umbral, 1),
+         min_persistencia = p_min_persistencia, min_sin_datos = p_min_sin_datos
+   where id = p_equipo_id;
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+revoke execute on function public.verificar_clave_admin(text) from public, anon;
+revoke execute on function public.guardar_equipo(text, uuid, text, numeric, numeric, int, int) from public, anon;
+grant execute on function public.verificar_clave_admin(text) to authenticated;
+grant execute on function public.guardar_equipo(text, uuid, text, numeric, numeric, int, int) to authenticated;
+
+
 -- Permisos de service_role sobre TODAS las tablas (incluidas las creadas en las secciones 7 y 8)
 grant all on all tables in schema public to service_role;

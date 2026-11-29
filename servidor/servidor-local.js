@@ -256,6 +256,30 @@ async function api(req, res, url) {
     return json(res, 200, { ok: true });
   }
 
+  // Configuración de equipos (misma validación que guardar_equipo en Supabase)
+  if (req.method === "POST" && (ruta === "admin/verificar" || ruta === "admin/equipo")) {
+    let c = {};
+    try { c = JSON.parse(await leerCuerpo(req)); } catch { /* cuerpo vacío */ }
+    if (c.clave !== config.clave_configuracion) return json(res, 200, { ok: false, error: "Contraseña de configuración incorrecta." });
+    if (ruta === "admin/verificar") return json(res, 200, { ok: true });
+    const eq = equipoPorId.get(c.id);
+    if (!eq) return json(res, 404, { error: "No encontramos ese equipo." });
+    const nombre = String(c.nombre || "").trim();
+    const meta = Number(c.meta), umbral = Number(c.umbral_alarma);
+    const per = Number(c.min_persistencia), sin = Number(c.min_sin_datos);
+    const problema =
+      nombre.length < 2 || nombre.length > 40 ? "El nombre debe tener entre 2 y 40 caracteres." :
+      !Number.isFinite(meta) || !Number.isFinite(umbral) || meta < -40 || umbral > 20 ? "Revise las temperaturas: deben estar entre −40 °C y 20 °C." :
+      meta >= umbral ? "La temperatura ideal debe ser más fría que la de alarma." :
+      !(per >= 5 && per <= 240) ? "Los minutos antes de alarmar deben estar entre 5 y 240." :
+      !(sin >= 10 && sin <= 240) ? "Los minutos sin datos deben estar entre 10 y 240." : "";
+    if (problema) return json(res, 400, { error: problema });
+    Object.assign(eq, { nombre, meta: Math.round(meta * 10) / 10, umbral_alarma: Math.round(umbral * 10) / 10, min_persistencia: Math.round(per), min_sin_datos: Math.round(sin) });
+    log("⚙️  Configuración: " + eq.nombre + " · ideal " + formatoTemp(eq.meta) + " · alarma " + formatoTemp(eq.umbral_alarma));
+    emitir("lectura", { equipo_id: eq.id, t: null, temp: null });
+    return json(res, 200, { ok: true });
+  }
+
   if (req.method === "GET" && ruta === "nodos") {
     return json(res, 200, [...dispositivos.values()].map((d) => ({
       device_id: d.equipo.device_id, equipo: d.equipo.nombre, ultimo_contacto: d.ultimoContacto

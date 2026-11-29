@@ -472,3 +472,21 @@ body.portal { padding-bottom: 0; background: var(--gray-50); }
 .equipo-cabecera__ultimo { display: flex; flex-direction: column; gap: .1rem; font-size: .85rem; line-height: 1.35; }
 .leyenda { font-size: .76rem; gap: .35rem 1rem; margin-top: .75rem; }
 .leyenda .muestra { width: 1.2rem; }
+
+/* ---------- Configuración de equipos ---------- */
+.config-acceso { display: grid; justify-items: center; }
+.config-acceso__form { width: 100%; max-width: 26rem; display: grid; gap: .8rem; }
+.config-acceso__form h2 { margin: .4rem 0 0; font-size: 1.2rem; }
+.config-acceso__form p { margin: 0; color: var(--gray-600); }
+.config-equipos { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.config-equipo { display: grid; gap: .9rem; }
+.config-equipo h2 { margin: 0; font-size: 1.2rem; }
+.config-equipo__sensor { margin: -.6rem 0 0; color: var(--gray-600); font-size: .85rem; }
+.config-equipo .field { display: grid; gap: .3rem; }
+.config-equipo input { font: inherit; padding: .65rem .8rem; border: 1.5px solid var(--gray-200); border-radius: 10px; width: 100%; }
+.config-equipo input:focus-visible, .config-acceso__form input:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+.field__ayuda { color: var(--gray-600); font-size: .8rem; line-height: 1.35; }
+.config-equipo__pie { display: grid; gap: .5rem; }
+.config-aviso, .config-nota { margin: 0; color: var(--gray-600); }
+.config-nota { text-align: center; margin-top: 1.25rem; }
+.config-acceso[hidden], [data-editor][hidden], .config-aviso[hidden] { display: none; }

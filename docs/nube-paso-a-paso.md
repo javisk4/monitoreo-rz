@@ -124,7 +124,7 @@ En Supabase: **Authentication → URL Configuration → Site URL** → pegue `ht
 | Dónde | Cómo |
 |---|---|
 | **Computadora** | Abra `https://SU-USUARIO.github.io/monitoreo-rz/` → **Ingresar al monitoreo** → correo y contraseña del paso A3. |
-| **Teléfono Android** | En **Chrome**, abra la misma dirección e inicie sesión. Toque **Instalar la app en este dispositivo**, o el menú **⋮ → Instalar app** (o *Agregar a la pantalla principal*). Aparece el ícono **Monitoreo RZ**. |
+| **Teléfono Android** | En **Chrome**, abra la misma dirección e inicie sesión. Toque el menú **⋮ → Instalar app** (o *Agregar a la pantalla principal*). Aparece el ícono **Monitoreo RZ**. |
 | **iPhone** | En **Safari**, abra la dirección → botón **Compartir** → **Agregar a inicio**. |
 
 Con la misma cuenta, la computadora y el teléfono muestran **exactamente los mismos datos**. La pantalla se actualiza sola cada vez que llega una lectura.

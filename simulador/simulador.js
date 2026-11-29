@@ -22,6 +22,8 @@ const VELOCIDAD = { real: 1, presentacion: 10 };        // la física va 10× m�
 const INTERVALO_S = { real: 300, presentacion: 10 };    // segundos entre lecturas
 const LATIDO_S = 60;                                     // "el simulador está abierto" (solo Supabase)
 
+// umbral/meta solo colorean la pantallita del simulador; las alarmas reales usan
+// la configuración guardada en Supabase (página Configuración del portal).
 const EQUIPOS = [
   { n: 1, deviceId: "rz-0001", nombre: "Congelador 1", base: -19.2, amplitud: 1.2, periodoMin: 60, umbral: -12, meta: -18 },
   { n: 2, deviceId: "rz-0002", nombre: "Congelador 2", base: -19.6, amplitud: 1.0, periodoMin: 50, umbral: -12, meta: -18 }
@@ -295,7 +297,7 @@ function pintar() {
     u.enviada.textContent = eq.ultimaEnviada === null ? "—" : fmtTemp(eq.ultimaEnviada);
     u.hace.textContent = eq.ultimaEnviadaEn ? "hace " + Math.round((Date.now() - eq.ultimaEnviadaEn) / 1000) + " s" : "todavía no se envía";
     const [texto, tipo] = etiquetaEstado(eq);
-    u.estado.textContent = eq.temp > eq.umbral && !estado.sinLuz ? texto + " · sobre −12 °C" : texto;
+    u.estado.textContent = eq.temp > eq.umbral && !estado.sinLuz ? texto + " · pasó el límite" : texto;
     u.estado.className = "etiqueta" + (tipo || eq.temp > eq.umbral ? " is-" + (eq.temp > eq.umbral ? "alerta" : tipo) : "");
     u.puerta.setAttribute("aria-pressed", String(eq.puerta));
     u.puerta.textContent = eq.puerta ? "🚪 Cerrar puerta" : "🚪 Abrir puerta";
@@ -352,15 +354,15 @@ for (const eq of EQUIPOS) {
   eq.ui.puerta.addEventListener("click", () => {
     eq.puerta = !eq.puerta;
     anotar(eq.puerta
-      ? eq.nombre + ": se abrió la puerta. La temperatura sube. Si se cierra pronto (antes de " + rapidez() + " sobre −12 °C), no hay alarma: es un pico normal."
+      ? eq.nombre + ": se abrió la puerta. La temperatura sube. Si se cierra pronto (antes de " + rapidez() + " sobre el límite de alarma), no hay alarma: es un pico normal."
       : eq.nombre + ": se cerró la puerta. El compresor recupera la temperatura.", "evento");
     pintar();
   });
   eq.ui.falla.addEventListener("click", () => {
     eq.falla = !eq.falla;
     anotar(eq.falla
-      ? eq.nombre + ": FALLA del equipo (el compresor dejó de enfriar). La temperatura sube sin parar; tras " + rapidez() + " sobre −12 °C el servidor abre la alarma y avisa al teléfono."
-      : eq.nombre + ": equipo reparado. Cuando una lectura vuelva a estar bajo −12 °C, la alarma se resuelve sola.", "evento");
+      ? eq.nombre + ": FALLA del equipo (el compresor dejó de enfriar). La temperatura sube sin parar; tras " + rapidez() + " sobre el límite de alarma el servidor abre la alarma y avisa al teléfono."
+      : eq.nombre + ": equipo reparado. Cuando una lectura vuelva a estar bajo el límite de alarma, la alarma se resuelve sola.", "evento");
     pintar();
   });
   eq.ui.sensor.addEventListener("click", () => {
@@ -439,7 +441,7 @@ document.querySelectorAll("[data-modo]").forEach((b) => b.addEventListener("clic
   reiniciarCiclo();
   anotar(estado.modo === "presentacion"
     ? "Modo PRESENTACIÓN: una lectura cada 10 s, la física va 10× más rápido y el servidor usa reglas cortas (alarma tras 1 min fuera de rango). Se apaga solo 5 min después de la última lectura."
-    : "Modo REAL: una lectura cada 5 min, como el ESP32 instalado. Alarma tras 15 min sobre −12 °C o 15 min sin datos.", "nota");
+    : "Modo REAL: una lectura cada 5 min, como el ESP32 instalado. Alarma según la configuración de cada equipo (por defecto: 15 min sobre el límite o 15 min sin datos).", "nota");
   pintar();
 }));
 

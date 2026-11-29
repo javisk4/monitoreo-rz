@@ -182,6 +182,23 @@ export async function crearProveedorSupabase(config) {
       return filas;
     },
 
+    /* Configuración de equipos (configuracion.html). Los mensajes de error
+       vienen de la base de datos y ya están escritos para el usuario. */
+    async verificarClaveAdmin(clave) {
+      const { data, error } = await sb.rpc("verificar_clave_admin", { p_clave: clave });
+      if (error) throw new Error(error.message);
+      return data === true;
+    },
+
+    async guardarEquipo(clave, { id, nombre, meta, umbral_alarma, min_persistencia, min_sin_datos }) {
+      const { data, error } = await sb.rpc("guardar_equipo", {
+        p_clave: clave, p_equipo_id: id, p_nombre: nombre, p_meta: meta, p_umbral: umbral_alarma,
+        p_min_persistencia: min_persistencia, p_min_sin_datos: min_sin_datos
+      });
+      if (error) throw new Error(error.message);
+      if (!data || data.ok !== true) throw new Error((data && data.error) || "No se pudo guardar.");
+    },
+
     /* Avisos push: guarda o borra la suscripción de ESTE dispositivo */
     async guardarSuscripcion({ endpoint, p256dh, auth, dispositivo }) {
       await verificar(await sb.rpc("guardar_suscripcion", {
