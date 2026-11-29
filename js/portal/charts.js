@@ -173,7 +173,14 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
 
   // Puntos con null en los huecos para que la línea se corte (sin datos)
   const datos = [];
-  const reducidas = reducir(lecturas, 900);
+  // Se adapta al ancho: en el teléfono, menos puntos (sin perder picos: se
+  // conserva la mínima y la máxima de cada grupo) y línea más fina.
+  const ancho = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || 800;
+  const angosta = ancho < 600;
+  const reducidas = reducir(lecturas, Math.max(80, Math.round(ancho * (angosta ? 0.6 : 1.2))));
+  // Puntos solo si quedan bien separados (px por lectura)
+  const separacion = ancho / Math.max(1, reducidas.length);
+  const radioPunto = separacion >= 16 ? (angosta ? 2.5 : 3) : separacion >= 9 ? 1.5 : 0;
   reducidas.forEach((l, i) => {
     if (i > 0 && l.t - reducidas[i - 1].t > equipo.min_sin_datos * MIN) datos.push({ x: reducidas[i - 1].t + 1, y: null });
     datos.push({ x: l.t, y: l.temp });
@@ -188,9 +195,12 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
         label: "Temperatura",
         data: datos,
         borderColor: COLOR.linea,
-        borderWidth: 2,
-        pointRadius: { "1h": 4, "4h": 3, "12h": 2.5 }[rango] || 0, // en rangos cortos se ve cada lectura
+        borderWidth: angosta ? 1.5 : 2,
+        pointRadius: radioPunto,
+        pointBackgroundColor: COLOR.linea,
+        pointBorderWidth: 0,
         pointHoverRadius: 4,
+        pointHitRadius: 10, // fácil de tocar con el dedo aunque no se vea el punto
         pointHoverBackgroundColor: COLOR.linea,
         spanGaps: false,
         tension: 0
@@ -212,6 +222,8 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
           ticks: {
             color: COLOR.texto,
             maxRotation: 0,
+            autoSkipPadding: angosta ? 14 : 8,
+            font: { size: angosta ? 11 : 12 },
             callback: (v) => (POR_HORAS.has(rango) ? formatHora(v) : formatFecha(v))
           },
           grid: { color: COLOR.rejilla }
@@ -219,7 +231,7 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
         y: {
           min,
           max,
-          ticks: { color: COLOR.texto, callback: (v) => formatNumero(v) + " °C" },
+          ticks: { color: COLOR.texto, maxTicksLimit: angosta ? 6 : 10, font: { size: angosta ? 11 : 12 }, callback: (v) => formatNumero(v) + " °C" },
           grid: { color: COLOR.rejilla }
         }
       },
