@@ -17,8 +17,5 @@ export const CONFIG = {
   supabaseAnonKey: "TU-ANON-KEY",
 
   // Clave PÚBLICA para los avisos push (npm.cmd run claves-push). Vacía = sin avisos.
-  vapidPublicKey: "",
-
-  // Sonido de las alarmas activado por defecto (cada usuario puede cambiarlo)
-  sonido: false
+  vapidPublicKey: ""
 };

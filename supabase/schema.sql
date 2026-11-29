@@ -192,6 +192,9 @@ grant usage on schema public to authenticated;
 grant select on public.comercios, public.usuarios_comercio, public.perfiles_temperatura,
                 public.equipos, public.lecturas, public.alarmas, public.bitacora_diaria
   to authenticated;
+-- Las funciones del servidor (enviar-avisos) usan "service_role": también necesita permisos
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
 
 -- Solo lectura para usuarios autenticados. Los INSERT/UPDATE los hace el
 -- servidor con service_role (que ignora RLS) o funciones security definer.
@@ -744,3 +747,6 @@ select cron.schedule('rz-cerrar-bitacora', '15 6 * * *', $$ select public.cerrar
 -- 03:30 hora CR (09:30 UTC): borrar lecturas crudas de más de 30 días
 select cron.schedule('rz-purgar-lecturas', '30 9 * * *',
   $$ delete from public.lecturas where registrado_en < now() - interval '30 days'; $$);
+
+-- Permisos de service_role sobre TODAS las tablas (incluidas las creadas en las secciones 7 y 8)
+grant all on all tables in schema public to service_role;

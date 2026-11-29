@@ -284,7 +284,7 @@ const TIPOS = {
 const PROHIBIDAS = ["servidor", "herramientas", "supabase", "docs", "_respaldo", "node_modules", "firmware"];
 
 // Configuración del portal cuando se sirve desde aquí: modo "local"
-const CONFIG_LOCAL = `export const CONFIG = { mode: "local", sonido: false };\n`;
+const CONFIG_LOCAL = `export const CONFIG = { mode: "local" };\n`;
 
 async function archivo(req, res, url) {
   let ruta;

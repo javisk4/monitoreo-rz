@@ -79,7 +79,7 @@ body.portal { padding-bottom: 0; background: var(--gray-50); }
 .volver:hover { color: var(--white); }
 .volver .icon { transform: rotate(180deg); }
 
-.btn-sonido {
+.btn-avisos {
   display: inline-flex; align-items: center; gap: .5rem;
   min-height: 2.75rem;
   padding: .5rem 1rem;
@@ -91,7 +91,7 @@ body.portal { padding-bottom: 0; background: var(--gray-50); }
   font-weight: 600;
   cursor: pointer;
 }
-.btn-sonido[aria-pressed="true"] { background: var(--white); color: var(--navy); }
+.btn-avisos[aria-pressed="true"] { background: var(--white); color: var(--navy); }
 
 .portal-contenido { display: grid; gap: 1.5rem; padding-block: 1.5rem 3rem; }
 .portal-nota { display: flex; gap: .55rem; align-items: flex-start; color: var(--gray-600); font-size: .92rem; margin: 0; }
@@ -459,6 +459,6 @@ body.portal { padding-bottom: 0; background: var(--gray-50); }
 /* Botón «Instalar app» (PWA): solo aparece cuando Chrome lo permite */
 .login-instalar { margin-top: 1.25rem; width: 100%; justify-content: center; }
 
-/* Botones del encabezado del panel (avisos + sonido) */
+/* Botones del encabezado del panel (avisos) */
 .portal-hero__botones { display: flex; flex-wrap: wrap; gap: .6rem; }
-.btn-sonido[hidden] { display: none; }
+.btn-avisos[hidden] { display: none; }

@@ -1,7 +1,7 @@
 /* Refrigeración RZ — portal.html (panel principal) */
 
 import {
-  iniciarPortal, revisarAlarmas, montarBotonSonido, montarPanelDemo, crearRepintado,
+  iniciarPortal, revisarAlarmas, montarPanelDemo, crearRepintado,
   esc, icono, estadoHTML, limitesHTML, descripcionEquipo, tipoAlarmaTexto
 } from "../ui.js";
 import { estadoEquipo } from "../rules.js";
@@ -18,7 +18,6 @@ const contEquipos = document.querySelector("[data-equipos]");
 const contBanner = document.querySelector("[data-banner-alarmas]");
 const resumen = document.querySelector("[data-resumen]");
 
-montarBotonSonido(document.querySelector("[data-sonido]"), ctx.config.sonido);
 montarBotonAvisos(document.querySelector("[data-avisos]"), datos, ctx.config);
 montarPanelDemo(document.querySelector("[data-panel-demo]"), datos);
 

@@ -136,7 +136,9 @@ function viajar(idRuta, clase, ms = 900) {
   punto.setAttribute("class", "paquete " + clase);
   svgPaquetes.appendChild(punto);
   const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return new Promise((resolve) => {
+  // Con la ventana minimizada el navegador pausa las animaciones: no esperar por ellas
+  if (document.hidden) { punto.remove(); return Promise.resolve(); }
+  const animacion = new Promise((resolve) => {
     const inicio = performance.now();
     function cuadro(ahora) {
       const p = reducir ? 1 : Math.min(1, (ahora - inicio) / ms);
@@ -148,6 +150,9 @@ function viajar(idRuta, clase, ms = 900) {
     }
     requestAnimationFrame(cuadro);
   });
+  // Tope: si la ventana se minimiza a mitad de camino, seguir de todos modos
+  const tope = new Promise((resolve) => setTimeout(() => { punto.remove(); resolve(); }, ms + 400));
+  return Promise.race([animacion, tope]);
 }
 
 function led(eq, clase) {
@@ -471,15 +476,26 @@ form.addEventListener("submit", () => {
 pintarModo();
 pintarDestino();
 anotar("Simulador listo. Cada congelador tiene una sonda DS18B20 conectada a una ESP32, que envía por el Wi-Fi del router hacia internet. Use los botones para provocar eventos y vea el resultado en el teléfono.", "nota");
+/* El reloj corre en un Worker: con la pestaña minimizada, Chrome frena los
+   temporizadores normales (hasta 1 por minuto), pero no los de un Worker.
+   Así el simulador sigue midiendo y enviando aunque no se esté mirando. */
 let anterior = performance.now();
-setInterval(() => {
+let ultimoLatido = 0;
+function tic() {
   const ahora = performance.now();
-  pasoFisico(Math.min(5, (ahora - anterior) / 1000));
+  pasoFisico(Math.min(15, (ahora - anterior) / 1000));
   anterior = ahora;
   if (Date.now() >= estado.proxima && !estado.sinLuz) cicloLecturas();
-  pintar();
-}, 1000);
+  if (Date.now() - ultimoLatido >= LATIDO_S * 1000) { ultimoLatido = Date.now(); latido(); }
+  if (!document.hidden) pintar();
+}
+try {
+  const codigo = "setInterval(() => postMessage(0), 1000);";
+  const reloj = new Worker(URL.createObjectURL(new Blob([codigo], { type: "text/javascript" })));
+  reloj.onmessage = tic;
+} catch {
+  setInterval(tic, 1000); // respaldo si el navegador no permite workers
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
 reiniciarCiclo();
 setTimeout(cicloLecturas, 1500);
-latido();
-setInterval(latido, LATIDO_S * 1000);

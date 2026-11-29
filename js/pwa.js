@@ -1,7 +1,8 @@
 /* Refrigeración RZ — Registro de la app (PWA) y botón «Instalar app».
-   Chrome solo ofrece instalar si la página se abre con HTTPS (o en localhost). */
+   Chrome solo ofrece instalar si la página se abre con HTTPS (o en localhost / 127.0.0.1). */
 (function () {
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  // Contexto seguro = HTTPS, localhost o 127.0.0.1 (Live Server)
+  if ("serviceWorker" in navigator && window.isSecureContext) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("Service worker:", e); });
     });

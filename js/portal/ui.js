@@ -9,7 +9,7 @@ import { PERFILES, TIPOS } from "./rules.js";
 import { formatTemp } from "./format.js";
 import {
   registrarNotificador, notificadorConsola, crearNotificadorPantalla,
-  notificarNuevas, sonidoActivado, activarSonido, pitar
+  notificarNuevas
 } from "./notify.js";
 
 /** Escapa texto para insertarlo en HTML. */
@@ -167,23 +167,6 @@ export async function revisarAlarmas(ctx, alarmas) {
     el.setAttribute("aria-label", activas + (activas === 1 ? " alarma activa" : " alarmas activas"));
   });
   await notificarNuevas(alarmas, ctx.equiposPorId, ctx.comercio);
-}
-
-/* ---------- Botón de sonido ---------- */
-export function montarBotonSonido(boton, porDefecto) {
-  if (!boton) return;
-  const pintar = () => {
-    const activo = sonidoActivado(porDefecto);
-    boton.setAttribute("aria-pressed", String(activo));
-    boton.innerHTML = icono(activo ? "sound" : "mute") + (activo ? "Sonido activado" : "Sonido apagado");
-  };
-  boton.addEventListener("click", () => {
-    const activo = !sonidoActivado(porDefecto);
-    activarSonido(activo);
-    if (activo) pitar(); // el toque del usuario habilita el audio en el navegador
-    pintar();
-  });
-  pintar();
 }
 
 /* ---------- Panel "Simular" (solo modo demo) ---------- */

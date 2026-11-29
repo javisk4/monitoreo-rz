@@ -4,7 +4,8 @@
      { nombre: string, enviar(alarma, equipo, comercio): Promise|void }
 
    En el navegador hay dos: "consola" y "pantalla" (aviso visual +
-   sonido opcional). Solo funcionan mientras el portal está abierto.
+   aviso en pantalla). Solo funcionan mientras el portal está abierto;
+   con la app cerrada avisan las notificaciones push (push.js + sw.js).
    Los avisos reales (push, Pushover, SMS, llamada) deben salir del
    servidor: ver docs/notificaciones.md.
    ========================================================= */
@@ -13,7 +14,6 @@ import { debeNotificar } from "./rules.js";
 import { formatHora } from "./format.js";
 
 const CLAVE_AVISADAS = "rz-alarmas-avisadas";
-const CLAVE_SONIDO = "rz-sonido";
 const notificadores = [];
 
 export function registrarNotificador(notificador) {
@@ -38,13 +38,12 @@ export const notificadorConsola = {
   }
 };
 
-/* ---------- Notificador de pantalla (aviso + sonido opcional) ---------- */
+/* ---------- Notificador de pantalla (aviso visible mientras el portal está abierto) ---------- */
 export function crearNotificadorPantalla(mostrarAviso) {
   return {
     nombre: "pantalla",
     enviar(alarma, equipo, comercio) {
       mostrarAviso(textoAlarma(alarma, equipo, comercio), "alarma");
-      if (sonidoActivado()) pitar();
     }
   };
 }
@@ -76,39 +75,4 @@ export async function notificarNuevas(alarmas, equiposPorId, comercio) {
   }
   if (nuevas.length) guardarAvisadas(avisadas.concat(nuevas.map((a) => a.id)));
   return nuevas;
-}
-
-/* ---------- Sonido ---------- */
-export function sonidoActivado(porDefecto = false) {
-  try {
-    const v = localStorage.getItem(CLAVE_SONIDO);
-    return v === null ? porDefecto : v === "1";
-  } catch (e) {
-    return porDefecto;
-  }
-}
-
-export function activarSonido(activo) {
-  try { localStorage.setItem(CLAVE_SONIDO, activo ? "1" : "0"); } catch (e) { /* modo privado */ }
-}
-
-let audio = null;
-/** Dos pitidos cortos. El navegador solo permite sonar después de un toque del usuario. */
-export function pitar() {
-  try {
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume();
-    [0, 0.3].forEach((retraso) => {
-      const osc = audio.createOscillator();
-      const vol = audio.createGain();
-      osc.frequency.value = 880;
-      vol.gain.setValueAtTime(0.15, audio.currentTime + retraso);
-      vol.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + retraso + 0.2);
-      osc.connect(vol).connect(audio.destination);
-      osc.start(audio.currentTime + retraso);
-      osc.stop(audio.currentTime + retraso + 0.2);
-    });
-  } catch (e) {
-    /* sin audio disponible */
-  }
 }
