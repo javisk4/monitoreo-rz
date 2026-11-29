@@ -8,6 +8,7 @@ import { estadoEquipo, excursiones, reglasVigentes } from "../rules.js";
 import { estadisticas } from "../stats.js";
 import { formatTemp, formatNumero, formatFechaHora, formatDuracion, formatHace } from "../format.js";
 import { graficoTemperatura } from "../charts.js";
+import { montarExportarPDF } from "../reporte.js";
 
 const MIN = 60 * 1000;
 const DIA = 24 * 60 * MIN;
@@ -48,6 +49,7 @@ function pintarParametros(ahora) {
     "<div><dt>Sensor</dt><dd>" + esc(equipo.device_id || "—") + "</dd></div>";
 }
 pintarParametros(Date.now());
+montarExportarPDF(document.querySelector("[data-exportar]"), { datos, equipo, comercio: ctx.comercio });
 
 // Valores de meta y alarma en la leyenda (no dentro de la gráfica)
 document.querySelector("[data-leyenda-meta]").textContent = textoMeta(equipo);
