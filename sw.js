@@ -8,7 +8,7 @@
    Al cambiar archivos del portal, suba VERSION para renovar la copia.
    También recibe los AVISOS (push) aunque la app esté cerrada.
    ========================================================= */
-const VERSION = "rz-v2";
+const VERSION = "rz-v3";
 const BASICOS = ["portal.html", "login.html", "sin-conexion.html", "css/styles.css", "css/portal.css",
   "js/main.js", "assets/img/logo-rz.png", "assets/img/icono-192.png"];
 
@@ -27,8 +27,11 @@ self.addEventListener("fetch", (e) => {
   // Solo archivos propios; Supabase, fuentes y Chart.js van directo a la red
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.includes("/api/")) return;
 
+  // cache: "no-cache" → siempre se le pregunta al servidor si hay versión nueva
+  // (GitHub Pages pide guardar 10 min; sin esto, un cambio publicado tardaba en verse).
+  // Si no cambió, el servidor responde "304" sin reenviar el archivo.
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-cache" })
       .then((res) => {
         if (res.ok) {
           const copia = res.clone();
