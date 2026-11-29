@@ -129,15 +129,8 @@ const pluginLimites = {
     linea(ctx, area, yU, COLOR.umbral, 2, []);
     ctx.restore();
   },
-  afterDatasetsDraw(chart, args, opciones) {
-    const { ctx, chartArea: area, scales: { y } } = chart;
-    ctx.save();
-    ctx.font = "600 12px Inter, system-ui, sans-serif";
-    ctx.textAlign = "right";
-    etiqueta(ctx, area, y.getPixelForValue(opciones.umbral), "Alarma > " + formatTemp(opciones.umbral), COLOR.umbral);
-    etiqueta(ctx, area, y.getPixelForValue(opciones.meta), "Meta ≤ " + formatTemp(opciones.meta), COLOR.meta);
-    ctx.restore();
-  }
+  // Los valores de meta y alarma van en la leyenda, debajo de la gráfica,
+  // para que ningún texto tape las lecturas.
 };
 
 function linea(ctx, area, yPix, color, ancho, guiones) {
@@ -149,15 +142,6 @@ function linea(ctx, area, yPix, color, ancho, guiones) {
   ctx.moveTo(area.left, yPix);
   ctx.lineTo(area.right, yPix);
   ctx.stroke();
-}
-
-function etiqueta(ctx, area, yPix, texto, color) {
-  if (yPix < area.top || yPix > area.bottom) return;
-  const ancho = ctx.measureText(texto).width + 10;
-  ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-  ctx.fillRect(area.right - ancho - 4, yPix - 19, ancho, 16);
-  ctx.fillStyle = color;
-  ctx.fillText(texto, area.right - 9, yPix - 7);
 }
 
 /**

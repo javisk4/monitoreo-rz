@@ -49,6 +49,10 @@ function pintarParametros(ahora) {
 }
 pintarParametros(Date.now());
 
+// Valores de meta y alarma en la leyenda (no dentro de la gráfica)
+document.querySelector("[data-leyenda-meta]").textContent = "Meta ≤ " + formatTemp(equipo.meta);
+document.querySelector("[data-leyenda-umbral]").textContent = "Alarma > " + formatTemp(equipo.umbral_alarma);
+
 /* ---------- Selector de rango ---------- */
 // Lista desplegable; la elección se recuerda en este dispositivo
 const CLAVE_RANGO = "rz-portal-rango";
