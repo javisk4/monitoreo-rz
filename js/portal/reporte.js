@@ -5,8 +5,7 @@
    en A4 horizontal con:
    encabezado (logo, teléfono, correo) · cliente · equipo · período ·
    fecha de generación · resumen · gráfica · alarmas · tabla de
-   lecturas (cada lectura, por hora o por día según el período) ·
-   espacio para firma y observaciones.
+   lecturas (todas o una por intervalo elegido; la gráfica también).
 
    El PDF se arma en el navegador (jsPDF), sin servidor. Las
    librerías se descargan solo al generar el primer reporte.
@@ -23,7 +22,7 @@ const RETENCION = 30 * DIA;
 const DESFASE_CR = 6 * HORA; // Costa Rica: UTC−6 todo el año
 const LIB_PDF = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const LIB_TABLAS = "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js";
-const NEGOCIO = { nombre: "Refrigeración RZ", telefono: "Tel. y WhatsApp 7173-8080", correo: "refrigeracionrz.cr@gmail.com" };
+const NEGOCIO = { nombre: "Refrigeración RZ", telefono: "7173-8080", correo: "refrigeracionrz.cr@gmail.com" };
 const AZUL = [27, 42, 74], ROJO = [179, 54, 42], GRIS = [91, 100, 117];
 
 /* ---------- Utilidades ---------- */
@@ -39,15 +38,22 @@ function cargarScript(url) {
   return scripts.get(url);
 }
 
-/** Imagen reducida al tamaño que se imprime (el logo original pesa mucho dentro del PDF). */
-async function imagenReducida(url, anchoPx) {
+/** Imagen reducida al tamaño que se imprime (el logo original pesa mucho dentro del PDF),
+    con las esquinas redondeadas (las esquinas quedan blancas, como la hoja). */
+async function imagenReducida(url, anchoPx, radioPx = 22) {
   const img = new Image();
   img.src = url;
   await img.decode();
   const lienzo = document.createElement("canvas");
   lienzo.width = anchoPx;
   lienzo.height = Math.round(anchoPx * img.naturalHeight / img.naturalWidth);
-  lienzo.getContext("2d").drawImage(img, 0, 0, lienzo.width, lienzo.height);
+  const c = lienzo.getContext("2d");
+  c.fillStyle = "#fff";
+  c.fillRect(0, 0, lienzo.width, lienzo.height);
+  c.beginPath();
+  c.roundRect(0, 0, lienzo.width, lienzo.height, radioPx);
+  c.clip();
+  c.drawImage(img, 0, 0, lienzo.width, lienzo.height);
   return lienzo.toDataURL("image/jpeg", 0.9); // el logo tiene fondo azul: JPEG sirve y pesa poco
 }
 
@@ -96,12 +102,15 @@ export function montarExportarPDF(boton, { datos, equipo, comercio }) {
   function rango(desdeMs, hastaMs) { ponerMomento(desde, desdeMs); ponerMomento(hasta, hastaMs); estado(""); actualizarEstimado(); }
 
   // "La tabla tendrá unas N filas (≈ M páginas)"; el intervalo solo aplica si hay tabla
-  const campoIntervalo = form.querySelector("[data-intervalo-campo]");
   const estimado = form.querySelector("[data-estimado]");
   function actualizarEstimado() {
     const conTabla = form.elements.contenido.value !== "grafica";
-    campoIntervalo.hidden = !conTabla;
-    if (!conTabla || !desde.fecha.value || !hasta.fecha.value) return;
+    const iv = Number(form.elements.intervalo.value);
+    if (!conTabla) {
+      estimado.textContent = iv ? "La gráfica mostrará una lectura cada " + (iv === 60 ? "hora" : iv + " min") + "." : "La gráfica mostrará todas las lecturas.";
+      return;
+    }
+    if (!desde.fecha.value || !hasta.fecha.value) return;
     const filas = filasEstimadas(leerMomento(desde), Math.min(leerMomento(hasta), Date.now()), Number(form.elements.intervalo.value));
     estimado.textContent = filas ? "La tabla tendrá unas " + filas + " filas (≈ " + Math.max(1, Math.ceil(filas / 24)) + (filas > 24 ? " páginas)." : " página).") : "";
   }
@@ -214,6 +223,21 @@ function filasMuestreo(lecturas, equipo, intervaloMin, desde, hasta) {
   };
 }
 
+/** Una lectura por intervalo (la más cercana a cada horario), para la gráfica. */
+function muestrear(lecturas, intervaloMin, desde, hasta) {
+  const iv = intervaloMin * MIN, salida = [];
+  let j = 0;
+  for (let s = Math.ceil(desde / iv) * iv; s <= hasta; s += iv) {
+    while (j < lecturas.length && lecturas[j].t < s - iv / 2) j++;
+    let cercana = null;
+    for (let k = j; k < lecturas.length && lecturas[k].t < s + iv / 2; k++) {
+      if (!cercana || Math.abs(lecturas[k].t - s) < Math.abs(cercana.t - s)) cercana = lecturas[k];
+    }
+    if (cercana) salida.push(cercana);
+  }
+  return salida;
+}
+
 /** Cuántas filas tendrá la tabla (para avisar antes de descargar). */
 export function filasEstimadas(desde, hasta, intervaloMin) {
   const dur = hasta - desde;
@@ -292,7 +316,8 @@ async function generarPDF({ datos, equipo, comercio, desde, hasta, conTabla, int
   if (logo) doc.addImage(logo, "JPEG", M, y, 22, 16);
   doc.setFont("helvetica", "bold").setFontSize(15).setTextColor(...AZUL).text(NEGOCIO.nombre, M + 26, y + 6);
   doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(...GRIS);
-  doc.text(NEGOCIO.telefono + "  ·  " + NEGOCIO.correo, M + 26, y + 12);
+  doc.text(NEGOCIO.telefono, M + 26, y + 11.5);
+  doc.text(NEGOCIO.correo, M + 26, y + 15.5);
   doc.text("Reporte generado:", ancho - M, y + 6, { align: "right" });
   doc.setTextColor(...AZUL).text(fechaHora(generado), ancho - M, y + 11, { align: "right" });
   y += 20;
@@ -333,11 +358,18 @@ async function generarPDF({ datos, equipo, comercio, desde, hasta, conTabla, int
   doc.setFont("helvetica", "bold").setFontSize(11).setTextColor(...AZUL).text("Gráfica del período", M, y);
   const altoGrafica = Math.max(60, finPagina - (y + 2) - 7);
   estado("Dibujando la gráfica…");
-  const grafica = await graficaComoImagen(lecturas, equipo, desde, hasta, altoGrafica / util);
+  // Con intervalo elegido, la gráfica dibuja una lectura por intervalo; el resumen y las
+  // alarmas siempre usan todas las lecturas, para no perder ninguna falla.
+  const enGrafica = intervaloMin > 0 ? muestrear(lecturas, intervaloMin, desde, hasta) : lecturas;
+  // La gráfica corta la línea si entre dos puntos pasa más que "min_sin_datos" (un hueco real).
+  // Con un intervalo elegido, los puntos están a esa distancia a propósito: no son huecos.
+  const equipoGrafica = intervaloMin > 0 ? { ...equipo, min_sin_datos: Math.max(equipo.min_sin_datos, intervaloMin * 2) } : equipo;
+  const grafica = await graficaComoImagen(enGrafica, equipoGrafica, desde, hasta, altoGrafica / util);
   doc.addImage(grafica, "PNG", M, y + 2, util, altoGrafica, "grafica", "FAST"); // FAST = comprimida
   y += altoGrafica + 6;
   doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(...GRIS)
-    .text(pdf("Línea continua: temperatura · línea punteada: ideal (" + formatTemp(equipo.meta) + ") · línea dorada: alarma (" + formatTemp(equipo.umbral_alarma) + ")"), M, y);
+    .text(pdf("Línea continua: temperatura" + (intervaloMin > 0 ? " (una lectura cada " + (intervaloMin === 60 ? "hora" : intervaloMin + " min") + ")" : "") +
+      " · línea punteada: ideal (" + formatTemp(equipo.meta) + ") · línea dorada: alarma (" + formatTemp(equipo.umbral_alarma) + ")"), M, y);
 
   // Página 2 en adelante: alarmas, lecturas (opcional) y revisión
   doc.addPage();
@@ -376,23 +408,12 @@ async function generarPDF({ datos, equipo, comercio, desde, hasta, conTabla, int
     y = doc.lastAutoTable.finalY + 10;
   }
 
-  // Firma y observaciones
-  if (y > finPagina - 32) { doc.addPage(); y = 18; }
-  doc.setFont("helvetica", "bold").setFontSize(11).setTextColor(...AZUL).text("Revisión", M, y);
-  doc.setFont("helvetica", "normal").setFontSize(9.5).setTextColor(38, 48, 67);
-  const linea = (texto, yy, x0, x1) => { doc.text(texto, x0, yy); doc.setDrawColor(150).setLineWidth(0.2).line(x0 + doc.getTextWidth(texto) + 2, yy + 0.5, x1, yy + 0.5); };
-  linea("Revisado por:", y + 9, M, M + util * 0.45);
-  linea("Firma:", y + 9, M + util * 0.5, M + util * 0.75);
-  linea("Fecha:", y + 9, M + util * 0.78, ancho - M);
-  linea("Observaciones:", y + 18, M, ancho - M);
-  doc.line(M, y + 27, ancho - M, y + 27);
-
   // Pie en todas las páginas
   const paginas = doc.getNumberOfPages();
   for (let i = 1; i <= paginas; i++) {
     doc.setPage(i);
     doc.setFont("helvetica", "normal").setFontSize(7.5).setTextColor(...GRIS);
-    doc.text(pdf("Refrigeración RZ · Monitoreo de temperatura · " + equipo.nombre + " · Horas en hora de Costa Rica"), M, alto - 8);
+    doc.text(pdf("Refrigeración RZ · Monitoreo de temperatura · " + equipo.nombre + " · UTC-6"), M, alto - 8);
     doc.text("Página " + i + " de " + paginas, ancho - M, alto - 8, { align: "right" });
   }
 
