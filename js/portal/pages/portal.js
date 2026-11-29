@@ -2,7 +2,7 @@
 
 import {
   iniciarPortal, revisarAlarmas, montarPanelDemo, crearRepintado,
-  esc, icono, estadoHTML, limitesHTML, descripcionEquipo, tipoAlarmaTexto
+  esc, icono, estadoHTML, limitesHTML, descripcionEquipo, tipoAlarmaTexto, ultimoDatoHTML
 } from "../ui.js";
 import { estadoEquipo } from "../rules.js";
 import { formatTemp, formatHora, formatHace, formatFechaHora } from "../format.js";
@@ -33,8 +33,8 @@ function tarjeta(equipo, lecturas, alarmasEquipo, ahora) {
   let detalle = "";
   const abierta = activa || revisada;
   if (abierta) detalle = " · desde " + formatHora(abierta.inicio) + (revisada && !activa ? " · revisada" : "");
-  else if (est.vigilando) detalle = " · sobre el umbral, vigilando";
-  else if (est.sobreMeta) detalle = " · sobre la meta";
+  else if (est.vigilando) detalle = " · pasó el límite, vigilando";
+  else if (est.sobreMeta) detalle = " · más caliente que lo ideal";
 
   const ultima = est.ultima;
   return (
@@ -52,7 +52,7 @@ function tarjeta(equipo, lecturas, alarmasEquipo, ahora) {
         '<p class="limites">' + limitesHTML(equipo) + "</p>" +
         minigrafica(lecturas, equipo, ahora - DIA, ahora) +
         '<p class="equipo-card__dato">' + icono("clock", "icon--sm") +
-          (ultima ? "Último dato: " + formatFechaHora(ultima.t, ahora) + " · " + formatHace(ultima.t, ahora) : "Todavía no hay lecturas") +
+          '<span class="ultimo-dato">' + (ultima ? ultimoDatoHTML(ultima.t, ahora) : "Todavía no hay lecturas") + "</span>" +
         "</p>" +
         '<span class="equipo-card__ver">Ver detalle ' + icono("arrow", "icon--sm") + "</span>" +
       "</a>" +

@@ -1,7 +1,7 @@
 /* Refrigeración RZ — equipo.html?id=... (detalle de un equipo) */
 
 import {
-  iniciarPortal, revisarAlarmas, crearRepintado, esc, icono,
+  iniciarPortal, revisarAlarmas, crearRepintado, esc, icono, textoMeta, textoAlarma, ultimoDatoHTML,
   estadoHTML, estadoAlarmaHTML, limitesHTML, descripcionEquipo
 } from "../ui.js";
 import { estadoEquipo, excursiones, reglasVigentes } from "../rules.js";
@@ -41,8 +41,8 @@ function pintarParametros(ahora) {
   const r = reglasVigentes(equipo, ahora);
   const nota = r.en_presentacion ? " <small>(modo presentación)</small>" : "";
   document.querySelector("[data-parametros]").innerHTML =
-    "<div><dt>Alarma si supera</dt><dd>" + formatTemp(equipo.umbral_alarma) + "</dd></div>" +
-    "<div><dt>Meta</dt><dd>≤ " + formatTemp(equipo.meta) + "</dd></div>" +
+    "<div><dt>Alarma si sube de</dt><dd>" + formatTemp(equipo.umbral_alarma) + "</dd></div>" +
+    "<div><dt>Temperatura ideal</dt><dd>" + formatTemp(equipo.meta) + " o más frío</dd></div>" +
     "<div><dt>Tiempo antes de alarmar</dt><dd>" + r.min_persistencia + " min" + nota + "</dd></div>" +
     "<div><dt>Alarma «Sin datos» tras</dt><dd>" + r.min_sin_datos + " min sin lecturas" + nota + "</dd></div>" +
     "<div><dt>Sensor</dt><dd>" + esc(equipo.device_id || "—") + "</dd></div>";
@@ -50,8 +50,8 @@ function pintarParametros(ahora) {
 pintarParametros(Date.now());
 
 // Valores de meta y alarma en la leyenda (no dentro de la gráfica)
-document.querySelector("[data-leyenda-meta]").textContent = "Meta ≤ " + formatTemp(equipo.meta);
-document.querySelector("[data-leyenda-umbral]").textContent = "Alarma > " + formatTemp(equipo.umbral_alarma);
+document.querySelector("[data-leyenda-meta]").textContent = textoMeta(equipo);
+document.querySelector("[data-leyenda-umbral]").textContent = textoAlarma(equipo);
 
 /* ---------- Selector de rango ---------- */
 // Lista desplegable; la elección se recuerda en este dispositivo
@@ -125,9 +125,9 @@ const pintar = crearRepintado(async () => {
   const abierta = alarmas.find((a) => a.fin === null);
   document.querySelector("[data-temp-actual]").textContent = est.ultima ? formatTemp(est.ultima.temp) : "—";
   document.querySelector("[data-estado]").innerHTML = estadoHTML(est.estado,
-    abierta ? " · desde " + formatFechaHora(abierta.inicio, ahora) : est.vigilando ? " · sobre el umbral, vigilando" : est.sobreMeta ? " · sobre la meta" : "");
-  document.querySelector("[data-ultimo]").textContent = est.ultima
-    ? "Último dato: " + formatFechaHora(est.ultima.t, ahora) + " · " + formatHace(est.ultima.t, ahora)
+    abierta ? " · desde " + formatFechaHora(abierta.inicio, ahora) : est.vigilando ? " · pasó el límite, vigilando" : est.sobreMeta ? " · más caliente que lo ideal" : "");
+  document.querySelector("[data-ultimo]").innerHTML = est.ultima
+    ? ultimoDatoHTML(est.ultima.t, ahora)
     : "Todavía no hay lecturas";
   document.querySelector("[data-cabecera]").className =
     "equipo-cabecera equipo-cabecera--" + (alarmas.some((a) => a.estado === "activa") ? "alarma" : est.estado);

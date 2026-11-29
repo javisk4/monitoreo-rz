@@ -6,7 +6,7 @@
 import { requireSession, cerrarSesion } from "./auth.js";
 import { getConfig } from "./data.js";
 import { PERFILES, TIPOS } from "./rules.js";
-import { formatTemp } from "./format.js";
+import { formatTemp, formatFechaHora, formatHace } from "./format.js";
 import {
   registrarNotificador, notificadorConsola, crearNotificadorPantalla,
   notificarNuevas
@@ -28,12 +28,23 @@ export function descripcionEquipo(equipo) {
   return TIPOS[equipo.tipo] + (perfil && equipo.tipo === "refrigeracion" ? " · " + perfil.nombre : "");
 }
 
+/* Textos de meta y alarma en palabras, sin símbolos ≤ > (con números
+   negativos confunden): "Ideal: −18,0 °C o más frío", "Alarma si sube de −12,0 °C". */
+export const textoMeta = (equipo) => "Ideal: " + formatTemp(equipo.meta) + " o más frío";
+export const textoAlarma = (equipo) => "Alarma si sube de " + formatTemp(equipo.umbral_alarma);
+
 /** Chips de meta y umbral, con estilos distintos. */
 export function limitesHTML(equipo) {
   return (
-    '<span class="limite limite--meta">' + icono("check", "icon--sm") + "Meta ≤ " + formatTemp(equipo.meta) + "</span>" +
-    '<span class="limite limite--umbral">' + icono("bell", "icon--sm") + "Alarma &gt; " + formatTemp(equipo.umbral_alarma) + "</span>"
+    '<span class="limite limite--meta">' + icono("check", "icon--sm") + textoMeta(equipo) + "</span>" +
+    '<span class="limite limite--umbral">' + icono("bell", "icon--sm") + textoAlarma(equipo) + "</span>"
   );
+}
+
+/** "Último dato" en dos líneas: la hora y, debajo, hace cuánto. */
+export function ultimoDatoHTML(t, ahora) {
+  return '<span class="ultimo-dato__hora">Último dato: ' + formatFechaHora(t, ahora) + "</span>" +
+    '<span class="ultimo-dato__hace">' + formatHace(t, ahora) + "</span>";
 }
 
 /** Estado con ícono + texto (nunca solo color). */
