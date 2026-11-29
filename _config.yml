@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll): carpetas del proyecto que NO se publican.
+# La página web y el portal no las usan:
+# - simulador/    se usa solo en la PC (herramientas/abrir-simulador.cmd)
+# - servidor/     laboratorio local
+# - herramientas/, supabase/, tests/, docs/  código y guías de desarrollo
+exclude:
+  - simulador
+  - servidor
+  - herramientas
+  - supabase
+  - tests
+  - docs
+  - package.json
+  - node_modules
