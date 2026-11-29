@@ -187,7 +187,7 @@ export function montarExportarPDF(boton, { datos, equipo, comercio }) {
 }
 
 /* ---------- Gráfica como imagen ---------- */
-async function graficaComoImagen(lecturas, equipo, desde, hasta, proporcion = 0.36) {
+async function graficaComoImagen(lecturas, equipo, desde, hasta, proporcion = 0.36, pausas = []) {
   const caja = document.createElement("div");
   const anchoPx = 1300, altoPx = Math.round(anchoPx * proporcion); // misma forma que el espacio en la página
   caja.style.cssText = "position:fixed;left:-10000px;top:0;width:" + anchoPx + "px;height:" + altoPx + "px;background:#fff";
@@ -196,7 +196,7 @@ async function graficaComoImagen(lecturas, equipo, desde, hasta, proporcion = 0.
   document.body.appendChild(caja);
   const dur = hasta - desde;
   const rango = dur <= HORA ? "1h" : dur <= 4 * HORA ? "4h" : dur <= 12 * HORA ? "12h" : dur <= DIA ? "24h" : dur <= 7 * DIA ? "7d" : "30d";
-  const grafica = graficoTemperatura(lienzo, { lecturas, equipo, desde, hasta, rango });
+  const grafica = graficoTemperatura(lienzo, { lecturas, equipo, desde, hasta, rango, pausas });
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const imagen = lienzo.toDataURL("image/png");
   grafica.destroy();
@@ -208,6 +208,7 @@ async function graficaComoImagen(lecturas, equipo, desde, hasta, proporcion = 0.
    En cada horario (1:00, 1:20, 1:40…) se muestra la lectura más cercana y la
    MÁXIMA del intervalo, para que un pico entre dos horarios no quede oculto. */
 function filasMuestreo(lecturas, equipo, intervaloMin, desde, hasta) {
+  const apagado = (t) => (equipo.pausas || []).some((p) => p.inicio <= t && (p.fin === null || p.fin > t));
   const iv = intervaloMin * MIN;
   const filas = [], altas = [];
   let j = 0;
@@ -221,7 +222,7 @@ function filasMuestreo(lecturas, equipo, intervaloMin, desde, hasta) {
       if (l.temp > max) max = l.temp;
     }
     if (!cercana) {
-      filas.push([formatFechaCorta(s), pdf(formatHora(s)), "Sin dato", "-", "Sin datos del sensor"]);
+      filas.push([formatFechaCorta(s), pdf(formatHora(s)), "-", "-", apagado(s) ? "Monitoreo apagado" : "Sin datos del sensor"]);
       altas.push(false);
       continue;
     }
@@ -322,6 +323,8 @@ async function generarPDF({ datos, equipo, comercio, desde, hasta, conTabla, int
   ]);
   const s = estadisticas(lecturas, equipo);
   const generado = Date.now();
+  // Períodos con el monitoreo apagado dentro del reporte (justifican el faltante)
+  const pausas = (equipo.pausas || []).filter((p) => p.inicio < hasta && (p.fin === null || p.fin > desde));
 
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "landscape" });
   const ancho = doc.internal.pageSize.getWidth(), alto = doc.internal.pageSize.getHeight(), M = 14;
@@ -383,16 +386,34 @@ async function generarPDF({ datos, equipo, comercio, desde, hasta, conTabla, int
   // La gráfica corta la línea si entre dos puntos pasa más que "min_sin_datos" (un hueco real).
   // Con un intervalo elegido, los puntos están a esa distancia a propósito: no son huecos.
   const equipoGrafica = intervaloMin > 0 ? { ...equipo, min_sin_datos: Math.max(equipo.min_sin_datos, intervaloMin * 2) } : equipo;
-  const grafica = await graficaComoImagen(enGrafica, equipoGrafica, desde, hasta, altoGrafica / util);
+  const grafica = await graficaComoImagen(enGrafica, equipoGrafica, desde, hasta, altoGrafica / util, pausas);
   doc.addImage(grafica, "PNG", M, y + 2, util, altoGrafica, "grafica", "FAST"); // FAST = comprimida
   y += altoGrafica + 6;
   doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(...GRIS)
     .text(pdf("Línea continua: temperatura" + (intervaloMin > 0 ? " (una lectura cada " + (intervaloMin === 60 ? "hora" : intervaloMin + " min") + ")" : "") +
-      " · línea punteada: ideal (" + formatTemp(equipo.meta) + ") · línea dorada: alarma (" + formatTemp(equipo.umbral_alarma) + ")"), M, y);
+      " · línea punteada: ideal (" + formatTemp(equipo.meta) + ") · línea dorada: alarma (" + formatTemp(equipo.umbral_alarma) + ")" +
+      (pausas.length ? " · franja gris: monitoreo apagado" : "")), M, y);
 
   // Página 2 en adelante: alarmas, lecturas (opcional) y revisión
   doc.addPage();
   y = 16;
+  if (pausas.length) {
+    doc.setFont("helvetica", "bold").setFontSize(11).setTextColor(...AZUL).text("Períodos con el monitoreo apagado", M, y);
+    doc.autoTable({
+      startY: y + 2, margin: { left: M, right: M, bottom: 16 }, theme: "grid",
+      headStyles: { fillColor: [91, 100, 117], fontSize: 8.5 }, styles: { fontSize: 8.5, cellPadding: 1.5 },
+      head: [["Desde", "Hasta", "Duración", "Motivo"]],
+      body: pausas.map((p) => [
+        fechaHora(p.inicio), p.fin ? fechaHora(p.fin) : "Sigue apagado",
+        pdf(formatDuracion((p.fin ?? Date.now()) - p.inicio)), pdf(p.motivo)
+      ]),
+      columnStyles: { 3: { cellWidth: "auto" } }
+    });
+    y = doc.lastAutoTable.finalY + 3;
+    doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(...GRIS)
+      .text("En estos períodos no se guardan lecturas ni se generan alarmas: el faltante de datos está justificado.", M, y + 2);
+    y += 10;
+  }
   doc.setFont("helvetica", "bold").setFontSize(11).setTextColor(...AZUL).text("Alarmas del período", M, y);
   if (!alarmas.length) {
     doc.setFont("helvetica", "normal").setFontSize(9.5).setTextColor(38, 48, 67).text("Sin alarmas en el período.", M, y + 6);

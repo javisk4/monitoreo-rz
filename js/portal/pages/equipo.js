@@ -92,6 +92,22 @@ function eventosHTML(alarmas, lecturas, desde, ahora) {
     });
   }
 
+  // Períodos en que el equipo estuvo apagado (justifican el faltante de datos)
+  for (const p of equipo.pausas || []) {
+    if (p.fin !== null && p.fin < desde) continue;
+    items.push({
+      t: p.inicio,
+      html:
+        '<li class="evento evento--pausa">' + icono("power") +
+          '<div><p class="evento__titulo">Monitoreo apagado · ' + esc(p.motivo) + "</p>" +
+          '<p class="evento__meta">' + formatFechaHora(p.inicio, ahora) + " · " + formatDuracion((p.fin ?? ahora) - p.inicio) +
+            (p.fin === null ? " (sigue apagado)" : "") + "</p>" +
+          '<p class="evento__meta">En este período no se guardan lecturas ni hay alarmas.</p></div>' +
+          '<span class="alarma-estado alarma-estado--info">' + icono("power", "icon--sm") + (p.fin === null ? "Apagado" : "Justificado") + "</span>" +
+        "</li>"
+    });
+  }
+
   for (const ex of excursiones(reglasVigentes(equipo, ahora), lecturas)) {
     if (ex.alarma || ex.inicio < desde) continue;
     items.push({
@@ -127,6 +143,7 @@ const pintar = crearRepintado(async () => {
   const abierta = alarmas.find((a) => a.fin === null);
   document.querySelector("[data-temp-actual]").textContent = est.ultima ? formatTemp(est.ultima.temp) : "—";
   document.querySelector("[data-estado]").innerHTML = estadoHTML(est.estado,
+    est.pausa ? " · " + est.pausa.motivo + " · desde " + formatFechaHora(est.pausa.inicio, ahora) :
     abierta ? " · desde " + formatFechaHora(abierta.inicio, ahora) : est.vigilando ? " · pasó el límite, vigilando" : est.sobreMeta ? " · más caliente que lo ideal" : "");
   document.querySelector("[data-ultimo]").innerHTML = est.ultima
     ? ultimoDatoHTML(est.ultima.t, ahora)
@@ -150,7 +167,9 @@ const pintar = crearRepintado(async () => {
     "Gráfica de temperatura de " + NOMBRE_RANGO[rango] + ". Mínima " + formatTemp(s.min) +
     ", máxima " + formatTemp(s.max) + ". Umbral de alarma " + formatTemp(equipo.umbral_alarma) +
     ", meta " + formatTemp(equipo.meta) + ".");
-  graficoTemperatura(canvas, { lecturas, equipo, desde, hasta: ahora, rango });
+  graficoTemperatura(canvas, { lecturas, equipo, desde, hasta: ahora, rango, pausas: equipo.pausas || [] });
+  document.querySelector("[data-leyenda-pausa]").hidden =
+    !(equipo.pausas || []).some((p) => p.inicio < ahora && (p.fin === null || p.fin > desde));
 
   document.querySelector("[data-eventos]").innerHTML = eventosHTML(alarmas, lecturas, desde, ahora);
   await revisarAlarmas(ctx, todas);

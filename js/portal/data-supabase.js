@@ -107,9 +107,18 @@ export async function crearProveedorSupabase(config) {
     },
 
     async listEquipos() {
-      const filas = await verificar(await sb
-        .from("equipos").select("*").eq("activo", true).order("nombre"));
-      return filas.map(mapEquipo);
+      const [filas, pausas] = await Promise.all([
+        verificar(await sb.from("equipos").select("*").eq("activo", true).order("nombre")),
+        // Períodos apagados: los abiertos y los de los últimos 30 días
+        verificar(await sb.from("pausas").select("equipo_id, inicio, fin, motivo")
+          .or("fin.is.null,fin.gte." + iso(Date.now() - RETENCION_DIAS * DIA)).order("inicio"))
+      ]);
+      return filas.map((f) => ({
+        ...mapEquipo(f),
+        pausas: pausas.filter((p) => p.equipo_id === f.id).map((p) => ({
+          inicio: Date.parse(p.inicio), fin: p.fin ? Date.parse(p.fin) : null, motivo: p.motivo
+        }))
+      }));
     },
 
     async getLecturas(equipoId, desde, hasta = Date.now()) {
@@ -184,6 +193,19 @@ export async function crearProveedorSupabase(config) {
 
     /* Configuración de equipos (configuracion.html). Los mensajes de error
        vienen de la base de datos y ya están escritos para el usuario. */
+    /* Apagar / encender el monitoreo de un equipo (con la contraseña de técnico) */
+    async pausarEquipo(clave, equipoId, motivo) {
+      const { data, error } = await sb.rpc("pausar_equipo", { p_clave: clave, p_equipo_id: equipoId, p_motivo: motivo });
+      if (error) throw new Error(error.message);
+      if (!data || data.ok !== true) throw new Error((data && data.error) || "No se pudo apagar.");
+    },
+
+    async reanudarEquipo(clave, equipoId) {
+      const { data, error } = await sb.rpc("reanudar_equipo", { p_clave: clave, p_equipo_id: equipoId });
+      if (error) throw new Error(error.message);
+      if (!data || data.ok !== true) throw new Error((data && data.error) || "No se pudo encender.");
+    },
+
     async verificarClaveAdmin(clave) {
       const { data, error } = await sb.rpc("verificar_clave_admin", { p_clave: clave });
       if (error) throw new Error(error.message);

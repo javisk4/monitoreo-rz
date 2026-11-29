@@ -25,7 +25,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { validarLecturas, agregarSinDuplicar, MAX_ATRASO_MS } from "./ingesta.js";
-import { detectarAlarmas, estadoAlarma } from "../js/portal/rules.js";
+import { detectarAlarmas, estadoAlarma, pausaActiva } from "../js/portal/rules.js";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, "..");
@@ -59,7 +59,12 @@ async function cargar() {
   }
   datos.lecturas ??= {};
   datos.revisadas ??= {};
-  for (const eq of config.equipos) datos.lecturas[eq.id] ??= [];
+  datos.pausas ??= {};
+  for (const eq of config.equipos) {
+    datos.lecturas[eq.id] ??= [];
+    datos.pausas[eq.id] ??= [];
+    eq.pausas = datos.pausas[eq.id]; // períodos apagados (las reglas los respetan)
+  }
   purgar();
 }
 
@@ -184,6 +189,13 @@ async function ingesta(req, res) {
   const resultado = validarLecturas(cuerpo, ahora);
   if (resultado.error) return json(res, 400, { error: resultado.error });
 
+  // Equipo apagado: se responde bien pero no se guarda nada
+  if (pausaActiva(disp.equipo, ahora)) {
+    disp.ultimoContacto = ahora;
+    log("⏸️  " + deviceId + ": equipo apagado, la lectura no se guarda");
+    return json(res, 200, { aceptadas: 0, rechazadas: [], en_pausa: true, mensaje: "Equipo apagado: la lectura no se guarda.", servidor_ts: Math.floor(ahora / 1000) });
+  }
+
   const { filas, rechazadas } = resultado;
   // Modo presentación: alarmas en ~1 min mientras el simulador visual lo pida
   if (cuerpo.presentacion === true) disp.equipo.presentacion_hasta = ahora + PRESENTACION_MS;
@@ -253,6 +265,30 @@ async function api(req, res, url) {
     pendienteGuardar = true;
     log("👀 Alarma revisada: " + eq.nombre + " (" + alarma.tipo + ")");
     emitir("alarma", { id });
+    return json(res, 200, { ok: true });
+  }
+
+  // Apagar / encender el monitoreo (como pausar_equipo / reanudar_equipo en Supabase)
+  if (req.method === "POST" && (ruta === "admin/pausar" || ruta === "admin/reanudar")) {
+    let c = {};
+    try { c = JSON.parse(await leerCuerpo(req)); } catch { /* cuerpo vacío */ }
+    if (c.clave !== config.clave_configuracion) return json(res, 200, { ok: false, error: "Contraseña de configuración incorrecta." });
+    const eq = equipoPorId.get(c.id);
+    if (!eq) return json(res, 404, { error: "No encontramos ese equipo." });
+    const abierta = pausaActiva(eq, Date.now());
+    if (ruta === "admin/pausar") {
+      const motivo = String(c.motivo || "").trim();
+      if (motivo.length < 3 || motivo.length > 200) return json(res, 400, { error: "Escriba el motivo (entre 3 y 200 caracteres)." });
+      if (abierta) return json(res, 409, { error: "Ese equipo ya está apagado." });
+      eq.pausas.push({ inicio: Date.now(), fin: null, motivo });
+      log("⏸️  " + eq.nombre + ": monitoreo APAGADO (" + motivo + ")");
+    } else {
+      if (!abierta) return json(res, 409, { error: "Ese equipo ya está encendido." });
+      abierta.fin = Date.now();
+      log("▶️  " + eq.nombre + ": monitoreo encendido");
+    }
+    pendienteGuardar = true;
+    emitir("alarma", { id: eq.id });
     return json(res, 200, { ok: true });
   }
 

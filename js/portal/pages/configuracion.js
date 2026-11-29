@@ -10,7 +10,8 @@
    ========================================================= */
 
 import { iniciarPortal, revisarAlarmas, aviso, esc } from "../ui.js";
-import { formatTemp } from "../format.js";
+import { formatTemp, formatFechaHora, formatDuracion } from "../format.js";
+import { pausaActiva } from "../rules.js";
 
 const ctx = await iniciarPortal();
 const { datos, equipos } = ctx;
@@ -82,9 +83,11 @@ const leerNumero = (v) => Number(String(v).trim().replace(",", ".").replace("−
 function formularioHTML(eq) {
   const id = esc(eq.id);
   return (
-    '<form class="card config-equipo" data-equipo="' + id + '" novalidate>' +
-      "<h2>" + esc(eq.nombre) + "</h2>" +
-      '<p class="config-equipo__sensor">Sensor ' + esc(eq.device_id || "—") + "</p>" +
+    '<article class="card config-equipo" data-tarjeta="' + id + '">' +
+    "<h2>" + esc(eq.nombre) + "</h2>" +
+    '<p class="config-equipo__sensor">Sensor ' + esc(eq.device_id || "—") + "</p>" +
+    '<div class="config-estado" data-estado-equipo="' + id + '">' + estadoMonitoreoHTML(eq) + "</div>" +
+    '<form class="config-equipo__form" data-equipo="' + id + '" novalidate>' +
       campo(id, "nombre", "Nombre del equipo", '<input type="text" maxlength="40" value="' + esc(eq.nombre) + '">',
         "Como lo verá el cliente. Por ejemplo: Congelador de carnes.") +
       campo(id, "meta", "Temperatura ideal (°C)", '<input type="text" inputmode="decimal" value="' + numero(eq.meta) + '">',
@@ -99,8 +102,63 @@ function formularioHTML(eq) {
         '<button type="submit" class="btn btn--primary">Guardar cambios</button>' +
         '<p class="form-status" role="status" aria-live="polite"></p>' +
       "</div>" +
-    "</form>"
+    "</form>" +
+    "</article>"
   );
+}
+
+/* ---------- Apagar / encender el monitoreo (mantenimiento o falla) ---------- */
+function estadoMonitoreoHTML(eq) {
+  const pausa = pausaActiva(eq, Date.now());
+  if (pausa) {
+    return (
+      '<h3 class="config-estado__titulo">Estado del monitoreo</h3>' +
+      '<p class="config-estado__apagado"><strong>Apagado</strong> desde ' + esc(formatFechaHora(pausa.inicio)) +
+        " (" + esc(formatDuracion(Date.now() - pausa.inicio)) + ").<br>Motivo: " + esc(pausa.motivo) + "</p>" +
+      '<button type="button" class="btn btn--primary" data-encender>Volver a encender el monitoreo</button>' +
+      '<p class="form-status" role="status" aria-live="polite"></p>'
+    );
+  }
+  return (
+    '<h3 class="config-estado__titulo">Estado del monitoreo</h3>' +
+    '<p class="config-estado__texto"><strong>Encendido.</strong> Si el equipo entra en mantenimiento o está en falla, apague el monitoreo: no se guardan lecturas ni hay alarmas, y el faltante queda justificado en la bitácora y los reportes.</p>' +
+    '<div class="field"><label for="motivo-' + esc(eq.id) + '">Motivo para apagar</label>' +
+      '<input id="motivo-' + esc(eq.id) + '" type="text" maxlength="200" placeholder="Ej.: Mantenimiento preventivo" data-motivo></div>' +
+    '<button type="button" class="btn btn--outline btn-apagar" data-apagar>Apagar monitoreo</button>' +
+    '<p class="form-status" role="status" aria-live="polite"></p>'
+  );
+}
+
+async function cambiarMonitoreo(e) {
+  const boton = e.target.closest("[data-apagar], [data-encender]");
+  if (!boton) return;
+  const caja = boton.closest("[data-estado-equipo]");
+  const eq = ctx.equiposPorId.get(caja.dataset.estadoEquipo);
+  const salida = caja.querySelector(".form-status");
+  const apagar = boton.hasAttribute("data-apagar");
+  const motivo = apagar ? caja.querySelector("[data-motivo]").value.trim() : "";
+  if (apagar && motivo.length < 3) {
+    estado(salida, "Escriba el motivo (por ejemplo: «Compresor en reparación»).", "error");
+    caja.querySelector("[data-motivo]").focus();
+    return;
+  }
+  boton.disabled = true;
+  estado(salida, apagar ? "Apagando…" : "Encendiendo…");
+  try {
+    if (apagar) await datos.pausarEquipo(clave, eq.id, motivo);
+    else await datos.reanudarEquipo(clave, eq.id);
+    // Leer otra vez los períodos apagados de este equipo
+    const actual = (await datos.listEquipos()).find((x) => x.id === eq.id);
+    if (actual) eq.pausas = actual.pausas;
+    caja.innerHTML = estadoMonitoreoHTML(eq);
+    estado(caja.querySelector(".form-status"), apagar
+      ? "Monitoreo apagado. No se guardan lecturas hasta que lo vuelva a encender."
+      : "Monitoreo encendido otra vez.", "ok");
+    aviso(eq.nombre + (apagar ? ": monitoreo apagado (" + motivo + ")." : ": monitoreo encendido."));
+  } catch (err) {
+    estado(salida, err.message, "error");
+    boton.disabled = false;
+  }
 }
 
 function campo(id, nombre, etiqueta, control, ayuda) {
@@ -117,6 +175,7 @@ function campo(id, nombre, etiqueta, control, ayuda) {
 function pintarEditor() {
   contEquipos.innerHTML = equipos.map(formularioHTML).join("");
   contEquipos.querySelectorAll("form").forEach((f) => f.addEventListener("submit", guardar));
+  contEquipos.querySelectorAll("[data-estado-equipo]").forEach((c) => c.addEventListener("click", cambiarMonitoreo));
 }
 
 /** Las mismas reglas que revisa Supabase, para avisar antes de enviar. */
@@ -152,7 +211,7 @@ async function guardar(e) {
   try {
     await datos.guardarEquipo(clave, v);
     Object.assign(eq, { ...v, meta: Math.round(v.meta * 10) / 10, umbral_alarma: Math.round(v.umbral_alarma * 10) / 10 });
-    f.querySelector("h2").textContent = eq.nombre;
+    f.closest("article").querySelector("h2").textContent = eq.nombre;
     estado(salida, "Guardado: ideal " + formatTemp(eq.meta) + " o más frío, alarma si sube de " + formatTemp(eq.umbral_alarma) + ".", "ok");
     aviso("Cambios guardados en " + eq.nombre + ".");
   } catch (err) {

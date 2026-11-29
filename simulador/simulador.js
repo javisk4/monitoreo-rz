@@ -207,7 +207,12 @@ async function enviar(eq, motivo = "") {
     const r = await res.json().catch(() => ({}));
     const visible = { ...cuerpo, token: "••••" };
 
-    if (res.ok) {
+    if (res.ok && r.en_pausa) {
+      eq.bufer.splice(0, lote.length);
+      led(eq, "bufer");
+      nube("⏸ " + eq.deviceId + " · equipo apagado");
+      anotar(eq.nombre + ": el servidor respondió " + res.status + " pero NO guardó la lectura: el monitoreo de este equipo está apagado (mantenimiento).", "evento");
+    } else if (res.ok) {
       eq.bufer.splice(0, lote.length);
       eq.ultimaEnviada = lote[lote.length - 1].temperatura_c;
       eq.ultimaEnviadaEn = Date.now();

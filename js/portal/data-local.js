@@ -119,6 +119,16 @@ export function crearProveedorLocal(config = {}) {
     },
 
     /* Configuración de equipos (contraseña del laboratorio en servidor/equipos-local.json) */
+    async pausarEquipo(clave, id, motivo) {
+      const r = await pedir(base + "/api/local/admin/pausar", { method: "POST", body: JSON.stringify({ clave, id, motivo }) });
+      if (r.ok !== true) throw new Error(r.error || "No se pudo apagar.");
+    },
+
+    async reanudarEquipo(clave, id) {
+      const r = await pedir(base + "/api/local/admin/reanudar", { method: "POST", body: JSON.stringify({ clave, id }) });
+      if (r.ok !== true) throw new Error(r.error || "No se pudo encender.");
+    },
+
     async verificarClaveAdmin(clave) {
       return (await pedir(base + "/api/local/admin/verificar", { method: "POST", body: JSON.stringify({ clave }) })).ok === true;
     },

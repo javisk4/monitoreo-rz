@@ -52,7 +52,8 @@ export function estadoHTML(estado, detalle = "") {
   const mapa = {
     ok: { clase: "ok", icono: "check", texto: "OK" },
     alerta: { clase: "alerta", icono: "alert", texto: "Alerta: temperatura alta" },
-    sin_datos: { clase: "sin-datos", icono: "wifioff", texto: "Sin datos" }
+    sin_datos: { clase: "sin-datos", icono: "wifioff", texto: "Sin datos" },
+    pausa: { clase: "pausa", icono: "power", texto: "En mantenimiento" }
   };
   const e = mapa[estado];
   // El detalle va en su propia línea, fuera de la píldora, para que no se parta en móvil

@@ -132,6 +132,22 @@ create table if not exists public.alarmas (
 create unique index if not exists alarmas_una_abierta on public.alarmas (equipo_id, tipo) where fin is null;
 create index if not exists alarmas_equipo_inicio_idx on public.alarmas (equipo_id, inicio desc);
 
+-- Períodos en que un equipo estuvo APAGADO (mantenimiento o falla), con su motivo.
+-- Mientras está apagado no se guardan lecturas ni hay alarmas; el faltante
+-- de datos queda justificado en el portal, la bitácora y los reportes PDF.
+create table if not exists public.pausas (
+  id           uuid primary key default gen_random_uuid(),
+  equipo_id    uuid not null references public.equipos (id) on delete cascade,
+  inicio       timestamptz not null default now(),
+  fin          timestamptz,
+  motivo       text not null check (length(btrim(motivo)) between 3 and 200),
+  apagado_por  uuid references auth.users (id),
+  constraint pausa_fin_coherente check (fin is null or fin >= inicio)
+);
+-- Solo puede haber UN período abierto por equipo
+create unique index if not exists pausas_una_abierta on public.pausas (equipo_id) where fin is null;
+create index if not exists pausas_equipo_inicio_idx on public.pausas (equipo_id, inicio desc);
+
 -- Resumen diario para la bitácora: se conserva más tiempo que las lecturas crudas.
 create table if not exists public.bitacora_diaria (
   equipo_id      uuid not null references public.equipos (id) on delete cascade,
@@ -184,13 +200,15 @@ alter table public.dispositivos         enable row level security;  -- sin polí
 alter table public.lecturas             enable row level security;
 alter table public.alarmas              enable row level security;
 alter table public.bitacora_diaria      enable row level security;
+alter table public.pausas               enable row level security;
 
 -- Permisos de lectura para quien inició sesión. Los proyectos nuevos de
 -- Supabase ya no los dan solos. Qué filas ve cada usuario lo deciden las
 -- políticas de abajo (RLS). "anon" (sin sesión) no recibe ningún permiso.
 grant usage on schema public to authenticated;
 grant select on public.comercios, public.usuarios_comercio, public.perfiles_temperatura,
-                public.equipos, public.lecturas, public.alarmas, public.bitacora_diaria
+                public.equipos, public.lecturas, public.alarmas, public.bitacora_diaria,
+                public.pausas
   to authenticated;
 -- Las funciones del servidor (enviar-avisos) usan "service_role": también necesita permisos
 grant usage on schema public to service_role;
@@ -220,6 +238,10 @@ create policy lecturas_leer on public.lecturas
 
 drop policy if exists alarmas_leer on public.alarmas;
 create policy alarmas_leer on public.alarmas
+  for select to authenticated using (public.puede_ver_equipo(equipo_id));
+
+drop policy if exists pausas_leer on public.pausas;
+create policy pausas_leer on public.pausas
   for select to authenticated using (public.puede_ver_equipo(equipo_id));
 
 drop policy if exists bitacora_leer on public.bitacora_diaria;
@@ -307,12 +329,19 @@ begin
          lectura_cercana(e.id, v_desde + interval '17 hours'),
          count(l.id) filter (where l.temperatura_c > e.umbral_alarma) * 5,
          count(l.id),
-         (select string_agg(
-                   case a.tipo when 'temperatura_alta' then 'Temperatura alta' else 'Sin datos' end
-                   || ' ' || to_char(a.inicio at time zone 'America/Costa_Rica', 'FMHH12:MI AM'),
-                   '; ' order by a.inicio)
-            from alarmas a
-           where a.equipo_id = e.id and a.inicio >= v_desde and a.inicio < v_hasta)
+         concat_ws('; ',
+           (select string_agg(
+                     'Fuera de servicio ' || to_char(greatest(p.inicio, v_desde) at time zone 'America/Costa_Rica', 'FMHH12:MI AM')
+                     || '-' || coalesce(to_char(least(p.fin, v_hasta) at time zone 'America/Costa_Rica', 'FMHH12:MI AM'), 'en curso')
+                     || ': ' || p.motivo, '; ' order by p.inicio)
+              from pausas p
+             where p.equipo_id = e.id and p.inicio < v_hasta and (p.fin is null or p.fin > v_desde)),
+           (select string_agg(
+                     case a.tipo when 'temperatura_alta' then 'Temperatura alta' else 'Sin datos' end
+                     || ' ' || to_char(a.inicio at time zone 'America/Costa_Rica', 'FMHH12:MI AM'),
+                     '; ' order by a.inicio)
+              from alarmas a
+             where a.equipo_id = e.id and a.inicio >= v_desde and a.inicio < v_hasta))
     from equipos e
     left join lecturas l
       on l.equipo_id = e.id and l.registrado_en >= v_desde and l.registrado_en < v_hasta
@@ -370,6 +399,14 @@ begin
   if v_disp.device_id is null or not v_disp.activo or v_disp.equipo_id is null
      or v_token is null or v_disp.token_hash <> encode(digest(v_token, 'sha256'), 'hex') then
     raise sqlstate 'PT401' using message = 'No autorizado.';
+  end if;
+
+  -- Equipo apagado (mantenimiento o falla): se responde bien pero NO se guarda nada
+  if exists (select 1 from pausas where equipo_id = v_disp.equipo_id and fin is null) then
+    update dispositivos set ultimo_contacto = v_ahora where device_id = v_disp.device_id;
+    return jsonb_build_object('aceptadas', 0, 'rechazadas', '[]'::jsonb, 'en_pausa', true,
+                              'mensaje', 'Equipo apagado: la lectura no se guarda.',
+                              'servidor_ts', floor(extract(epoch from v_ahora)));
   end if;
 
   -- Una lectura suelta o un lote (lecturas acumuladas tras un corte de internet)
@@ -453,20 +490,25 @@ declare
   v_ult    record;
   v_inicio timestamptz;
   v_max    numeric;
+  v_ref    timestamptz;
 begin
   -- Reglas vigentes: en modo presentación, 1 min en vez de min_persistencia / min_sin_datos
   for e in select q.*,
                   case when q.presentacion_hasta > now() then 1 else q.min_persistencia end as persistencia,
                   case when q.presentacion_hasta > now() then 1 else q.min_sin_datos end as sin_datos
              from equipos q where q.activo loop
+    -- Equipo apagado: no se evalúa (sus alarmas se cerraron al apagarlo)
+    continue when exists (select 1 from pausas where equipo_id = e.id and fin is null);
+
     select registrado_en as t, temperatura_c as temp into v_ult
       from lecturas where equipo_id = e.id
      order by registrado_en desc limit 1;
 
-    -- 1. Sin datos
-    if v_ult.t is null or now() - v_ult.t > make_interval(mins => e.sin_datos) then
+    -- 1. Sin datos (el silencio se cuenta desde el último dato o desde que se volvió a encender)
+    v_ref := greatest(v_ult.t, (select max(fin) from pausas where equipo_id = e.id));
+    if v_ref is null or now() - v_ref > make_interval(mins => e.sin_datos) then
       insert into alarmas (equipo_id, tipo, inicio, estado)
-      values (e.id, 'sin_datos', coalesce(v_ult.t, e.creado_en), 'activa')
+      values (e.id, 'sin_datos', coalesce(v_ref, e.creado_en), 'activa')
       on conflict (equipo_id, tipo) where fin is null do nothing;
     else
       update alarmas a
@@ -709,6 +751,11 @@ begin
     return new;
   end if;
 
+  -- Equipo apagado: sus alarmas se cierran sin avisar al teléfono
+  if exists (select 1 from pausas where equipo_id = new.equipo_id and fin is null) then
+    return new;
+  end if;
+
   select * into c from avisos_config where id = 1;
   if c.id is null or c.url_funcion like '%TU-PROYECTO%' then
     return new;   -- avisos todavía no configurados: la alarma igual se ve en la app
@@ -839,6 +886,58 @@ begin
   return jsonb_build_object('ok', true);
 end;
 $$;
+
+-- Apagar el monitoreo de un equipo (mantenimiento o falla), con motivo
+create or replace function public.pausar_equipo(p_clave text, p_equipo_id uuid, p_motivo text)
+returns jsonb
+language plpgsql security definer set search_path = public, extensions
+as $$
+declare
+  v_motivo text := btrim(coalesce(p_motivo, ''));
+begin
+  if not verificar_clave_admin(p_clave) then
+    return jsonb_build_object('ok', false, 'error', 'Contraseña de configuración incorrecta.');
+  end if;
+  if not puede_ver_equipo(p_equipo_id) then
+    raise sqlstate 'PT403' using message = 'Ese equipo no pertenece a su comercio.';
+  end if;
+  if length(v_motivo) < 3 or length(v_motivo) > 200 then
+    raise sqlstate 'PT400' using message = 'Escriba el motivo (entre 3 y 200 caracteres).';
+  end if;
+  if exists (select 1 from pausas where equipo_id = p_equipo_id and fin is null) then
+    raise sqlstate 'PT409' using message = 'Ese equipo ya está apagado.';
+  end if;
+  insert into pausas (equipo_id, motivo, apagado_por) values (p_equipo_id, v_motivo, auth.uid());
+  -- Cerrar sus alarmas abiertas (sin aviso: ver avisar_alarma)
+  update alarmas set fin = now(), estado = 'resuelta' where equipo_id = p_equipo_id and fin is null;
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+-- Volver a encender el monitoreo
+create or replace function public.reanudar_equipo(p_clave text, p_equipo_id uuid)
+returns jsonb
+language plpgsql security definer set search_path = public, extensions
+as $$
+begin
+  if not verificar_clave_admin(p_clave) then
+    return jsonb_build_object('ok', false, 'error', 'Contraseña de configuración incorrecta.');
+  end if;
+  if not puede_ver_equipo(p_equipo_id) then
+    raise sqlstate 'PT403' using message = 'Ese equipo no pertenece a su comercio.';
+  end if;
+  update pausas set fin = now() where equipo_id = p_equipo_id and fin is null;
+  if not found then
+    raise sqlstate 'PT409' using message = 'Ese equipo ya está encendido.';
+  end if;
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+revoke execute on function public.pausar_equipo(text, uuid, text) from public, anon;
+revoke execute on function public.reanudar_equipo(text, uuid) from public, anon;
+grant execute on function public.pausar_equipo(text, uuid, text) to authenticated;
+grant execute on function public.reanudar_equipo(text, uuid) to authenticated;
 
 revoke execute on function public.verificar_clave_admin(text) from public, anon;
 revoke execute on function public.guardar_equipo(text, uuid, text, numeric, numeric, int, int) from public, anon;

@@ -28,11 +28,12 @@ function tarjeta(equipo, lecturas, alarmasEquipo, ahora) {
   const revisada = abiertas.find((a) => a.estado === "reconocida");
 
   // Rojo solo si hay una alarma activa (sin revisar)
-  const variante = activa ? "alarma" : revisada ? "revisada" : est.estado === "ok" ? "ok" : "atencion";
+  const variante = est.estado === "pausa" ? "pausa" : activa ? "alarma" : revisada ? "revisada" : est.estado === "ok" ? "ok" : "atencion";
 
   let detalle = "";
   const abierta = activa || revisada;
-  if (abierta) detalle = " · desde " + formatHora(abierta.inicio) + (revisada && !activa ? " · revisada" : "");
+  if (est.pausa) detalle = " · " + est.pausa.motivo + " · desde " + formatFechaHora(est.pausa.inicio, ahora);
+  else if (abierta) detalle = " · desde " + formatHora(abierta.inicio) + (revisada && !activa ? " · revisada" : "");
   else if (est.vigilando) detalle = " · pasó el límite, vigilando";
   else if (est.sobreMeta) detalle = " · más caliente que lo ideal";
 

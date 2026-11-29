@@ -127,6 +127,31 @@ const pluginLimites = {
     ctx.fillRect(area.left, Math.max(yU, area.top), area.right - area.left, area.bottom - Math.max(yU, area.top));
     linea(ctx, area, yM, COLOR.meta, 1.5, [6, 4]);
     linea(ctx, area, yU, COLOR.umbral, 2, []);
+    // Períodos con el monitoreo apagado: franja rayada gris (faltante justificado)
+    const x = chart.scales.x;
+    for (const p of opciones.pausas || []) {
+      const x0 = Math.max(area.left, x.getPixelForValue(p.inicio));
+      const x1 = Math.min(area.right, x.getPixelForValue(p.fin ?? x.max));
+      if (x1 <= x0) continue;
+      ctx.fillStyle = "rgba(91, 100, 117, 0.16)";
+      ctx.fillRect(x0, area.top, x1 - x0, area.bottom - area.top);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, area.top, x1 - x0, area.bottom - area.top);
+      ctx.clip();
+      ctx.strokeStyle = "rgba(91, 100, 117, 0.35)";
+      ctx.lineWidth = 1;
+      for (let d = x0 - (area.bottom - area.top); d < x1; d += 9) {
+        ctx.beginPath(); ctx.moveTo(d, area.bottom); ctx.lineTo(d + (area.bottom - area.top), area.top); ctx.stroke();
+      }
+      ctx.restore();
+      if (x1 - x0 > 70) {
+        ctx.fillStyle = "#3b4352";
+        ctx.font = "600 11px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Apagado", (x0 + x1) / 2, area.top + 14);
+      }
+    }
     ctx.restore();
   },
   // Los valores de meta y alarma van en la leyenda, debajo de la gráfica,
@@ -148,7 +173,7 @@ function linea(ctx, area, yPix, color, ancho, guiones) {
  * Crea (o reemplaza) la gráfica de temperatura en un <canvas>.
  * @param rango "1h" | "4h" | "12h" | "24h" | "7d" | "30d" (formato del eje X)
  */
-export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, rango }) {
+export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, rango, pausas = [] }) {
   const Chart = window.Chart;
   if (!Chart) throw new Error("Chart.js no cargó. Revisa tu conexión a internet.");
 
@@ -227,7 +252,7 @@ export function graficoTemperatura(canvas, { lecturas, equipo, desde, hasta, ran
             label: (item) => " " + formatTemp(item.parsed.y)
           }
         },
-        rzLimites: { umbral: equipo.umbral_alarma, meta: equipo.meta }
+        rzLimites: { umbral: equipo.umbral_alarma, meta: equipo.meta, pausas }
       }
     },
     plugins: [pluginLimites]

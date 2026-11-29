@@ -55,6 +55,19 @@ export function reglasVigentes(equipo, ahora) {
   return equipo;
 }
 
+/* ---------- Equipo apagado (mantenimiento o falla) ----------
+   equipo.pausas = [{ inicio, fin (null = sigue apagado), motivo }] en ms.
+   Mientras está apagado no se guardan lecturas ni hay alarmas, y ese
+   tiempo NO cuenta como "sin datos": el faltante está justificado. */
+export function pausaActiva(equipo, ahora) {
+  return (equipo.pausas || []).find((p) => p.inicio <= ahora && (p.fin === null || p.fin > ahora)) || null;
+}
+
+/** ¿Algún período apagado se cruza con el intervalo [a, b]? */
+function cruzaPausa(equipo, a, b) {
+  return (equipo.pausas || []).some((p) => p.inicio < b && (p.fin === null || p.fin > a));
+}
+
 /** Crea la configuración de un equipo a partir de un perfil, con ajustes opcionales. */
 export function equipoDesdePerfil(perfil, ajustes = {}) {
   const base = PERFILES[perfil];
@@ -124,16 +137,27 @@ export function detectarAlarmas(equipo, lecturas, ahora) {
   }
 
   for (let i = 1; i < lecturas.length; i++) {
-    if (lecturas[i].t - lecturas[i - 1].t > silencio) {
+    // Un hueco por equipo apagado no es "sin datos"
+    if (lecturas[i].t - lecturas[i - 1].t > silencio && !cruzaPausa(equipo, lecturas[i - 1].t, lecturas[i].t)) {
       episodios.push({ tipo: "sin_datos", inicio: lecturas[i - 1].t, fin: lecturas[i].t, valorMax: null });
     }
   }
 
+  // Apagado ahora: ninguna alarma queda abierta (se cierran al apagar)
+  const pausa = pausaActiva(equipo, ahora);
+  if (pausa) {
+    for (const e of episodios) if (e.fin === null || e.fin > pausa.inicio) e.fin = Math.max(e.inicio ?? pausa.inicio, pausa.inicio);
+    return episodios.sort((a, b) => (a.inicio ?? 0) - (b.inicio ?? 0));
+  }
+
+  // El silencio se cuenta desde la última lectura o desde que se volvió a encender
   const ultima = lecturas[lecturas.length - 1];
-  if (!ultima) {
+  const encendido = Math.max(0, ...(equipo.pausas || []).filter((p) => p.fin !== null && p.fin <= ahora).map((p) => p.fin));
+  const referencia = Math.max(ultima ? ultima.t : 0, encendido);
+  if (!referencia) {
     episodios.push({ tipo: "sin_datos", inicio: null, fin: null, valorMax: null });
-  } else if (ahora - ultima.t > silencio) {
-    episodios.push({ tipo: "sin_datos", inicio: ultima.t, fin: null, valorMax: null });
+  } else if (ahora - referencia > silencio) {
+    episodios.push({ tipo: "sin_datos", inicio: referencia, fin: null, valorMax: null });
   }
 
   return episodios.sort((a, b) => (a.inicio ?? 0) - (b.inicio ?? 0));
@@ -147,7 +171,11 @@ export function detectarAlarmas(equipo, lecturas, ahora) {
 export function estadoEquipo(equipo, lecturas, ahora) {
   equipo = reglasVigentes(equipo, ahora);
   const ultima = lecturas[lecturas.length - 1] || null;
-  if (!ultima || ahora - ultima.t > equipo.min_sin_datos * MINUTO) {
+  const pausa = pausaActiva(equipo, ahora);
+  if (pausa) return { estado: "pausa", ultima, pausa, sobreMeta: false, vigilando: false };
+  const encendido = Math.max(0, ...(equipo.pausas || []).filter((p) => p.fin !== null && p.fin <= ahora).map((p) => p.fin));
+  if (!ultima ? !encendido || ahora - encendido > equipo.min_sin_datos * MINUTO
+      : ahora - Math.max(ultima.t, encendido) > equipo.min_sin_datos * MINUTO) {
     return { estado: "sin_datos", ultima, sobreMeta: false, vigilando: false };
   }
   const abierta = detectarAlarmas(equipo, lecturas, ahora)

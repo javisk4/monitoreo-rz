@@ -81,7 +81,11 @@ export function resumenDiario(lecturas, equipo, alarmas, desde, hasta, intervalo
         return { etiqueta: r.etiqueta, temp: l ? l.temp : null };
       }),
       minutosFuera: delDia.filter((l) => l.temp > equipo.umbral_alarma).length * intervaloMin,
-      alarmas: alarmas.filter((a) => a.inicio !== null && a.inicio >= dia && a.inicio < finDia)
+      alarmas: alarmas.filter((a) => a.inicio !== null && a.inicio >= dia && a.inicio < finDia),
+      // Períodos apagados que tocan este día (recortados al día), para justificar el faltante
+      pausas: (equipo.pausas || [])
+        .filter((p) => p.inicio < finDia && (p.fin === null || p.fin > dia))
+        .map((p) => ({ inicio: Math.max(p.inicio, dia), fin: p.fin === null ? null : Math.min(p.fin, finDia), motivo: p.motivo }))
     });
   }
   return filas;

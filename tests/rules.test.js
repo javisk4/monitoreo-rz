@@ -6,7 +6,7 @@
 
 import {
   PERFILES, equipoDesdePerfil, excursiones, detectarAlarmas,
-  estadoEquipo, estadoAlarma, debeNotificar, reglasVigentes
+  estadoEquipo, estadoAlarma, debeNotificar, reglasVigentes, pausaActiva
 } from "../js/portal/rules.js";
 
 const MIN = 60 * 1000;
@@ -162,6 +162,31 @@ caso("Modo presentación vencido → vuelven las reglas normales", () => {
   const vencido = { ...congelador, presentacion_hasta: T0 - MIN };
   igual(reglasVigentes(vencido, T0).min_persistencia, 15, "persistencia normal");
   igual(reglasVigentes(vencido, T0).min_sin_datos, 15, "sin datos normal");
+});
+
+caso("Equipo apagado: no hay alarmas y el estado es 'pausa'", () => {
+  const l = serie([-18, -11, -10, -9, -8, -7]);
+  const ahora = ultimoT(l) + 30 * MIN;
+  const apagado = { ...congelador, pausas: [{ inicio: ultimoT(l) + MIN, fin: null, motivo: "Mantenimiento" }] };
+  igual(detectarAlarmas(apagado, l, ahora).filter((e) => e.fin === null).length, 0, "ninguna alarma abierta");
+  igual(estadoEquipo(apagado, l, ahora).estado, "pausa", "estado");
+  igual(pausaActiva(apagado, ahora).motivo, "Mantenimiento", "motivo");
+});
+
+caso("El hueco por equipo apagado no es 'sin datos'", () => {
+  const antes = serie([-19, -19.2, -19.1]);
+  const despues = serie([-19.3, -19.1], ultimoT(antes) + 120 * MIN);
+  const eq = { ...congelador, pausas: [{ inicio: ultimoT(antes) + 2 * MIN, fin: ultimoT(antes) + 118 * MIN, motivo: "Limpieza" }] };
+  igual(detectarAlarmas(eq, antes.concat(despues), ultimoT(despues) + MIN).length, 0, "sin alarma por el hueco");
+  igual(detectarAlarmas(congelador, antes.concat(despues), ultimoT(despues) + MIN).length, 1, "sin el apagado, sí sería alarma");
+});
+
+caso("Al volver a encender, el silencio se cuenta desde el encendido", () => {
+  const l = serie([-19, -19.2]);
+  const encendido = ultimoT(l) + 60 * MIN;
+  const eq = { ...congelador, pausas: [{ inicio: ultimoT(l) + MIN, fin: encendido, motivo: "Reparación" }] };
+  igual(estadoEquipo(eq, l, encendido + 5 * MIN).estado, "ok", "recién encendido: todavía no es sin datos");
+  igual(estadoEquipo(eq, l, encendido + 20 * MIN).estado, "sin_datos", "20 min después sin lecturas: sí");
 });
 
 /* ---------- Ejecución ---------- */

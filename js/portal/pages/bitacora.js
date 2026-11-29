@@ -33,12 +33,16 @@ function periodo(ahora) {
 }
 
 function observaciones(fila) {
-  if (!fila.n) return "Sin lecturas";
   if (fila.observaciones) return fila.observaciones;
-  return fila.alarmas.map((a) =>
+  // Primero, los períodos apagados: justifican el faltante de datos
+  const pausas = (fila.pausas || []).map((p) =>
+    "Fuera de servicio " + formatHora(p.inicio) + "–" + (p.fin !== null ? formatHora(p.fin) : "en curso") + ": " + p.motivo);
+  const alarmas = fila.alarmas.map((a) =>
     tipoAlarmaTexto(a.tipo) + " " + formatHora(a.inicio) +
-    (a.fin !== null ? " (" + formatDuracion(a.fin - a.inicio) + ")" : " (en curso)")
-  ).join("; ");
+    (a.fin !== null ? " (" + formatDuracion(a.fin - a.inicio) + ")" : " (en curso)"));
+  const texto = pausas.concat(alarmas).join("; ");
+  if (!fila.n) return texto || "Sin lecturas";
+  return texto;
 }
 
 // Celda de temperatura: marca con texto (no solo color) si supera el umbral
