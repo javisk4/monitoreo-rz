@@ -11,4 +11,5 @@ exclude:
   - tests
   - docs
   - package.json
+  - CLAUDE.md
   - node_modules

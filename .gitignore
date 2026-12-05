@@ -17,3 +17,7 @@ Thumbs.db
 
 # Lecturas del servidor local de laboratorio
 servidor/datos/
+
+# Normativas y documentos de referencia (derechos de autor): solo se sube el índice
+docs/normativa/*
+!docs/normativa/README.md
