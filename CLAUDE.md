@@ -21,7 +21,8 @@ Simulador (PC) / ESP32 ──POST rpc/ingesta──► Supabase (Postgres + RLS 
                          Portal/PWA (GitHub Pages) ◄┘  + avisos push (web-push, VAPID)
 ```
 - **Publicación:**
-  - Sitio: https://javisk4.github.io/monitoreo-rz/
+  - Sitio: **https://refrigeracionrz.com**. El dominio se compró en Cloudflare Registrar el 2026-12-07. El DNS está en Cloudflare con 4 registros A de GitHub y un CNAME `www`, en modo "DNS only". El archivo `CNAME` está en la raíz.
+  - La dirección vieja https://javisk4.github.io/monitoreo-rz/ redirige sola al dominio.
   - Repositorio público: `javisk4/monitoreo-rz`, rama `main`.
 - **Supabase:**
   - Proyecto `lmxvqpfclzxtwbuhvkjt`.
