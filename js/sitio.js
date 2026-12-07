@@ -3,6 +3,7 @@
    El menú, los íconos y el año los maneja js/main.js.
    1. Reseñas (data/resenas.json, se edita a mano)
    2. Animación suave de los bloques al entrar en pantalla
+   3. Carrusel de trabajos
    ========================================================= */
 (function () {
   "use strict";
@@ -17,18 +18,39 @@
   /* ---------- 1. Reseñas ----------
      La página ya trae las reseñas escritas (para que nada salte al cargar).
      Aquí se vuelven a leer de data/resenas.json por si se editó el archivo. */
+  // Misma tarjeta "estilo Google" que trae la página: inicial en un círculo de color,
+  // nombre, "Reseña en Google", la G de Google, estrellas y el texto tal cual.
+  var COLORES = ["#1A73E8", "#D93025", "#188038", "#E37400", "#9334E6", "#00796B"];
+
+  function crear(etiqueta, clase, texto) {
+    var el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    if (texto != null) el.textContent = texto;
+    return el;
+  }
+
   function tarjetaResena(r, destacada) {
-    var fig = document.createElement("figure");
-    fig.className = "resena" + (destacada ? " resena--destacada" : "");
-    var cita = document.createElement("blockquote");
-    cita.textContent = r.texto;              // el texto se muestra tal cual
-    var pie = document.createElement("figcaption");
-    pie.textContent = r.nombre;
-    var origen = document.createElement("span");
-    origen.textContent = "Reseña en Google";
-    pie.appendChild(origen);
-    fig.appendChild(cita);
-    fig.appendChild(pie);
+    var fig = crear("figure", "resena" + (destacada ? " resena--destacada" : ""));
+    var cab = crear("figcaption", "resena__cab");
+    var letras = Array.from(r.nombre);
+    var suma = letras.reduce(function (s, c) { return s + c.charCodeAt(0); }, 0);
+    var avatar = crear("span", "resena__avatar", letras[0].toUpperCase());
+    avatar.style.background = COLORES[suma % COLORES.length];
+    avatar.setAttribute("aria-hidden", "true");
+    var quien = crear("span", "resena__quien");
+    quien.appendChild(crear("strong", "", r.nombre));
+    quien.appendChild(crear("span", "", "Reseña en Google"));
+    cab.appendChild(avatar);
+    cab.appendChild(quien);
+    var g = document.querySelector(".logo-g");      // copia la G que ya está en la página
+    if (g) cab.appendChild(g.cloneNode(true));
+    var n = Math.max(1, Math.min(5, r.estrellas || 5));
+    var est = crear("span", "estrellas", "★★★★★".slice(0, n));
+    est.setAttribute("role", "img");
+    est.setAttribute("aria-label", n + " de 5 estrellas");
+    fig.appendChild(cab);
+    fig.appendChild(est);
+    fig.appendChild(crear("blockquote", "", r.texto));   // el texto se muestra tal cual
     return fig;
   }
 
@@ -47,6 +69,8 @@
       document.querySelectorAll("[data-calificacion]").forEach(function (el) {
         if (!d.calificacion) return;
         el.querySelector("[data-calificacion-valor]").textContent = d.calificacion;
+        var total = el.querySelector("[data-total-resenas]");
+        if (total && d.total_resenas) total.textContent = d.total_resenas;
         el.hidden = false;
       });
 
@@ -92,6 +116,60 @@
     bloques.forEach(function (b) { obs.observe(b); });
   }
 
+  /* ---------- 3. Carrusel de trabajos (solo en Trabajos y reseñas) ----------
+     Se desliza con el dedo; además tiene flechas, puntos y avanza solo cada 5 s.
+     Se detiene si la persona lo toca, pasa el mouse o lo enfoca con el teclado. */
+  function iniciarCarrusel() {
+    var caja = document.querySelector("[data-carrusel]");
+    if (!caja) return;
+    var pista = caja.querySelector("[data-carrusel-pista]");
+    var fotos = Array.prototype.slice.call(pista.children);
+    var zonaPuntos = document.querySelector("[data-carrusel-puntos]");
+    var detenido = false, enPausa = false, visible = false, reloj = null;
+
+    function porVista() { return Math.max(1, Math.round(pista.clientWidth / fotos[0].clientWidth)); }
+    function actual() { return Math.round(pista.scrollLeft / (fotos[0].clientWidth + 16)); }
+    function ir(i) {
+      var ultimo = fotos.length - porVista();
+      if (i > ultimo) i = 0;
+      if (i < 0) i = ultimo;
+      pista.scrollTo({ left: fotos[i].offsetLeft - pista.offsetLeft, behavior: reducir.matches ? "auto" : "smooth" });
+    }
+
+    var puntos = fotos.map(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ver foto " + (i + 1) + " de " + fotos.length);
+      b.addEventListener("click", function () { detenido = true; ir(i); });
+      zonaPuntos.appendChild(b);
+      return b;
+    });
+    function marcar() {
+      var a = actual();
+      puntos.forEach(function (b, i) { b.setAttribute("aria-current", i === a ? "true" : "false"); });
+    }
+    pista.addEventListener("scroll", function () { window.requestAnimationFrame(marcar); }, { passive: true });
+    marcar();
+
+    caja.querySelector("[data-carrusel-ant]").addEventListener("click", function () { detenido = true; ir(actual() - 1); });
+    caja.querySelector("[data-carrusel-sig]").addEventListener("click", function () { detenido = true; ir(actual() + 1); });
+    pista.addEventListener("pointerdown", function () { detenido = true; });
+    caja.addEventListener("mouseenter", function () { enPausa = true; });
+    caja.addEventListener("mouseleave", function () { enPausa = false; });
+    caja.addEventListener("focusin", function () { enPausa = true; });
+    caja.addEventListener("focusout", function () { enPausa = false; });
+
+    if (reducir.matches) return;               // sin avance automático si la persona prefiere menos movimiento
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.5 }).observe(caja);
+    } else { visible = true; }
+    reloj = window.setInterval(function () {
+      if (detenido) { window.clearInterval(reloj); return; }
+      if (visible && !enPausa && !document.hidden) ir(actual() + 1);
+    }, 5000);
+  }
+
   iniciarAparece();
+  iniciarCarrusel();
   iniciarResenas();
 })();

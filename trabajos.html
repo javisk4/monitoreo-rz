@@ -31,8 +31,11 @@
   <header class="cab">
     <div class="contenedor cab__fila">
       <a class="marca" href="index.html" aria-label="Refrigeración RZ, ir al inicio">
-        <img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40">
-        <span class="marca__nombre">Refrigeración <b>RZ</b></span>
+        <img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="44" height="44">
+        <span class="marca__texto">
+          <span class="marca__nombre">Refrigeración RZ</span>
+          <span class="marca__lema">Residencial y comercial</span>
+        </span>
       </a>
       <nav class="menu" aria-label="Principal">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
@@ -57,19 +60,78 @@
 
   <main id="main">
     <section class="portada">
+      <img class="portada__fondo" src="imagenes/optimizadas/fondo-trabajos-960.webp" srcset="imagenes/optimizadas/fondo-trabajos-480.webp 480w, imagenes/optimizadas/fondo-trabajos-960.webp 960w, imagenes/optimizadas/fondo-trabajos-1600.webp 1600w, imagenes/optimizadas/fondo-trabajos-2400.webp 2400w" sizes="100vw" width="2400" height="1200" alt="" fetchpriority="high">
       <div class="contenedor portada__grid">
         <div class="portada__texto">
           <p class="eyebrow">Trabajos y reseñas</p>
           <h1>Trabajos reales, clientes reales</h1>
-          <p class="lead">Lo que dicen nuestros clientes sobre nuestro trabajo.</p>
+          <p class="lead">Fotos de nuestros trabajos y lo que dicen nuestros clientes.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor aparece">
+        <h2>Nuestros trabajos</h2>
+        <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Fotos de nuestros trabajos">
+          <ul class="carrusel__pista" data-carrusel-pista tabindex="0">
+            <li class="carrusel__item"><figure>
+              <img src="imagenes/optimizadas/trabajo-condensador-antes-960.webp" srcset="imagenes/optimizadas/trabajo-condensador-antes-480.webp 480w, imagenes/optimizadas/trabajo-condensador-antes-960.webp 960w, imagenes/optimizadas/trabajo-condensador-antes-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="Condensador de una refrigeradora con polvo acumulado" loading="lazy" decoding="async">
+              <figcaption>Condensador antes de la limpieza</figcaption>
+            </figure></li>
+            <li class="carrusel__item"><figure>
+              <img src="imagenes/optimizadas/trabajo-condensador-despues-960.webp" srcset="imagenes/optimizadas/trabajo-condensador-despues-480.webp 480w, imagenes/optimizadas/trabajo-condensador-despues-960.webp 960w, imagenes/optimizadas/trabajo-condensador-despues-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="El mismo condensador, limpio después del mantenimiento" loading="lazy" decoding="async">
+              <figcaption>El mismo condensador, limpio</figcaption>
+            </figure></li>
+            <li class="carrusel__item"><figure>
+              <img src="imagenes/optimizadas/trabajo-diagnostico-medicion-960.webp" srcset="imagenes/optimizadas/trabajo-diagnostico-medicion-480.webp 480w, imagenes/optimizadas/trabajo-diagnostico-medicion-960.webp 960w, imagenes/optimizadas/trabajo-diagnostico-medicion-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="Técnico midiendo la corriente de un equipo con una pinza amperimétrica" loading="lazy" decoding="async">
+              <figcaption>Diagnóstico: medimos antes de decidir</figcaption>
+            </figure></li>
+            <li class="carrusel__item"><figure>
+              <img src="imagenes/optimizadas/trabajo-herramientas-ordenadas-960.webp" srcset="imagenes/optimizadas/trabajo-herramientas-ordenadas-480.webp 480w, imagenes/optimizadas/trabajo-herramientas-ordenadas-960.webp 960w, imagenes/optimizadas/trabajo-herramientas-ordenadas-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="Carro de servicio listo para la visita a domicilio" loading="lazy" decoding="async">
+              <figcaption>Listos para la visita a domicilio</figcaption>
+            </figure></li>
+            <li class="carrusel__item"><figure>
+              <img src="imagenes/optimizadas/trabajo-refri-moderna-cocina-960.webp" srcset="imagenes/optimizadas/trabajo-refri-moderna-cocina-480.webp 480w, imagenes/optimizadas/trabajo-refri-moderna-cocina-960.webp 960w, imagenes/optimizadas/trabajo-refri-moderna-cocina-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="Refrigeradora de acero inoxidable de dos puertas" loading="lazy" decoding="async">
+              <figcaption>Refrigeradora de dos puertas</figcaption>
+            </figure></li>
+            <li class="carrusel__item"><figure>
+              <img src="imagenes/optimizadas/trabajo-camara-comercial-960.webp" srcset="imagenes/optimizadas/trabajo-camara-comercial-480.webp 480w, imagenes/optimizadas/trabajo-camara-comercial-960.webp 960w, imagenes/optimizadas/trabajo-camara-comercial-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="Refrigerador comercial de acero inoxidable" loading="lazy" decoding="async">
+              <figcaption>Equipo comercial de acero inoxidable</figcaption>
+            </figure></li>
+            <li class="carrusel__item"><figure>
+              <img src="imagenes/optimizadas/trabajo-vitrina-comercio-960.webp" srcset="imagenes/optimizadas/trabajo-vitrina-comercio-480.webp 480w, imagenes/optimizadas/trabajo-vitrina-comercio-960.webp 960w, imagenes/optimizadas/trabajo-vitrina-comercio-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="Vitrina refrigerada de exhibición" loading="lazy" decoding="async">
+              <figcaption>Vitrina refrigerada</figcaption>
+            </figure></li>
+            <li class="carrusel__item"><figure>
+              <img src="imagenes/optimizadas/trabajo-congelador-comercial-960.webp" srcset="imagenes/optimizadas/trabajo-congelador-comercial-480.webp 480w, imagenes/optimizadas/trabajo-congelador-comercial-960.webp 960w, imagenes/optimizadas/trabajo-congelador-comercial-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="Congeladores horizontales comerciales" loading="lazy" decoding="async">
+              <figcaption>Congeladores comerciales</figcaption>
+            </figure></li>
+          </ul>
+          <button class="carrusel__flecha carrusel__flecha--ant" type="button" data-carrusel-ant aria-label="Foto anterior"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <button class="carrusel__flecha carrusel__flecha--sig" type="button" data-carrusel-sig aria-label="Foto siguiente"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        </div>
+        <div class="carrusel__puntos" data-carrusel-puntos></div>
       </div>
     </section>
 
     <section class="seccion seccion--gris" data-seccion-resenas>
       <div class="contenedor aparece">
         <h2>Reseñas</h2>
-        <div class="resenas" data-resenas><figure class="resena"><blockquote>Vinieron bastante rápido y solucionaron el problema rápidamente también, súper amable, quieren realmente ayudar a la gente, hizo un reporte detallado el mismo día que lo llamé y el mismo día que lo llamé reparó el refri. Súper buen servicio.</blockquote><figcaption>Lilyan D.<span>Reseña en Google</span></figcaption></figure><figure class="resena"><blockquote>Excelente servicio a domicilio, con un precio accesible y dando seguimiento al trabajo realizado! Así mismo me brindaron consejos para dar mejor vida útil a mis productos</blockquote><figcaption>Alkinson G.<span>Reseña en Google</span></figcaption></figure><figure class="resena"><blockquote>Fueron muy atentos con la coordinación de la visita. Me repararon la refri el mismo día y me dieron recomendaciones del uso.</blockquote><figcaption>Sharon P.<span>Reseña en Google</span></figcaption></figure></div>
+        <div class="google-resumen" data-calificacion><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><div><span class="google-resumen__nota" data-calificacion-valor>5.0</span> <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><span class="google-resumen__total"><span data-total-resenas>8</span> reseñas en Google</span></div></div>
+        <div class="resenas" data-resenas><figure class="resena">
+          <figcaption class="resena__cab"><span class="resena__avatar" style="background:#D93025" aria-hidden="true">L</span><span class="resena__quien"><strong>Lilyan D.</strong><span>Reseña en Google</span></span><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></figcaption>
+          <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>Vinieron bastante rápido y solucionaron el problema rápidamente también, súper amable, quieren realmente ayudar a la gente, hizo un reporte detallado el mismo día que lo llamé y el mismo día que lo llamé reparó el refri. Súper buen servicio.</blockquote>
+        </figure><figure class="resena">
+          <figcaption class="resena__cab"><span class="resena__avatar" style="background:#188038" aria-hidden="true">A</span><span class="resena__quien"><strong>Alkinson G.</strong><span>Reseña en Google</span></span><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></figcaption>
+          <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>Excelente servicio a domicilio, con un precio accesible y dando seguimiento al trabajo realizado! Así mismo me brindaron consejos para dar mejor vida útil a mis productos</blockquote>
+        </figure><figure class="resena">
+          <figcaption class="resena__cab"><span class="resena__avatar" style="background:#E37400" aria-hidden="true">S</span><span class="resena__quien"><strong>Sharon P.</strong><span>Reseña en Google</span></span><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></figcaption>
+          <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>Fueron muy atentos con la coordinación de la visita. Me repararon la refri el mismo día y me dieron recomendaciones del uso.</blockquote>
+        </figure></div>
         <p class="mas" data-enlace-google><a href="https://www.google.com/maps/place/Refrigeraci%C3%B3n+RZ/@9.9109355,-84.0231797,12z/data=!4m8!3m7!1s0x230ec19039df07cf:0xcc74e8ccccd5d806!8m2!3d9.9109355!4d-84.0231797!9m1!1b1!16s%2Fg%2F11zzzw6nky" target="_blank" rel="noopener">Ver todas las reseñas en Google <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
       </div>
     </section>
@@ -85,7 +147,7 @@
 
   <footer class="pie">
     <div class="contenedor">
-      <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="32" height="32" loading="lazy"> <span>Refrigeración <b>RZ</b> · San José · Cartago · Heredia</span></p>
+      <p class="pie__marca"><img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40" loading="lazy"> <span><b>Refrigeración RZ</b> · San José · Cartago · Heredia</span></p>
       <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
       <ul class="pie__contacto">
         <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>

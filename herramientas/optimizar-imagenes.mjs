@@ -3,7 +3,9 @@
 // Uso:  npm.cmd run imagenes
 //
 // Toma las fotos de imagenes/originales/ y crea en imagenes/optimizadas/
-// versiones WebP de 480, 960 y 1600 px de ancho (calidad 80).
+// versiones WebP livianas de 480, 960, 1600 (y 2400) px de ancho (calidad 80).
+//   banco/        fotos de bancos gratuitos (Unsplash y Pexels): fondos y fotos de las páginas
+//   principales/  fotos reales de RZ: van en el carrusel de "Trabajos y reseñas"
 // Si una foto todavía no está, crea un marcador gris con su nombre,
 // para que la página funcione mientras tanto.
 // Avisa si una foto es más pequeña que el mínimo recomendado.
@@ -18,22 +20,31 @@ const ORIG = join(RAIZ, "imagenes", "originales");
 const OPT = join(RAIZ, "imagenes", "optimizadas");
 const CALIDAD = 80;
 
-// nombre, mínimo de ancho recomendado y forma: h = horizontal 3:2, v = vertical 3:4
-// (lista según las fotos que eligió RZ el 2026-12-07; para agregar una, súmala aquí)
-const PRINCIPALES = [
-  ["refri-moderna-cocina", 1200, "v"],
-  ["camara-comercial", 1200, "v"],
-  ["vitrina-comercio", 1200, "v"],
-  ["congelador-comercial", 1200, "v"],
-  ["condensador-antes", 1600, "h"],
-  ["condensador-despues", 1600, "h"],
-  ["diagnostico-medicion", 1200, "v"],
-  ["herramientas-ordenadas", 1200, "v"]
+// Formas: f = fondo de la parte de arriba (2:1), h = horizontal 3:2, v = vertical 3:4,
+//         c = carrusel 4:3 (la foto entera, sin recortar, con borde azul marino)
+const FORMA = { f: [2400, 1200], h: [1600, 1067], v: [1200, 1600], c: [1600, 1200] };
+const ANCHOS = [480, 960, 1600, 2400];
+
+// Fotos de banco elegidas por RZ el 2026-12-07 (carpeta banco/): nombre, mínimo y forma
+const BANCO = [
+  ["fondo-inicio", 1600, "f"],
+  ["fondo-hogar", 1600, "f"],
+  ["fondo-comercio", 1600, "f"],
+  ["fondo-monitoreo", 1600, "f"],
+  ["fondo-como", 1600, "f"],
+  ["fondo-trabajos", 1600, "f"],
+  ["banco-congelador", 1600, "h"],
+  ["banco-cocina-comercial", 1600, "h"],
+  ["banco-multimetro", 1200, "v"],
+  ["banco-tecnico", 1200, "v"]
+];
+// Fotos reales de RZ para el carrusel (carpeta principales/). Salen como "trabajo-<nombre>".
+const CARRUSEL = [
+  "condensador-antes", "condensador-despues", "diagnostico-medicion", "herramientas-ordenadas",
+  "refri-moderna-cocina", "camara-comercial", "vitrina-comercio", "congelador-comercial"
 ];
 // Esta foto también se usa para compartir en redes (Open Graph)
-const FOTO_REDES = "herramientas-ordenadas";
-const FORMA = { h: [1600, 1067], v: [1200, 1600] };
-const ANCHOS = [480, 960, 1600];
+const FOTO_REDES = "fondo-inicio";
 
 const avisos = [];
 mkdirSync(OPT, { recursive: true });
@@ -70,16 +81,20 @@ async function procesar(origen, nombre, forma, minimo, destino) {
   for (const f of readdirSync(destino)) {
     if (new RegExp("^" + nombre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "-\\d+\\.webp$").test(f)) unlinkSync(join(destino, f));
   }
-  const img = await base.resize(w, h, { fit: "cover", position: "attention" }).toBuffer();
+  const img = forma === "c"
+    ? await base.resize(w, h, { fit: "contain", background: "#1B2A4A" }).toBuffer()
+    : await base.resize(w, h, { fit: "cover", position: "attention" }).toBuffer();
   for (const a of ANCHOS.filter((x) => x <= w)) {
     await sharp(img).resize(a).webp({ quality: CALIDAD }).toFile(join(destino, `${nombre}-${a}.webp`));
   }
   return img;
 }
 
+const TRABAJOS = CARRUSEL.map((n) => ["trabajo-" + n, 800, "c", "principales", n]);
+const TODAS = [...BANCO.map((b) => [...b, "banco", b[0]]), ...TRABAJOS];
 let reales = 0;
-for (const [nombre, minimo, forma] of PRINCIPALES) {
-  const origen = buscar(join(ORIG, "principales"), nombre);
+for (const [nombre, minimo, forma, carpeta, original] of TODAS) {
+  const origen = buscar(join(ORIG, carpeta), original);
   if (origen) reales++;
   const img = await procesar(origen, nombre, forma, minimo, OPT);
   if (nombre === FOTO_REDES) {
@@ -90,5 +105,5 @@ for (const [nombre, minimo, forma] of PRINCIPALES) {
   console.log(`${origen ? "✓ foto   " : "· marcador"} ${nombre}`);
 }
 
-console.log(`\nListo: ${reales} de ${PRINCIPALES.length} fotos.`);
+console.log(`\nListo: ${reales} de ${TODAS.length} fotos.`);
 if (avisos.length) console.log("\nRevisar:\n" + avisos.join("\n"));

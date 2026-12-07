@@ -31,8 +31,11 @@
   <header class="cab">
     <div class="contenedor cab__fila">
       <a class="marca" href="index.html" aria-label="Refrigeración RZ, ir al inicio">
-        <img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40">
-        <span class="marca__nombre">Refrigeración <b>RZ</b></span>
+        <img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="44" height="44">
+        <span class="marca__texto">
+          <span class="marca__nombre">Refrigeración RZ</span>
+          <span class="marca__lema">Residencial y comercial</span>
+        </span>
       </a>
       <nav class="menu" aria-label="Principal">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
@@ -56,16 +59,14 @@
   </header>
 
   <main id="main">
-    <section class="portada portada--con-foto">
+    <section class="portada">
+      <img class="portada__fondo" src="imagenes/optimizadas/fondo-comercio-960.webp" srcset="imagenes/optimizadas/fondo-comercio-480.webp 480w, imagenes/optimizadas/fondo-comercio-960.webp 960w, imagenes/optimizadas/fondo-comercio-1600.webp 1600w, imagenes/optimizadas/fondo-comercio-2400.webp 2400w" sizes="100vw" width="2400" height="1200" alt="" fetchpriority="high">
       <div class="contenedor portada__grid">
         <div class="portada__texto">
           <p class="eyebrow">Para tu negocio</p>
           <h1>Refrigeración comercial: reparación y mantenimiento</h1>
           <p class="lead">Cuando una cámara o un congelador falla, no solo se pierde el equipo: se pierde la mercadería. Te ayudamos a resolverlo rápido y a evitar que vuelva a pasar.</p>
         </div>
-        <figure class="foto foto--vertical foto--principal">
-          <img src="imagenes/optimizadas/camara-comercial-960.webp" srcset="imagenes/optimizadas/camara-comercial-480.webp 480w, imagenes/optimizadas/camara-comercial-960.webp 960w" sizes="(min-width: 64em) 28rem, (min-width: 48em) 45vw, 100vw" width="1200" height="1600" alt="Refrigerador comercial de acero inoxidable en un negocio" fetchpriority="high">
-        </figure>
       </div>
     </section>
 
@@ -90,11 +91,11 @@
           <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20tengo%20un%20negocio%20y%20quisiera%20coordinar%20una%20revisi%C3%B3n%20de%20mis%20equipos." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Coordinemos una visita</a>
         </div>
         <div class="fotos-dos aparece">
-          <figure class="foto foto--vertical">
-          <img src="imagenes/optimizadas/vitrina-comercio-960.webp" srcset="imagenes/optimizadas/vitrina-comercio-480.webp 480w, imagenes/optimizadas/vitrina-comercio-960.webp 960w" sizes="(min-width: 64em) 28rem, (min-width: 48em) 45vw, 100vw" width="1200" height="1600" alt="Vitrina refrigerada de exhibición en un comercio" loading="lazy" decoding="async">
+          <figure class="foto">
+          <img src="imagenes/optimizadas/banco-congelador-960.webp" srcset="imagenes/optimizadas/banco-congelador-480.webp 480w, imagenes/optimizadas/banco-congelador-960.webp 960w, imagenes/optimizadas/banco-congelador-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" width="1600" height="1067" alt="Congelador horizontal de un comercio, lleno de producto" loading="lazy" decoding="async">
         </figure>
-          <figure class="foto foto--vertical">
-          <img src="imagenes/optimizadas/congelador-comercial-960.webp" srcset="imagenes/optimizadas/congelador-comercial-480.webp 480w, imagenes/optimizadas/congelador-comercial-960.webp 960w" sizes="(min-width: 64em) 28rem, (min-width: 48em) 45vw, 100vw" width="1200" height="1600" alt="Congeladores horizontales comerciales" loading="lazy" decoding="async">
+          <figure class="foto">
+          <img src="imagenes/optimizadas/banco-cocina-comercial-960.webp" srcset="imagenes/optimizadas/banco-cocina-comercial-480.webp 480w, imagenes/optimizadas/banco-cocina-comercial-960.webp 960w, imagenes/optimizadas/banco-cocina-comercial-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" width="1600" height="1067" alt="Cocina comercial con refrigeradores y congeladores de acero inoxidable" loading="lazy" decoding="async">
         </figure>
         </div>
       </div>
@@ -103,7 +104,7 @@
 
   <footer class="pie">
     <div class="contenedor">
-      <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="32" height="32" loading="lazy"> <span>Refrigeración <b>RZ</b> · San José · Cartago · Heredia</span></p>
+      <p class="pie__marca"><img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40" loading="lazy"> <span><b>Refrigeración RZ</b> · San José · Cartago · Heredia</span></p>
       <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
       <ul class="pie__contacto">
         <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
