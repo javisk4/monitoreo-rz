@@ -72,7 +72,7 @@ if (datos.modo !== "supabase") {
 
   if (enlaceConError || ((tokenHash || tipoEnlace) && !sesion)) {
     pedirEnlaceNuevo("El enlace venció o ya se usó",
-      "Por seguridad, cada enlace sirve una sola vez y vence en 24 horas. Escriba su correo y le enviamos uno nuevo.");
+      "Por seguridad, cada enlace sirve una sola vez y vence en 2 horas. Escriba su correo y le enviamos uno nuevo.");
   } else if (!sesion) {
     pedirEnlaceNuevo("Crear una contraseña nueva",
       "Escriba el correo con el que entra al monitoreo y le enviaremos un enlace para crear su contraseña.");
