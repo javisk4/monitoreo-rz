@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contraseña: portal de clientes | Refrigeración RZ</title>
+  <meta name="description" content="Active su cuenta del portal de clientes de Refrigeración RZ o cree una contraseña nueva.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B2A4A">
+
+  <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= ENCABEZADO (igual al sitio público) ================= -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48">
+        <span class="brand__text">
+          <span class="brand__name">Refrigeración RZ</span>
+          <span class="brand__tag">Residencial y comercial</span>
+        </span>
+      </a>
+      <nav aria-label="Principal">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div class="site-nav" id="site-nav">
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#monitoreo">Monitoreo</a></li>
+            <li><a href="index.html#servicios">Servicios</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+            <li><a class="nav-client" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a></li>
+          </ul>
+          <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Agendar diagnóstico
+          </a>
+        </div>
+      </nav>
+      <a class="btn btn--primary nav-cta" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Agendar diagnóstico
+      </a>
+    </div>
+  </header>
+
+  <p class="aviso-file" data-aviso-file hidden>
+    El portal necesita abrirse desde un servidor: en VS Code haz clic derecho sobre crear-contrasena.html y elige «Open with Live Server».
+  </p>
+
+  <main id="main">
+    <div class="container login-layout">
+      <div class="grid" style="gap:1.25rem">
+        <section class="card login-card" aria-labelledby="clave-titulo">
+          <p class="eyebrow" id="clave-eyebrow">Portal de clientes</p>
+          <h1 id="clave-titulo">Un momento…</h1>
+          <p class="lead" style="font-size:1rem" id="clave-intro">Estamos revisando su enlace.</p>
+
+          <!-- Crear o cambiar la contraseña -->
+          <form class="form" id="form-clave" novalidate hidden>
+            <input type="email" name="usuario" id="usuario" autocomplete="username" hidden>
+            <div class="field" id="campo-actual" hidden>
+              <label for="actual">Contraseña actual</label>
+              <input id="actual" name="actual" type="password" autocomplete="current-password" aria-describedby="actual-error">
+              <p class="error" id="actual-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="nueva">Contraseña nueva</label>
+              <input id="nueva" name="nueva" type="password" autocomplete="new-password" required minlength="8"
+                     aria-describedby="nueva-ayuda nueva-error">
+              <p class="field__ayuda" id="nueva-ayuda">Mínimo 8 caracteres, con letras y números.</p>
+              <p class="error" id="nueva-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="confirmar">Repita la contraseña nueva</label>
+              <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" required
+                     aria-describedby="confirmar-error">
+              <p class="error" id="confirmar-error" aria-live="polite"></p>
+            </div>
+            <label class="check-mostrar"><input type="checkbox" id="mostrar"> Mostrar contraseñas</label>
+            <button class="btn btn--primary btn--block" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> <span id="boton-clave">Guardar contraseña</span>
+            </button>
+            <p class="form-status" id="estado-clave" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Pedir un enlace nuevo (venció, ya se usó o llegó sin enlace) -->
+          <form class="form" id="form-enlace" novalidate hidden>
+            <div class="field">
+              <label for="correo">Su correo</label>
+              <input id="correo" name="correo" type="email" autocomplete="username" inputmode="email" required
+                     aria-describedby="correo-error">
+              <p class="error" id="correo-error" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Enviarme un enlace nuevo
+            </button>
+            <p class="form-status" id="estado-enlace" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Listo -->
+          <div class="form" id="listo" hidden>
+            <a class="btn btn--primary btn--block" href="portal.html">
+              <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Ir a mi monitoreo
+            </a>
+          </div>
+
+          <p id="volver" hidden><a href="portal.html">← Volver al panel</a></p>
+          <p id="ir-login" hidden><a href="login.html">← Volver a «Acceso clientes»</a></p>
+        </section>
+      </div>
+
+      <aside class="login-info" aria-labelledby="info-titulo">
+        <div class="card">
+          <h2 id="info-titulo" style="font-size:1.25rem">Consejos para su contraseña</h2>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Use al menos 8 caracteres, mezclando letras y números.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> No use la misma contraseña de su correo o de su banco.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> Los enlaces que enviamos por correo sirven una sola vez y vencen en 24 horas.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Si no ve el correo, revise la carpeta de spam o «Promociones».</li>
+          </ul>
+          <p style="margin-top:1.25rem"><strong>¿Necesita ayuda?</strong> Escríbanos por WhatsApp.</p>
+          <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20necesito%20ayuda%20con%20mi%20acceso%20al%20monitoreo." target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escribir por WhatsApp
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER (igual al sitio público) ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48" loading="lazy">
+            <span class="brand__text">
+              <span class="brand__name">Refrigeración RZ</span>
+              <span class="brand__tag">Residencial y comercial</span>
+            </span>
+          </a>
+          <p>Técnico en refrigeración a domicilio para hogares y comercios en San José, Cartago y Heredia. Más de 30 años de experiencia.</p>
+          <a class="social" href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Refrigeración RZ en Facebook">
+            <svg class="icon" aria-hidden="true"><use href="#i-facebook"></use></svg>
+          </a>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="footer-list">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> <a href="https://wa.me/50671738080" target="_blank" rel="noopener">WhatsApp 7173-8080</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"></use></svg> <a href="tel:+50671738080">+506 7173-8080</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> <a href="mailto:refrigeracionrz.cr@gmail.com">refrigeracionrz.cr@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Horario</h2>
+          <ul class="footer-list">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg> <span>Lunes a sábado<br>6:00 a. m. – 8:00 p. m.</span></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg> <span>Domingos<br>7:00 a. m. – 7:00 p. m.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Zonas</h2>
+          <ul class="footer-list">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> Cartago</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> Heredia</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+  </a>
+  <nav class="mobile-bar" aria-label="Contacto rápido">
+    <a class="btn btn--wa" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp
+    </a>
+    <a class="btn btn--call" href="tel:+50671738080">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Llamar
+    </a>
+  </nav>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+  <script type="module" src="js/portal/pages/crear-contrasena.js"></script>
+</body>
+</html>

@@ -47,8 +47,17 @@ function mapEquipo(f) {
 }
 
 function mensajeError(error) {
+  const codigo = error.code || "";
   if (/invalid login credentials/i.test(error.message)) return "Correo o contraseña incorrectos.";
   if (/email not confirmed/i.test(error.message)) return "Tu cuenta todavía no está confirmada. Revisa tu correo.";
+  if (codigo === "same_password" || /different from the old/i.test(error.message))
+    return "La contraseña nueva debe ser distinta de la anterior.";
+  if (codigo === "weak_password" || /password should/i.test(error.message))
+    return "La contraseña es muy débil. Use al menos 8 caracteres, con letras y números.";
+  if (codigo === "otp_expired" || /expired|invalid/i.test(error.message))
+    return "El enlace venció o ya se usó. Pida uno nuevo.";
+  if (codigo === "over_email_send_rate_limit" || /rate limit|security purposes/i.test(error.message))
+    return "Ya enviamos un correo hace poco. Espere un minuto e intente de nuevo.";
   return "No pudimos completar la operación. Intenta de nuevo en un momento.";
 }
 
@@ -88,9 +97,20 @@ export async function crearProveedorSupabase(config) {
 
     async resetPassword(email) {
       await verificar(await sb.auth.resetPasswordForEmail(email, {
-        redirectTo: new URL("login.html", location.href).href
+        redirectTo: new URL("crear-contrasena.html", location.href).href
       }));
       return { demo: false };
+    },
+
+    /** Valida el enlace de los correos de activación o recuperación (?token_hash=…&type=…). */
+    async verificarEnlace(tokenHash, tipo) {
+      await verificar(await sb.auth.verifyOtp({ token_hash: tokenHash, type: tipo }));
+      return this.getSession();
+    },
+
+    /** Cambia la contraseña del usuario con sesión iniciada. */
+    async updatePassword(nueva) {
+      await verificar(await sb.auth.updateUser({ password: nueva }));
     },
 
     async getComercio() {

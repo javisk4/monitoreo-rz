@@ -11,6 +11,16 @@
 (function () {
   "use strict";
 
+  /* ---------- Enlaces de los correos de cuenta ----------
+     Si un enlace de activación o recuperación llega a otra página
+     (por ejemplo a la portada), se lleva a crear-contrasena.html
+     sin perder los datos del enlace. */
+  var enlaceCuenta = /(^|[#&])(type=(invite|recovery|signup)|error_code=)/;
+  if (enlaceCuenta.test(location.hash) && !/crear-contrasena\.html$/.test(location.pathname)) {
+    location.replace("crear-contrasena.html" + location.hash);
+    return;
+  }
+
   /* ---------- Datos del negocio (un solo lugar para editarlos) ---------- */
   var WHATSAPP_NUMBER = "50671738080";
   var TIMEZONE = "America/Costa_Rica";
@@ -59,6 +69,7 @@
     arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
     // Portal de clientes
     bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
     wifioff: '<path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5c4.01-.36 8.14.9 11.34 3.76M16.85 11.25a10 10 0 0 1 2.22 1.68M5 13a10 10 0 0 1 5.24-2.76"/><path d="m2 2 20 20"/>',

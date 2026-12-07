@@ -10,7 +10,9 @@
    - signIn(email, password)            → sesión (lanza Error con mensaje para mostrar)
    - signInDemo()                       → sesión (solo modo demo)
    - signOut()
-   - resetPassword(email)
+   - resetPassword(email)               → envía el enlace a crear-contrasena.html
+   - verificarEnlace(tokenHash, tipo)   → sesión (enlace de activación o recuperación)
+   - updatePassword(nueva)              → cambia la contraseña del usuario con sesión
    - getComercio()                      → { id, nombre, tipo, provincia, telefono_contacto }
    - listEquipos()                      → [{ id, nombre, tipo, perfil, umbral_alarma, meta,
                                              min_persistencia, min_sin_datos, device_id, activo }]
@@ -25,6 +27,7 @@
 
 const METODOS = [
   "getSession", "signIn", "signInDemo", "signOut", "resetPassword",
+  "verificarEnlace", "updatePassword",
   "getComercio", "listEquipos", "getLecturas", "listAlarmas",
   "reconocerAlarma", "getBitacora", "subscribe"
 ];

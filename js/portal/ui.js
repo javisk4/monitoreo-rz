@@ -126,7 +126,19 @@ export async function iniciarPortal() {
   const config = await getConfig();
 
   document.querySelectorAll("[data-logout]").forEach((b) => b.addEventListener("click", cerrarSesion));
-  document.querySelectorAll("[data-usuario]").forEach((el) => { el.textContent = sesion.email; });
+  document.querySelectorAll("[data-usuario]").forEach((el) => {
+    el.textContent = sesion.email;
+    // Con el servicio real, el correo lleva a «Mi cuenta» (cambiar la contraseña)
+    if (datos.modo === "supabase") {
+      const enlace = document.createElement("a");
+      enlace.href = "crear-contrasena.html";
+      enlace.className = el.className + " portal-cuenta__enlace";
+      enlace.title = "Mi cuenta: cambiar contraseña";
+      enlace.innerHTML = icono("user", "icon--sm") + " <span></span>";
+      enlace.querySelector("span").textContent = "Mi cuenta · " + sesion.email;
+      el.replaceWith(enlace);
+    }
+  });
   if (datos.modo === "demo") document.querySelectorAll("[data-demo-strip]").forEach((el) => { el.hidden = false; });
   if (datos.modo === "local") {
     document.querySelectorAll("[data-demo-strip]").forEach((el) => {

@@ -252,6 +252,14 @@ export function crearProveedorDemo() {
       return { demo: true };
     },
 
+    async verificarEnlace() {
+      throw new Error("En el demo no hay contraseñas.");
+    },
+
+    async updatePassword() {
+      throw new Error("En el demo no hay contraseñas.");
+    },
+
     async getComercio() {
       return { ...COMERCIO };
     },

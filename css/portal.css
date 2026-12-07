@@ -44,6 +44,10 @@ body.portal { padding-bottom: 0; background: var(--gray-50); }
 
 .portal-cuenta { display: grid; gap: .5rem; padding-top: 1rem; }
 .portal-cuenta__usuario { font-size: .85rem; color: var(--gray-600); overflow-wrap: anywhere; }
+.portal-cuenta__enlace { display: inline-flex; align-items: center; gap: .35rem; text-decoration: underline; text-underline-offset: .18em; }
+.portal-cuenta__enlace:hover { color: var(--navy); }
+.login-card [hidden] { display: none !important; }
+.check-mostrar { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; color: var(--gray-600); cursor: pointer; justify-self: start; }
 .portal-salir {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 2.75rem;

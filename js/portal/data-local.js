@@ -76,6 +76,14 @@ export function crearProveedorLocal(config = {}) {
       return { local: true };
     },
 
+    async verificarEnlace() {
+      throw new Error("En el laboratorio local no hay contraseñas.");
+    },
+
+    async updatePassword() {
+      throw new Error("En el laboratorio local no hay contraseñas.");
+    },
+
     async getComercio() {
       return { ...(await obtenerInfo()).comercio };
     },
