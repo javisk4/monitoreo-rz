@@ -38,4 +38,5 @@ Qué archivos o partes cambian (portal, SQL, simulador, informe, presentación).
 | D-002 | Lectura cada 5 minutos | aplicada | Criterio del equipo |
 | D-003 | Simulador solo local, no publicado | aplicada | Criterio del equipo |
 | D-004 | Datos de lecturas por 30 días, luego resumen diario | aplicada | Objetivo (d) del proyecto |
-| D-005 | Registro de clientes, activación por enlace y recuperación de contraseña | aprobada | Indicación de RZ, 2026-12-07 |
+| D-005 | Registro de clientes, activación por enlace y recuperación de contraseña | aplicada | Indicación de RZ, 2026-12-07 |
+| D-006 | Sitio público en páginas separadas y con texto sutil | aplicada | Indicación de RZ, 2026-12-07 |

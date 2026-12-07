@@ -491,6 +491,14 @@ body.portal { padding-bottom: 0; background: var(--gray-50); }
 .config-equipo input:focus-visible, .config-acceso__form input:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
 .field__ayuda { color: var(--gray-600); font-size: .8rem; line-height: 1.35; }
 .config-equipo__pie { display: grid; gap: .5rem; }
+.config-cliente { margin-top: 1.25rem; }
+.config-cliente[hidden] { display: none; }
+.config-cliente__form { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.config-cliente__ancho { grid-column: 1 / -1; }
+.config-cliente select { font: inherit; padding: .65rem .8rem; border: 1.5px solid var(--gray-200); border-radius: 10px; width: 100%; background: #fff; }
+.config-cliente select:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+.config-cliente [aria-invalid="true"] { border-color: var(--red); background: #fffafa; }
+.config-cliente .opcional { font-weight: 400; color: var(--gray-600); }
 .config-aviso, .config-nota { margin: 0; color: var(--gray-600); }
 .config-nota { text-align: center; margin-top: 1.25rem; }
 .config-acceso[hidden], [data-editor][hidden], .config-aviso[hidden] { display: none; }

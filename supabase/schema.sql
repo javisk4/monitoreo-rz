@@ -35,6 +35,9 @@ create table if not exists public.comercios (
   telefono_contacto  text,
   creado_en          timestamptz not null default now()
 );
+-- Datos del registro de clientes (ficha D-005). Los llena la función "registrar-cliente".
+alter table public.comercios add column if not exists representante text;
+alter table public.comercios add column if not exists direccion     text;
 
 -- Qué usuarios (Supabase Auth) pertenecen a qué comercio
 create table if not exists public.usuarios_comercio (

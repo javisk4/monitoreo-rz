@@ -241,6 +241,17 @@ export async function crearProveedorSupabase(config) {
       if (!data || data.ok !== true) throw new Error((data && data.error) || "No se pudo guardar.");
     },
 
+    /** Registrar cliente nuevo (ficha D-005): función "registrar-cliente" de Supabase. */
+    async registrarCliente(clave, cliente) {
+      const { data, error } = await sb.functions.invoke("registrar-cliente", { body: { clave, ...cliente } });
+      if (error) {
+        console.error(error);
+        throw new Error("No pudimos conectar con el registro de clientes. Revise que la función «registrar-cliente» esté publicada en Supabase.");
+      }
+      if (!data || data.ok !== true) throw new Error((data && data.error) || "No se pudo registrar el cliente.");
+      return data;
+    },
+
     /* Avisos push: guarda o borra la suscripción de ESTE dispositivo */
     async guardarSuscripcion({ endpoint, p256dh, auth, dispositivo }) {
       await verificar(await sb.rpc("guardar_suscripcion", {

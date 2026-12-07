@@ -22,7 +22,7 @@ const RETENCION = 30 * DIA;
 const DESFASE_CR = 6 * HORA; // Costa Rica: UTC−6 todo el año
 const LIB_PDF = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const LIB_TABLAS = "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js";
-const NEGOCIO = { nombre: "Refrigeración RZ", telefono: "7173-8080", correo: "refrigeracionrz.cr@gmail.com" };
+const NEGOCIO = { nombre: "Refrigeración RZ", telefono: "7173-8080", correo: "contacto@refrigeracionrz.com" };
 const AZUL = [27, 42, 74], ROJO = [179, 54, 42], GRIS = [91, 100, 117];
 
 /* ---------- Utilidades ---------- */

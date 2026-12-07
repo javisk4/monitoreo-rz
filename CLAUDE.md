@@ -9,7 +9,7 @@ Es un trabajo universitario: todo debe ser **simple y didáctico**, y lo priorit
 ## Los 4 objetivos (todos cumplidos y funcionando)
 1. **Simulador visual del sensor.** Corre solo en la PC y envía las lecturas por internet, igual que lo haría el ESP32 + DS18B20.
 2. **App de teléfono instalable desde Chrome (PWA)**, con alarmas y avisos push.
-3. **Página web simple:** `index.html` es una sola página con anclas, más "Acceso clientes" (`login.html`), que lleva al portal.
+3. **Sitio público en páginas separadas** (D-006): `index.html`, `servicios.html`, `monitoreo.html` y `contacto.html`, más "Acceso clientes" (`login.html`). El texto es corto y sin detalles técnicos.
 4. **30 días de lecturas** guardados en Supabase (plan gratuito). Después de ese plazo queda solo el resumen diario.
 
 Las lecturas llegan **cada 5 min**.
@@ -48,6 +48,27 @@ Simulador (PC) / ESP32 ──POST rpc/ingesta──► Supabase (Postgres + RLS 
 | `servidor/servidor-local.js` | Laboratorio local sin internet (`npm.cmd run servidor`) |
 | `docs/` | Guías: `nube-paso-a-paso.md`, `esp32-api.md`, `laboratorio-local.md`, `portal-README.md`, `notificaciones.md` |
 | `_config.yml` | Jekyll **excluye** `simulador/`, `servidor/`, `herramientas/`, `supabase/`, `tests/` y `docs/` |
+
+## Cuentas de clientes (D-005)
+- **Página `crear-contrasena.html`** (`js/portal/pages/crear-contrasena.js`). Tiene tres usos:
+  - activar la cuenta;
+  - recuperar la contraseña;
+  - "Mi cuenta", donde el cliente cambia su contraseña escribiendo primero la actual.
+
+  Acepta `?token_hash=…&type=invite|recovery`, que es el formato de las plantillas de RZ. `js/main.js` redirige a esta página los enlaces viejos que llegan con `#…type=`.
+- **Correos:** las plantillas en español están en `supabase/correos/`. El usuario las pega en Supabase → Authentication → Emails → Templates. Usan entidades HTML en lugar de tildes y el logo `assets/img/logo-correo.png`.
+- **Envío:** se hace por Resend (SMTP) desde `avisos@refrigeracionrz.com`. Los enlaces vencen en 2 h.
+- **"Registrar cliente"** en `configuracion.html`:
+  - Edge Function `supabase/functions/registrar-cliente`, con Verify JWT apagado.
+  - Verifica la contraseña de técnico como el usuario que llama, crea el comercio (con `representante` y `direccion`), invita al cliente y lo une con rol "dueño".
+  - Los equipos del cliente nuevo todavía se agregan aparte, por SQL.
+- **Email Routing de Cloudflare:** lo que llega a contacto@ y avisos@refrigeracionrz.com se reenvía al Gmail de RZ.
+- **Respuestas desde Gmail:** en Gmail está configurado "Enviar como" `contacto@refrigeracionrz.com`, por SMTP de Resend con su propia llave "Gmail RZ".
+- **Correo público:** el sitio, el portal y el PDF muestran `contacto@refrigeracionrz.com`.
+- **Foto del remitente:**
+  - contacto@ tiene una cuenta de Google sin Gmail propio, con el logo como foto de perfil. La foto se ve en Gmail.
+  - avisos@ queda sin foto, por decisión del usuario: los correos automáticos no se tocan.
+- **Pendiente:** acceso total de RZ, que se revisará después.
 
 ## Base de datos (resumen)
 - **Tablas:**

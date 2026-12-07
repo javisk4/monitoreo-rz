@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Refrigeración RZ | Monitoreo de temperatura y técnico en refrigeración</title>
-  <meta name="description" content="Monitoreo de temperatura de congeladores y cámaras frías desde el teléfono, con avisos y 30 días de historial. Técnico en refrigeración a domicilio en San José, Cartago y Heredia.">
+  <title>Refrigeración RZ | Técnico en refrigeración y monitoreo de temperatura</title>
+  <meta name="description" content="Técnico en refrigeración a domicilio en San José, Cartago y Heredia. Más de 30 años de experiencia. Monitoreo de temperatura para comercios.">
   <meta name="theme-color" content="#1B2A4A">
 
   <!-- Open Graph -->
@@ -34,7 +34,7 @@
     "name": "Refrigeración RZ",
     "description": "Técnico en refrigeración a domicilio, residencial y comercial: reparación de refrigeradoras, congeladores, cámaras frías y vitrinas en San José, Cartago y Heredia.",
     "telephone": "+506 7173-8080",
-    "email": "refrigeracionrz.cr@gmail.com",
+    "email": "contacto@refrigeracionrz.com",
     "foundingDate": "1995",
     "address": { "@type": "PostalAddress", "addressCountry": "CR" },
     "areaServed": [
@@ -80,10 +80,10 @@
         </button>
         <div class="site-nav" id="site-nav">
           <ul>
-            <li><a href="#inicio" aria-current="page">Inicio</a></li>
-            <li><a href="#monitoreo">Monitoreo</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="index.html" aria-current="page">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
             <li><a class="nav-client" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a></li>
           </ul>
           <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
@@ -98,23 +98,16 @@
   </header>
 
   <main id="main">
-    <!-- ================= HERO ================= -->
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__content">
-          <p class="eyebrow">Técnico en refrigeración a domicilio · San José, Cartago y Heredia</p>
+          <p class="eyebrow">Técnico en refrigeración · San José, Cartago y Heredia</p>
           <h1 id="hero-title">Tu equipo en las mejores manos<span>.</span></h1>
-          <p class="lead">
-            Más de 30 años de experiencia en refrigeración:
-            refrigeradoras, congeladores, cámaras frías y vitrinas.
-          </p>
-          <p class="lead">
-            Servicio a domicilio, residencial y comercial, en San José, Heredia y Cartago.
-          </p>
+          <p class="lead">Más de 30 años cuidando refrigeradoras, congeladores y cámaras frías de hogares y comercios.</p>
           <p class="status" data-open-status>Horario: todos los días</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbanos por WhatsApp
             </a>
             <a class="btn btn--light" href="tel:+50671738080">
               <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Llamar 7173-8080
@@ -122,13 +115,8 @@
           </div>
           <p class="hero__monitoreo">
             <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>
-            ¿Ya tiene el monitoreo de temperatura? <a href="login.html">Ingrese aquí a ver sus equipos</a>
+            ¿Ya tiene el monitoreo? <a href="login.html">Ingrese aquí</a>
           </p>
-          <ul class="hero__checks">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg> Atendemos los 7 días, incluidos los domingos</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg> Diagnóstico con mediciones, no con suposiciones</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Cotización clara antes de reparar y garantía por escrito</li>
-          </ul>
         </div>
         <figure class="hero__media" style="margin-block:0">
           <img src="assets/img/hero-camara-fria.jpg"
@@ -139,174 +127,27 @@
       </div>
     </section>
 
-    <!-- ================= MONITOREO DE TEMPERATURA ================= -->
-    <section class="section section--navy monitoreo" id="monitoreo" aria-labelledby="monitoreo-title">
+    <section class="section" aria-label="Qué hacemos">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Monitoreo de temperatura 24/7</p>
-          <h2 id="monitoreo-title">Sus congeladores vigilados, desde su teléfono</h2>
-          <p class="lead">Un sensor dentro de cada congelador o cámara fría mide la temperatura y le avisa si algo falla, aunque no haya nadie en el local.</p>
-        </div>
-        <div class="trust">
-          <div class="trust__item reveal">
-            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-thermo"></use></svg></span>
-            <div><strong>Temperatura en vivo</strong><p>Una lectura cada 5 minutos de cada equipo, con su estado: OK, alerta o sin datos.</p></div>
-          </div>
-          <div class="trust__item reveal">
-            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg></span>
-            <div><strong>Avisos en el teléfono</strong><p>Si la temperatura sube o un sensor deja de reportar (corte de luz o de internet), le llega una notificación.</p></div>
-          </div>
-          <div class="trust__item reveal">
-            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
-            <div><strong>30 días de historial</strong><p>Gráficas de 12 horas a 30 días y bitácora diaria para imprimir o exportar.</p></div>
-          </div>
-        </div>
-        <div class="btn-row monitoreo__acciones">
-          <a class="btn btn--primary" href="login.html">
-            <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes
+        <div class="grid grid--3 atajos">
+          <a class="card service-card atajo reveal" href="servicios.html">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg></span>
+            <h3>Servicios</h3>
+            <p>Reparación y mantenimiento de refrigeradoras, congeladores y cámaras frías.</p>
+            <span class="atajo__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
           </a>
-          <a class="btn btn--light" href="https://wa.me/50671738080?text=Hola%2C%20me%20interesa%20el%20monitoreo%20de%20temperatura%20para%20mi%20comercio." target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Quiero el monitoreo
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CÓMO FUNCIONA ================= -->
-    <section class="section" id="como-funciona" aria-labelledby="como-title">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">Cómo funciona</p>
-          <h2 id="como-title">Del congelador a su teléfono</h2>
-          <p class="lead">Sin descargar nada de una tienda de aplicaciones: se instala desde Chrome en el teléfono y también funciona como página web en la computadora.</p>
-        </div>
-        <ol class="steps">
-          <li class="card step reveal">
-            <h3>Sensor en el equipo</h3>
-            <p>Una sonda dentro del congelador mide la temperatura.</p>
-          </li>
-          <li class="card step reveal">
-            <h3>Envío por Wi-Fi</h3>
-            <p>Un pequeño módulo (ESP32) envía cada lectura por el internet del local.</p>
-          </li>
-          <li class="card step reveal">
-            <h3>Vigilancia en la nube</h3>
-            <p>Las lecturas se guardan 30 días y el sistema revisa las alarmas cada minuto.</p>
-          </li>
-          <li class="card step reveal">
-            <h3>Usted se entera</h3>
-            <p>Ve todo en el teléfono o la computadora y recibe un aviso si algo falla.</p>
-          </li>
-        </ol>
-        <p class="nota-centro reveal"><strong>El silencio también avisa:</strong> si un sensor deja de reportar, eso también es una alarma.</p>
-      </div>
-    </section>
-
-    <!-- ================= RESUMEN DE SERVICIOS ================= -->
-    <section class="section section--gray" id="servicios" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Servicios</p>
-          <h2 id="services-title">Reparación de refrigeradoras y equipos de frío</h2>
-          <p class="lead">Si tu equipo tiene alguno de estos síntomas, podemos ayudarte.</p>
-        </div>
-
-        <div class="grid grid--3">
-          <div class="card service-card reveal">
+          <a class="card service-card atajo reveal" href="monitoreo.html">
             <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-thermo"></use></svg></span>
-            <h3>La refri no enfría</h3>
-            <p>Encontramos la causa con mediciones y te explicamos qué pasa antes de reparar.</p>
-          </div>
-          <div class="card service-card reveal">
-            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg></span>
-            <h3>No congela</h3>
-            <p>Congeladores y refrigeradoras que enfrían poco o pierden el frío.</p>
-          </div>
-          <div class="card service-card reveal">
-            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg></span>
-            <h3>No enciende o falló tras un apagón</h3>
-            <p>Revisamos la parte eléctrica y de control para que vuelva a funcionar con seguridad.</p>
-          </div>
-          <div class="card service-card reveal">
-            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg></span>
-            <h3>Cámaras frías</h3>
-            <p>Para comercios que necesitan conservar su mercadería a la temperatura correcta.</p>
-          </div>
-          <div class="card service-card reveal">
-            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg></span>
-            <h3>Congeladores y vitrinas de puerta de vidrio</h3>
-            <p>Equipos de exhibición en pulperías, minisúper, carnicerías y sodas.</p>
-          </div>
-          <div class="card service-card reveal">
-            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
-            <h3>Mantenimiento preventivo</h3>
-            <p>Revisiones periódicas y te recordamos cuándo toca la próxima.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--navy" id="nosotros" aria-labelledby="trust-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Servicio profesional</p>
-          <h2 id="trust-title">Trabajo bien hecho, explicado con claridad</h2>
-        </div>
-        <div class="trust">
-          <div class="trust__item reveal">
-            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg></span>
-            <div><strong>Más de 30 años</strong><p>En refrigeración desde 1995.</p></div>
-          </div>
-          <div class="trust__item reveal">
-            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg></span>
-            <div><strong>Diagnóstico medido</strong><p>Con el respaldo de un ingeniero electromecánico.</p></div>
-          </div>
-          <div class="trust__item reveal">
-            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg></span>
-            <div><strong>Reporte con fotos</strong><p>Antes y después de cada reparación.</p></div>
-          </div>
-          <div class="trust__item reveal">
-            <span class="icon-badge icon-badge--amber"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
-            <div><strong>Garantía por escrito</strong><p>Sabes exactamente qué cubre tu reparación.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CONTACTO, ZONAS Y HORARIO ================= -->
-    <section class="section" id="contacto" aria-labelledby="contacto-title">
-      <div class="container split">
-        <div class="reveal">
-          <p class="eyebrow">Contacto</p>
-          <h2 id="contacto-title">Escríbanos: vamos a su casa o a su negocio</h2>
-          <p class="lead">Técnico en refrigeración a domicilio en San José, Cartago y Heredia, los 7 días de la semana.</p>
-          <ul class="zones">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> San José</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Cartago</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Heredia</li>
-          </ul>
-          <div class="btn-row contacto__botones">
-            <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080
-            </a>
-            <a class="btn btn--outline" href="tel:+50671738080">
-              <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Llamar
-            </a>
-          </div>
-          <p class="contacto__correo"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> <a href="mailto:refrigeracionrz.cr@gmail.com">refrigeracionrz.cr@gmail.com</a></p>
-        </div>
-        <div class="card reveal">
-          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
-          <h3>Horario de atención</h3>
-          <table class="hours">
-            <caption class="sr-only">Horario de atención de Refrigeración RZ</caption>
-            <tbody>
-              <tr data-days="1,2,3,4,5,6"><th scope="row">Lunes a sábado</th><td>6:00 a. m. – 8:00 p. m.</td></tr>
-              <tr data-days="0"><th scope="row">Domingo</th><td>7:00 a. m. – 7:00 p. m.</td></tr>
-            </tbody>
-          </table>
-          <p style="margin-top:1.25rem"><span class="status" data-open-status>Horario de atención</span></p>
-          <p class="status-note" data-open-note></p>
+            <h3>Monitoreo de temperatura</h3>
+            <p>Sus congeladores vigilados desde el teléfono, de día y de noche.</p>
+            <span class="atajo__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </a>
+          <a class="card service-card atajo reveal" href="contacto.html">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+            <h3>Contacto y horario</h3>
+            <p>Atendemos los 7 días en San José, Cartago y Heredia.</p>
+            <span class="atajo__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </a>
         </div>
       </div>
     </section>
@@ -334,7 +175,7 @@
           <ul class="footer-list">
             <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> <a href="https://wa.me/50671738080" target="_blank" rel="noopener">WhatsApp 7173-8080</a></li>
             <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"></use></svg> <a href="tel:+50671738080">+506 7173-8080</a></li>
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> <a href="mailto:refrigeracionrz.cr@gmail.com">refrigeracionrz.cr@gmail.com</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> <a href="mailto:contacto@refrigeracionrz.com">contacto@refrigeracionrz.com</a></li>
           </ul>
         </div>
         <div>
