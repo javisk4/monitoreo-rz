@@ -76,7 +76,7 @@ Simulador (PC) / ESP32 ──POST rpc/ingesta──► Supabase (Postgres + RLS 
 - **Administrador RZ (D-007):**
   - La cuenta es `monitoreo@refrigeracionrz.com` y está en la tabla `admins_rz`. Ve todos los comercios.
   - Arriba del portal aparece la lista "Cliente:" (localStorage `rz-cliente-admin`). El filtro se aplica en `data-supabase.js`.
-  - Los cambios siguen pidiendo la contraseña de técnico.
+  - D-009: solo el administrador configura, sin contraseña de configuración (`verificar_clave_admin` revisa `es_admin_rz()`). El cliente no ve "Configuración".
 - **Pendiente:**
   - "Agregar equipo" (con su sensor) desde el panel;
   - avisos push de todos los clientes para el administrador.

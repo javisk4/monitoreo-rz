@@ -1,7 +1,8 @@
 /* =========================================================
    Refrigeración RZ — configuracion.html
-   Configuración de equipos con contraseña de técnico.
-   1. Pide la contraseña (la verifica Supabase; no está en el código).
+   Configuración de equipos. En la nube es solo para el administrador RZ,
+   que entra directo con su sesión (ficha D-009). En el laboratorio local:
+   1. Pide la contraseña.
    2. Muestra un formulario por equipo: nombre, temperatura ideal,
       alarma y minutos. Al guardar, Supabase vuelve a verificar la
       contraseña y revisa que los valores tengan sentido.
@@ -23,10 +24,23 @@ const secEditor = document.querySelector("[data-editor]");
 const contEquipos = document.querySelector("[data-equipos-config]");
 let clave = null; // solo en memoria
 
+// En la nube, la configuración es solo del administrador RZ (ficha D-009):
+// con su sesión activa entra directo, sin contraseña de configuración.
+// Un cliente que llegue aquí por un enlace vuelve al panel.
+const enNube = typeof datos.esAdministrador === "function";
+if (enNube && !ctx.comercio.admin) {
+  location.replace("portal.html");
+  await new Promise(() => {}); // la página no sigue
+}
+
 if (typeof datos.verificarClaveAdmin !== "function") {
   document.querySelector("[data-solo-nube]").hidden = false;
+} else if (enNube) {
+  clave = ""; // Supabase revisa que la sesión sea de administrador
+  document.querySelector("[data-salir-config]").closest("p").hidden = true;
+  queueMicrotask(() => { pintarEditor(); secEditor.hidden = false; });
 } else {
-  secAcceso.hidden = false;
+  secAcceso.hidden = false; // laboratorio local: sigue con contraseña
 }
 
 /* ---------- Paso 1: contraseña ---------- */

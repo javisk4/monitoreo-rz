@@ -161,6 +161,10 @@ export async function iniciarPortal() {
     main.querySelector(".portal-error p").textContent = e.message || "Intente de nuevo en un momento.";
     return new Promise(() => {}); // la página no sigue
   }
+  // En la nube, "Configuración" es solo del administrador RZ (ficha D-009)
+  if (typeof datos.esAdministrador === "function" && !comercio.admin) {
+    document.querySelectorAll('a[href="configuracion.html"]').forEach((a) => (a.closest("li") || a).remove());
+  }
   document.querySelectorAll("[data-comercio]").forEach((el) => {
     if (!comercio.admin) {
       el.textContent = comercio.nombre;

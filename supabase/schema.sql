@@ -821,13 +821,10 @@ select cron.schedule('rz-purgar-lecturas', '30 9 * * *',
 
 -- =========================================================
 -- 10. CONFIGURACIÓN DE EQUIPOS (página configuracion.html)
--- Dentro del portal, con una contraseña de técnico aparte. Permite
--- cambiar nombre, temperatura ideal, alarma y minutos de cada equipo.
--- La contraseña se guarda CIFRADA (bcrypt) y nunca va en el código.
--- Para fijarla o cambiarla (en el SQL Editor, con SU contraseña):
---   insert into admin_config (id, clave_hash) values (1, extensions.crypt('SU-CLAVE', extensions.gen_salt('bf')))
---   on conflict (id) do update set clave_hash = excluded.clave_hash;
--- Protección: tras 5 intentos fallidos, 10 minutos de bloqueo por usuario.
+-- Solo el administrador RZ (tabla admins_rz), con su sesión activa (ficha D-009).
+-- Permite cambiar nombre, temperatura ideal, alarma y minutos de cada equipo,
+-- y apagar o encender el monitoreo. Las tablas admin_config y admin_intentos
+-- eran de la antigua contraseña de técnico y quedan sin uso.
 -- =========================================================
 create table if not exists public.admin_config (
   id          int primary key default 1 check (id = 1),
@@ -841,30 +838,24 @@ create index if not exists admin_intentos_idx on public.admin_intentos (user_id,
 alter table public.admin_config   enable row level security;  -- sin políticas: privadas
 alter table public.admin_intentos enable row level security;
 
+-- Ficha D-009: la configuración es solo del administrador RZ. Con su sesión
+-- activa entra directo (sin contraseña); un cliente nunca puede configurar.
+-- Las funciones guardar_equipo, pausar_equipo, reanudar_equipo y la Edge
+-- Function registrar-cliente siguen llamando a esta función, así que todas
+-- quedan protegidas igual. (El parámetro p_clave ya no se usa; se deja para
+-- no cambiar esas funciones.)
 create or replace function public.verificar_clave_admin(p_clave text)
 returns boolean
 language plpgsql security definer set search_path = public, extensions
 as $$
-declare
-  v_hash text;
 begin
   if auth.uid() is null then
     raise sqlstate 'PT401' using message = 'Inicie sesión primero.';
   end if;
-  if (select count(*) from admin_intentos
-       where user_id = auth.uid() and intento_en > now() - interval '10 minutes') >= 5 then
-    raise sqlstate 'PT429' using message = 'Demasiados intentos. Espere 10 minutos e intente de nuevo.';
+  if not es_admin_rz() then
+    raise sqlstate 'PT403' using message = 'Solo el administrador de Refrigeración RZ puede cambiar la configuración.';
   end if;
-  select clave_hash into v_hash from admin_config where id = 1;
-  if v_hash is null then
-    raise sqlstate 'PT409' using message = 'Todavía no hay contraseña de configuración. Fíjela en Supabase (schema.sql, sección 10).';
-  end if;
-  if crypt(coalesce(p_clave, ''), v_hash) = v_hash then
-    delete from admin_intentos where user_id = auth.uid();
-    return true;
-  end if;
-  insert into admin_intentos (user_id) values (auth.uid());
-  return false;
+  return true;
 end;
 $$;
 
@@ -878,8 +869,7 @@ as $$
 declare
   v_nombre text := btrim(coalesce(p_nombre, ''));
 begin
-  -- Si la contraseña es incorrecta se RESPONDE (no se lanza error): así el
-  -- intento fallido queda guardado y cuenta para el bloqueo de 5 intentos.
+  -- Solo el administrador RZ (si no lo es, verificar_clave_admin lanza el error)
   if not verificar_clave_admin(p_clave) then
     return jsonb_build_object('ok', false, 'error', 'Contraseña de configuración incorrecta.');
   end if;

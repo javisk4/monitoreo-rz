@@ -17,7 +17,7 @@ RZ necesita acceso total para dar mantenimiento y hacer cambios a pedido del cli
   - Arriba aparece "Administrador RZ · Cliente: [lista]".
   - Se trabaja con un cliente a la vez: el elegido se recuerda en el navegador.
   - El panel, las alarmas, la bitácora y la configuración muestran solo ese cliente.
-- **Se mantiene la contraseña de técnico** para hacer cambios, como segunda protección.
+- ~~**Se mantiene la contraseña de técnico** para hacer cambios, como segunda protección.~~ Cambiado por la **D-009**: el administrador entra sin contraseña y solo él configura.
 
 ## Fundamento
 - Nadie conoce las contraseñas de los clientes.
