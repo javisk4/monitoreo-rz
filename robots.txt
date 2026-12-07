@@ -1,0 +1,11 @@
+# Refrigeración RZ: el portal de clientes no necesita aparecer en Google
+User-agent: *
+Disallow: /portal.html
+Disallow: /alarmas.html
+Disallow: /bitacora.html
+Disallow: /configuracion.html
+Disallow: /equipo.html
+Disallow: /crear-contrasena.html
+Disallow: /sin-conexion.html
+
+Sitemap: https://refrigeracionrz.com/sitemap.xml

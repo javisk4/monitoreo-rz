@@ -1,0 +1,354 @@
+/* =========================================================
+   Refrigeración RZ: estilos del SITIO PÚBLICO (ficha D-008)
+   Celular primero (390 px). Luego tablet (48em = 768 px)
+   y computadora (64em = 1024 px).
+   El portal de clientes usa css/styles.css + css/portal.css.
+   ========================================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --azul: #1B2A4A;          /* color principal (el original de RZ) */
+  --azul-800: #2A3D63;
+  --azul-600: #3A5080;
+  --azul-100: #E6EBF3;
+  --ambar: #F2A900;         /* solo botones de acción, "RZ" y detalles */
+  --ambar-600: #D99700;
+  --ambar-100: #FDF3D6;
+  --blanco: #FFFFFF;
+  --gris-50: #F6F7F9;
+  --gris-100: #EEF0F3;
+  --gris-200: #DFE3E9;
+  --gris-500: #6B7280;
+  --gris-600: #4B5563;      /* texto secundario: contraste 7:1 sobre blanco */
+  --gris-800: #1F2937;      /* texto principal */
+  --verde-wa: #25D366;
+  --verde: #1F7A4D;
+
+  --letra: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radio: 14px;
+  --radio-lg: 20px;
+  --sombra: 0 1px 2px rgba(27, 42, 74, .06), 0 2px 8px rgba(27, 42, 74, .05);
+  --ancho: 72rem;
+  --margen: 1.25rem;
+  --cab-alto: 4rem;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--cab-alto) + 1rem); }
+body {
+  margin: 0;
+  font-family: var(--letra);
+  font-size: 1rem;               /* 16 px mínimo */
+  line-height: 1.6;
+  color: var(--gris-800);
+  background: var(--blanco);
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3 { color: var(--azul); line-height: 1.2; margin: 0 0 .6em; letter-spacing: -.02em; }
+h1 { font-size: clamp(1.9rem, 7.4vw, 3.25rem); font-weight: 800; }
+h2 { font-size: clamp(1.45rem, 4.6vw, 2.1rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+a { color: var(--azul-800); text-underline-offset: .18em; }
+a:hover { color: var(--azul); }
+:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 200;
+  background: var(--azul); color: var(--blanco);
+  padding: .75rem 1rem; border-radius: var(--radio); font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: 1rem; color: var(--blanco); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Íconos (sprite que inyecta js/main.js) */
+.icon { width: 1.4rem; height: 1.4rem; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon--sm { width: 1.1rem; height: 1.1rem; }
+
+.contenedor { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: var(--margen); }
+.seccion { padding-block: 3rem; }
+.seccion--gris { background: var(--gris-50); }
+
+.eyebrow {
+  display: flex; align-items: flex-start; gap: .5rem;
+  font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--azul-600); margin-bottom: .9rem;
+}
+.eyebrow::before { content: ""; flex: none; width: .5rem; height: .5rem; margin-top: .35em; border-radius: 50%; background: var(--ambar); }
+.lead { font-size: 1.08rem; color: var(--gris-600); max-width: 40rem; }
+.nota { font-size: .92rem; color: var(--gris-600); margin: .6rem 0 0; }
+
+/* Punto ámbar al final del titular (es un círculo, no texto) */
+.punto {
+  display: inline-block; width: .2em; height: .2em; margin-left: .06em;
+  border-radius: 50%; background: var(--ambar); vertical-align: baseline;
+}
+
+/* Etiqueta "Próximamente" */
+.pronto {
+  display: inline-block; padding: .1rem .5rem; border-radius: 999px;
+  background: var(--ambar-100); color: #7A4A06;
+  font-size: .72rem; font-weight: 700; letter-spacing: .02em; vertical-align: middle;
+}
+.pronto--grande { font-size: .85rem; padding: .3rem .8rem; margin-bottom: 1rem; }
+
+/* ---------- 3. Botones (mínimo 44 px de alto) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3rem; padding: .75rem 1.4rem;
+  border: 2px solid transparent; border-radius: 999px;
+  font: 700 1rem/1.2 var(--letra); text-decoration: none; cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.btn--primary { background: var(--ambar); color: var(--azul); }
+.btn--primary:hover { background: var(--ambar-600); color: var(--azul); transform: translateY(-1px); }
+.btn--borde { border-color: var(--azul); color: var(--azul); background: transparent; }
+.btn--borde:hover { background: var(--azul); color: var(--blanco); }
+
+/* ---------- 4. Encabezado y menú ---------- */
+.cab {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--azul); color: var(--blanco);
+}
+.cab__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--cab-alto); }
+.marca { display: inline-flex; align-items: center; gap: .6rem; color: var(--blanco); text-decoration: none; }
+.marca:hover { color: var(--blanco); }
+.marca__logo { width: 2.5rem; height: 2.5rem; border-radius: 10px; }
+.marca__nombre { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.marca__nombre b, .pie__marca b { color: var(--ambar); font-weight: 800; }
+
+.nav-toggle {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, .25); border-radius: 10px;
+  background: transparent; color: var(--blanco); cursor: pointer;
+}
+.nav-toggle .icon-close { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+/* Celular y tablet: panel que se despliega bajo el encabezado */
+.menu__panel {
+  display: none;
+  position: absolute; left: 0; right: 0; top: 100%;
+  max-height: calc(100vh - var(--cab-alto)); overflow-y: auto;
+  background: var(--azul); border-top: 1px solid rgba(255, 255, 255, .12);
+  padding: .5rem var(--margen) 1.5rem;
+  box-shadow: 0 12px 24px rgba(27, 42, 74, .25);
+}
+.menu__panel.is-open { display: block; }
+.menu__lista { list-style: none; margin: 0; padding: 0; }
+.menu__lista a {
+  display: flex; align-items: center; gap: .5rem; min-height: 3rem;
+  padding: .6rem .25rem; border-bottom: 1px solid rgba(255, 255, 255, .1);
+  color: var(--blanco); font-weight: 600; text-decoration: none;
+}
+.menu__lista a:hover { color: var(--ambar); }
+.menu__lista a[aria-current="page"] { color: var(--ambar); }
+.menu__clientes {
+  display: flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .6rem .25rem;
+  color: #C9D3E3; font-weight: 500; text-decoration: none;
+}
+.menu__clientes:hover { color: var(--blanco); }
+.menu__wa { width: 100%; margin-top: .75rem; }
+
+/* ---------- 5. Portada de cada página ---------- */
+.portada { padding-block: 2rem 2.5rem; }
+.portada h1 { max-width: 20ch; }
+.portada--inicio { padding-top: 1.5rem; }
+.portada__accion { margin-top: 1.5rem; }
+.portada__accion .btn { width: 100%; }
+
+/* ---------- 5b. Bloques de contenido ---------- */
+.portada__grid { display: grid; gap: 2rem; }
+.confianza { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .95rem; font-weight: 600; color: var(--azul); }
+.confianza li { display: inline-flex; align-items: center; gap: .4rem; }
+.confianza .icon { color: var(--verde); stroke-width: 2.4; }
+.confianza[hidden], [hidden] { display: none !important; }
+.estrella { color: var(--ambar-600); font-size: 1.05rem; line-height: 1; }
+
+/* Fotos: tamaño fijo para que la página no salte al cargar */
+.foto { margin: 0; }
+.foto img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio-lg); background: var(--gris-100); }
+.foto--vertical img { aspect-ratio: 3 / 4; }
+.foto figcaption { margin-top: .5rem; font-weight: 600; color: var(--azul); text-align: center; }
+.fotos-dos { display: grid; gap: 1rem; margin-top: 2rem; }
+/* Fotos verticales: más angostas para que no ocupen toda la pantalla */
+.portada .foto--vertical { max-width: 24rem; }
+.fotos-dos:has(.foto--vertical) { grid-template-columns: 1fr 1fr; max-width: 44rem; }
+
+/* Tarjetas Hogar / Comercio */
+.dos-tarjetas { display: grid; gap: 1rem; }
+.tarjeta {
+  display: flex; flex-direction: column; gap: .25rem;
+  background: var(--blanco); border: 1px solid var(--gris-200); border-radius: var(--radio-lg);
+  padding: 1.5rem; box-shadow: var(--sombra);
+}
+.tarjeta h2 { font-size: 1.3rem; margin: .75rem 0 .25rem; }
+.tarjeta p { color: var(--gris-600); margin: 0; }
+.tarjeta--enlace { color: inherit; text-decoration: none; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.tarjeta--enlace:hover { color: inherit; transform: translateY(-2px); border-color: var(--azul-100); box-shadow: 0 6px 18px rgba(27, 42, 74, .08); }
+.tarjeta__icono { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 12px; background: var(--azul-100); color: var(--azul); }
+.tarjeta__ir { display: inline-flex; align-items: center; gap: .35rem; margin-top: .9rem; font-weight: 700; color: var(--azul); }
+
+/* Pasos (versión corta) */
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: paso; }
+.paso { position: relative; padding: 1.25rem 1.25rem 1.25rem 4.25rem; border: 1px solid var(--gris-200); border-radius: var(--radio); }
+.paso::before {
+  counter-increment: paso; content: counter(paso);
+  position: absolute; left: 1.25rem; top: 1.2rem;
+  display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  background: var(--azul); color: var(--blanco); font-weight: 700;
+}
+.paso h3 { margin: 0 0 .2rem; }
+.paso p { margin: 0; color: var(--gris-600); }
+.mas { margin: 1.5rem 0 0; }
+.mas a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-weight: 700; color: var(--azul); }
+
+/* Cierre con botón */
+.cierre { text-align: center; }
+.cierre .lead { margin-inline: auto; }
+.cierre .btn { margin-top: .5rem; }
+
+/* Dos columnas (listas y chips) */
+.dos-columnas { display: grid; gap: 2.5rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { padding: .45rem .95rem; border-radius: 999px; background: var(--blanco); border: 1px solid var(--gris-200); color: var(--azul); font-weight: 600; font-size: .95rem; }
+.lista-iconos { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.lista-iconos li { display: flex; gap: .75rem; align-items: flex-start; }
+.lista-iconos .icon { color: var(--azul-600); margin-top: .1rem; }
+
+/* Bloque destacado (plan de mantenimiento) */
+.destacado { background: var(--azul); color: #D5DDEA; border-radius: var(--radio-lg); padding: 2rem 1.5rem; }
+.destacado h2 { color: var(--blanco); }
+.destacado p { max-width: 40rem; }
+
+/* Pasos detallados (Cómo trabajamos) */
+.pasos-detalle { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; counter-reset: paso; }
+.paso-detalle { display: grid; gap: 1.25rem; align-items: center; }
+.paso-detalle__texto h2::before {
+  counter-increment: paso; content: counter(paso);
+  display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-right: .65rem; vertical-align: .15em;
+  border-radius: 50%; background: var(--azul); color: var(--blanco); font-size: 1rem; font-weight: 700;
+}
+.paso-detalle .foto--vertical { max-width: 18rem; justify-self: center; width: 100%; }
+.respaldo { display: flex; gap: .75rem; align-items: center; margin: 2.5rem 0 0; padding: 1.1rem 1.25rem; border-left: 4px solid var(--ambar); background: var(--blanco); border-radius: var(--radio); }
+.respaldo .icon { color: var(--azul); }
+
+/* Preguntas frecuentes (acordeón nativo) */
+.preguntas details { max-width: 46rem; }
+.preguntas details { border: 1px solid var(--gris-200); border-radius: var(--radio); background: var(--blanco); margin-bottom: .75rem; }
+.preguntas summary {
+  display: flex; align-items: center; gap: 1rem; min-height: 3.25rem; padding: .9rem 1.1rem;
+  cursor: pointer; list-style: none; font-weight: 700; color: var(--azul);
+}
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas .chev { margin-left: auto; transition: transform .25s; }
+.preguntas details[open] .chev { transform: rotate(180deg); }
+.preguntas details p { padding: 0 1.1rem 1.1rem; margin: 0; color: var(--gris-600); }
+
+/* Reseñas */
+.resenas { display: grid; gap: 1rem; }
+.resena { margin: 0; background: var(--blanco); border: 1px solid var(--gris-200); border-radius: var(--radio-lg); padding: 1.5rem; }
+.resena__estrellas { color: var(--ambar-600); letter-spacing: .1em; margin-bottom: .5rem; }
+.resena blockquote { margin: 0 0 1rem; font-size: 1.02rem; }
+.resena figcaption { font-weight: 700; color: var(--azul); }
+.resena figcaption span { display: block; font-weight: 500; font-size: .88rem; color: var(--gris-600); }
+.resena--destacada { max-width: 46rem; }
+.resena--destacada blockquote { font-size: 1.12rem; }
+
+/* ---------- 6. Pie de página ---------- */
+.pie {
+  background: var(--azul); color: #C9D3E3;
+  padding-block: 2.5rem 5.5rem;       /* abajo deja lugar al botón flotante */
+  font-size: .95rem;
+}
+.pie p { margin-bottom: .6rem; }
+.pie a { color: var(--blanco); text-decoration: none; }
+.pie a:hover { color: var(--ambar); }
+.pie__marca { display: flex; align-items: center; gap: .6rem; color: var(--blanco); font-weight: 600; }
+.pie__marca img { border-radius: 8px; }
+.pie__contacto { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .25rem; }
+.pie__contacto a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+.pie__contacto .icon { color: var(--ambar); }
+.pie__final { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 1rem; margin-top: 1rem; font-size: .88rem; }
+.pie__final a { text-decoration: underline; }
+
+/* ---------- 7. Botón flotante de WhatsApp (todas las páginas) ---------- */
+.wa-flotante {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 90;
+  display: grid; place-items: center; width: 3.5rem; height: 3.5rem;
+  border-radius: 50%; background: var(--verde-wa); color: var(--blanco);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+  transition: transform .2s;
+}
+.wa-flotante:hover { color: var(--blanco); transform: scale(1.06); }
+.wa-flotante .icon { width: 1.9rem; height: 1.9rem; }
+
+/* ---------- 7b. Animaciones suaves ----------
+   Los bloques aparecen al entrar en pantalla: desvanecimiento de 0,4 s y
+   un desplazamiento mínimo, sin rebote. Solo si JavaScript está activo. */
+.js .aparece { opacity: 0; transform: translateY(12px); transition: opacity .4s ease-out, transform .4s ease-out; }
+.js .aparece.is-visible { opacity: 1; transform: none; }
+/* Al tocar (celular): una respuesta leve */
+.btn:active, .tarjeta--enlace:active { transform: scale(.98); }
+.paso, .chips li { transition: border-color .2s; }
+.paso:hover { border-color: var(--azul-100); }
+
+/* ---------- 8. Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .btn:hover, .wa-flotante:hover { transform: none; }
+  .js .aparece { opacity: 1; transform: none; transition: none; }
+  .btn:active, .tarjeta--enlace:active, .tarjeta--enlace:hover { transform: none; }
+}
+
+/* ---------- 9. Tablet (≥ 768 px) ---------- */
+@media (min-width: 48em) {
+  :root { --margen: 2rem; }
+  .seccion { padding-block: 4.5rem; }
+  .portada { padding-block: 3.5rem 3.5rem; }
+  .portada__accion .btn { width: auto; }
+  .pie__contacto { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .dos-tarjetas, .dos-columnas, .fotos-dos { grid-template-columns: 1fr 1fr; }
+  .pasos { grid-template-columns: repeat(3, 1fr); }
+  .paso { padding: 4rem 1.5rem 1.5rem; }
+  .paso::before { top: 1.25rem; left: 1.5rem; }
+  .resenas { grid-template-columns: repeat(2, 1fr); }
+  .destacado { padding: 2.5rem; }
+}
+
+/* ---------- 9b. Computadora (≥ 1024 px) ---------- */
+@media (min-width: 64em) {
+  .portada--con-foto .portada__grid { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; }
+  .paso-detalle { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .paso-detalle:nth-child(even) .paso-detalle__texto { order: 2; }
+  .paso-detalle--sin-foto { grid-template-columns: 1fr; max-width: 40rem; }
+  .portada .foto--vertical { justify-self: center; width: 100%; }
+  .resenas { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 10. Computadora (≥ 1200 px): menú horizontal ---------- */
+@media (min-width: 75em) {
+  :root { --ancho: 78rem; --cab-alto: 4.5rem; }
+  .nav-toggle { display: none; }
+  .menu__panel {
+    display: flex; align-items: center; gap: 1rem;
+    position: static; max-height: none; overflow: visible;
+    padding: 0; border: 0; box-shadow: none; background: none;
+  }
+  .menu__lista { display: flex; gap: .15rem; }
+  .menu__lista a {
+    min-height: 2.75rem; padding: .4rem .7rem; border: 0; border-radius: 8px;
+    font-size: .95rem; font-weight: 500; white-space: nowrap; color: #DCE3EE;
+  }
+  .menu__lista a:hover { background: rgba(255, 255, 255, .08); color: var(--blanco); }
+  .menu__lista a[aria-current="page"] { color: var(--blanco); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ambar); border-radius: 8px 8px 0 0; }
+  .menu__clientes {
+    min-height: 2.5rem; padding: .35rem .85rem; white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; font-size: .9rem;
+  }
+  .menu__clientes:hover { border-color: rgba(255, 255, 255, .6); }
+  .menu__wa { display: none; }
+}

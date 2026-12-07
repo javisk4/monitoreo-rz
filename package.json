@@ -8,6 +8,10 @@
     "servidor": "node servidor/servidor-local.js",
     "simulador": "node herramientas/simulador-esp32.js",
     "simulador:rapido": "node herramientas/simulador-esp32.js --intervalo 10",
-    "claves-push": "node herramientas/generar-claves-push.js"
+    "claves-push": "node herramientas/generar-claves-push.js",
+    "imagenes": "node herramientas/optimizar-imagenes.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

@@ -3,39 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Refrigeración RZ | Técnico en refrigeración y monitoreo de temperatura</title>
-  <meta name="description" content="Técnico en refrigeración a domicilio en San José, Cartago y Heredia. Más de 30 años de experiencia. Monitoreo de temperatura para comercios.">
+  <title>Reparación de refrigeradoras a domicilio | Refrigeración RZ</title>
+  <meta name="description" content="Reparación y mantenimiento de refrigeradoras, congeladores, cámaras de enfriamiento y vitrinas a domicilio en San José, Cartago y Heredia. Escríbenos por WhatsApp.">
+  <link rel="canonical" href="https://refrigeracionrz.com/">
   <meta name="theme-color" content="#1B2A4A">
-
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CR">
   <meta property="og:site_name" content="Refrigeración RZ">
-  <meta property="og:title" content="Refrigeración RZ · Tu equipo en las mejores manos">
-  <meta property="og:description" content="Técnico en refrigeración a domicilio para hogares y comercios en San José, Cartago y Heredia. Más de 30 años de experiencia.">
-  <!-- [PENDIENTE: dominio] og:url, og:image y canonical deben usar la URL absoluta del sitio publicado -->
-  <meta property="og:image" content="assets/img/hero-camara-fria.jpg">
-
-  <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
-  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Refrigeración RZ · ¿Tu refri dejó de enfriar? Te la revisamos a domicilio">
+  <meta property="og:description" content="Reparación y mantenimiento de refrigeradoras, congeladores, cámaras de enfriamiento y vitrinas a domicilio en San José, Cartago y Heredia. Escríbenos por WhatsApp.">
+  <meta property="og:url" content="https://refrigeracionrz.com/">
+  <meta property="og:image" content="https://refrigeracionrz.com/imagenes/optimizadas/og-refrigeracion-rz.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/logo-rz-96.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/sitio.css">
   <script>document.documentElement.classList.add("js");</script>
-
-  <!-- Datos estructurados para SEO local -->
-  <!-- [PENDIENTE: agregar "url" e "image" con URL absoluta cuando exista el dominio] -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "HVACBusiness",
     "name": "Refrigeración RZ",
-    "description": "Técnico en refrigeración a domicilio, residencial y comercial: reparación de refrigeradoras, congeladores, cámaras frías y vitrinas en San José, Cartago y Heredia.",
+    "description": "Reparación y mantenimiento de refrigeración residencial y comercial a domicilio en San José, Cartago y Heredia.",
+    "url": "https://refrigeracionrz.com/",
+    "image": "https://refrigeracionrz.com/imagenes/optimizadas/og-refrigeracion-rz.jpg",
+    "logo": "https://refrigeracionrz.com/assets/img/logo-cuadrado-512.png",
     "telephone": "+506 7173-8080",
     "email": "contacto@refrigeracionrz.com",
-    "foundingDate": "1995",
     "address": { "@type": "PostalAddress", "addressCountry": "CR" },
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "San José, Costa Rica" },
@@ -44,176 +43,126 @@
     ],
     "sameAs": ["https://www.facebook.com/refrigeracionrz.cr"],
     "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "06:00",
-        "closes": "20:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Sunday",
-        "opens": "07:00",
-        "closes": "19:00"
-      }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "06:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "07:00", "closes": "19:00" }
     ]
   }
   </script>
 </head>
-<body>
+<body class="pagina-index">
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <!-- ================= ENCABEZADO (igual en todas las páginas) ================= -->
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">
-        <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48">
-        <span class="brand__text">
-          <span class="brand__name">Refrigeración RZ</span>
-          <span class="brand__tag">Residencial y comercial</span>
-        </span>
+  <header class="cab">
+    <div class="contenedor cab__fila">
+      <a class="marca" href="index.html" aria-label="Refrigeración RZ, ir al inicio">
+        <img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40">
+        <span class="marca__nombre">Refrigeración <b>RZ</b></span>
       </a>
-      <nav aria-label="Principal">
+      <nav class="menu" aria-label="Principal">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
           <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
           <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
-        <div class="site-nav" id="site-nav">
-          <ul>
+        <div class="menu__panel" id="site-nav">
+          <ul class="menu__lista">
             <li><a href="index.html" aria-current="page">Inicio</a></li>
-            <li><a href="servicios.html">Servicios</a></li>
-            <li><a href="monitoreo.html">Monitoreo</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-            <li><a class="nav-client" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a></li>
+            <li><a href="hogar.html">Hogar</a></li>
+            <li><a href="comercio.html">Comercio</a></li>
+            <li><a href="monitoreo.html">Monitoreo <span class="pronto">Próximamente</span></a></li>
+            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+            <li><a href="trabajos.html">Trabajos y reseñas</a></li>
           </ul>
-          <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
-            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Agendar diagnóstico
-          </a>
+          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a>
+          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
         </div>
       </nav>
-      <a class="btn btn--primary nav-cta" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
-        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Agendar diagnóstico
-      </a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <p class="eyebrow">Técnico en refrigeración · San José, Cartago y Heredia</p>
-          <h1 id="hero-title">Tu equipo en las mejores manos<span>.</span></h1>
-          <p class="lead">Más de 30 años cuidando refrigeradoras, congeladores y cámaras frías de hogares y comercios.</p>
-          <p class="status" data-open-status>Horario: todos los días</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbanos por WhatsApp
-            </a>
-            <a class="btn btn--light" href="tel:+50671738080">
-              <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Llamar 7173-8080
-            </a>
+    <section class="portada portada--inicio">
+      <div class="contenedor portada__grid">
+        <div class="portada__texto">
+          <p class="eyebrow">Refrigeración residencial y comercial · San José, Cartago y Heredia</p>
+          <h1>¿Tu refri dejó de enfriar? Te la revisamos a domicilio<span class="punto" aria-hidden="true"></span></h1>
+          <p class="lead">Reparación y mantenimiento de refrigeradoras, congeladores, cámaras de enfriamiento y vitrinas. Revisamos a fondo, te damos opciones y cada trabajo queda con garantía.</p>
+          <div class="portada__accion">
+            <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+            <p class="nota">Respondemos rápido, lunes a domingo.</p>
           </div>
-          <p class="hero__monitoreo">
-            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>
-            ¿Ya tiene el monitoreo? <a href="login.html">Ingrese aquí</a>
-          </p>
+          <ul class="confianza">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg> Garantía por escrito</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg> Reporte con fotos</li>
+            <li data-calificacion><span class="estrella" aria-hidden="true">★</span> <span data-calificacion-valor>5.0</span> en Google</li>
+          </ul>
         </div>
-        <figure class="hero__media" style="margin-block:0">
-          <img src="assets/img/hero-camara-fria.jpg"
-               data-placeholder="Cámara fría y congelador con puerta de vidrio, sin personas"
-               alt="Cámara fría de acero inoxidable con la puerta abierta junto a un congelador comercial de dos puertas de vidrio con productos"
-               width="754" height="720" fetchpriority="high">
-        </figure>
       </div>
     </section>
 
-    <section class="section" aria-label="Qué hacemos">
-      <div class="container">
-        <div class="grid grid--3 atajos">
-          <a class="card service-card atajo reveal" href="servicios.html">
-            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg></span>
-            <h3>Servicios</h3>
-            <p>Reparación y mantenimiento de refrigeradoras, congeladores y cámaras frías.</p>
-            <span class="atajo__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
-          </a>
-          <a class="card service-card atajo reveal" href="monitoreo.html">
-            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-thermo"></use></svg></span>
-            <h3>Monitoreo de temperatura</h3>
-            <p>Sus congeladores vigilados desde el teléfono, de día y de noche.</p>
-            <span class="atajo__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
-          </a>
-          <a class="card service-card atajo reveal" href="contacto.html">
-            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
-            <h3>Contacto y horario</h3>
-            <p>Atendemos los 7 días en San José, Cartago y Heredia.</p>
-            <span class="atajo__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
-          </a>
-        </div>
+    <section class="seccion seccion--gris" aria-label="Hogar y comercio">
+      <div class="contenedor dos-tarjetas">
+        <a class="tarjeta tarjeta--enlace aparece" href="hogar.html">
+          <span class="tarjeta__icono"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></span>
+          <h2>Hogar</h2>
+          <p>Refrigeradoras y congeladores de tu casa.</p>
+          <span class="tarjeta__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+        <a class="tarjeta tarjeta--enlace aparece" href="comercio.html">
+          <span class="tarjeta__icono"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg></span>
+          <h2>Comercio</h2>
+          <p>Cámaras, congeladores y vitrinas de tu negocio.</p>
+          <span class="tarjeta__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor aparece">
+        <h2>Así trabajamos</h2>
+        <ol class="pasos">
+          <li class="paso"><h3>Diagnóstico preciso</h3><p>Revisamos y medimos antes de decidir.</p></li>
+          <li class="paso"><h3>Cotización clara</h3><p>Precio y opciones antes de empezar.</p></li>
+          <li class="paso"><h3>Reparación verificada</h3><p>Probamos todo y te enviamos un reporte con fotos.</p></li>
+        </ol>
+        <p class="mas"><a href="como-trabajamos.html">Conoce cómo trabajamos <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--gris" data-resena-destacada>
+      <div class="contenedor aparece">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div data-resena-lugar><figure class="resena resena--destacada"><blockquote>Vinieron bastante rápido y solucionaron el problema rápidamente también, súper amable, quieren realmente ayudar a la gente, hizo un reporte detallado el mismo día que lo llamé y el mismo día que lo llamé reparó el refri. Súper buen servicio.</blockquote><figcaption>Lilyan D.<span>Reseña en Google</span></figcaption></figure></div>
+        <p class="mas"><a href="trabajos.html">Ver trabajos y reseñas <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor cierre aparece">
+        <h2>Visita de diagnóstico: ₡10.000 + IVA</h2>
+        <p class="lead">Si hacemos la reparación, no se cobra.</p>
+        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER (igual en todas las páginas) ================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="index.html">
-            <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48" loading="lazy">
-            <span class="brand__text">
-              <span class="brand__name">Refrigeración RZ</span>
-              <span class="brand__tag">Residencial y comercial</span>
-            </span>
-          </a>
-          <p>Técnico en refrigeración a domicilio para hogares y comercios en San José, Cartago y Heredia. Más de 30 años de experiencia.</p>
-          <a class="social" href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Refrigeración RZ en Facebook">
-            <svg class="icon" aria-hidden="true"><use href="#i-facebook"></use></svg>
-          </a>
-        </div>
-        <div>
-          <h2>Contacto</h2>
-          <ul class="footer-list">
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> <a href="https://wa.me/50671738080" target="_blank" rel="noopener">WhatsApp 7173-8080</a></li>
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"></use></svg> <a href="tel:+50671738080">+506 7173-8080</a></li>
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> <a href="mailto:contacto@refrigeracionrz.com">contacto@refrigeracionrz.com</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Horario</h2>
-          <ul class="footer-list">
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg> <span>Lunes a sábado<br>6:00 a. m. – 8:00 p. m.</span></li>
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg> <span>Domingos<br>7:00 a. m. – 7:00 p. m.</span></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Zonas</h2>
-          <ul class="footer-list">
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José</li>
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> Cartago</li>
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> Heredia</li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer-bottom">© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="32" height="32" loading="lazy"> <span>Refrigeración <b>RZ</b> · San José · Cartago · Heredia</span></p>
+      <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
+      <ul class="pie__contacto">
+        <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
+        <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
+        <li><a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook</a></li>
+      </ul>
+      <p class="pie__final">© <span data-year>2026</span> Refrigeración RZ · <a href="login.html">Acceso clientes</a></p>
     </div>
   </footer>
 
-  <!-- Botón flotante de WhatsApp (tablet y escritorio) -->
-  <a class="wa-float" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <a class="wa-flotante" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
   </a>
 
-  <!-- Barra fija inferior (móvil) -->
-  <nav class="mobile-bar" aria-label="Contacto rápido">
-    <a class="btn btn--wa" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20agendar%20una%20visita%20de%20diagn%C3%B3stico." target="_blank" rel="noopener">
-      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp
-    </a>
-    <a class="btn btn--call" href="tel:+50671738080">
-      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Llamar
-    </a>
-  </nav>
-
   <script src="js/main.js" defer></script>
-  <script src="js/pwa.js" defer></script>
+  <script src="js/sitio.js" defer></script>
 </body>
 </html>

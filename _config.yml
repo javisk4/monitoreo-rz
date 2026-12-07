@@ -11,5 +11,8 @@ exclude:
   - tests
   - docs
   - package.json
+  - package-lock.json
   - CLAUDE.md
   - node_modules
+  - imagenes/originales
+  - imagenes/LEEME.md

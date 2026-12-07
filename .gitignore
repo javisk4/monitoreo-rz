@@ -21,3 +21,8 @@ servidor/datos/
 # Normativas y documentos de referencia (derechos de autor): solo se sube el índice
 docs/normativa/*
 !docs/normativa/README.md
+
+# Fotos originales del sitio: pesan mucho y no se publican (ficha D-008).
+# Solo se suben las versiones optimizadas que genera herramientas/optimizar-imagenes.mjs
+imagenes/originales/*
+!imagenes/originales/LEEME.txt

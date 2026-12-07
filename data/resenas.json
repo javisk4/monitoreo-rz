@@ -1,0 +1,22 @@
+{
+  "calificacion": "5.0",
+  "total_resenas": 8,
+  "enlace_google": "https://www.google.com/maps/place/Refrigeraci%C3%B3n+RZ/@9.9109355,-84.0231797,12z/data=!4m8!3m7!1s0x230ec19039df07cf:0xcc74e8ccccd5d806!8m2!3d9.9109355!4d-84.0231797!9m1!1b1!16s%2Fg%2F11zzzw6nky",
+  "resenas": [
+    {
+      "nombre": "Lilyan D.",
+      "texto": "Vinieron bastante rápido y solucionaron el problema rápidamente también, súper amable, quieren realmente ayudar a la gente, hizo un reporte detallado el mismo día que lo llamé y el mismo día que lo llamé reparó el refri. Súper buen servicio.",
+      "destacada": true
+    },
+    {
+      "nombre": "Alkinson G.",
+      "texto": "Excelente servicio a domicilio, con un precio accesible y dando seguimiento al trabajo realizado! Así mismo me brindaron consejos para dar mejor vida útil a mis productos",
+      "destacada": false
+    },
+    {
+      "nombre": "Sharon P.",
+      "texto": "Fueron muy atentos con la coordinación de la visita. Me repararon la refri el mismo día y me dieron recomendaciones del uso.",
+      "destacada": false
+    }
+  ]
+}

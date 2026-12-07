@@ -1,6 +1,6 @@
 # D-006 · Sitio público en páginas separadas y con texto sutil
 - Fecha: 2026-12-07
-- Estado: aplicada
+- Estado: reemplazada por D-008 (2026-12-07)
 - Fuente: indicación del usuario (RZ) en la sesión de Claude Code del 2026-12-07
 
 ## Contexto

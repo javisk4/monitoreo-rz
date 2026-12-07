@@ -9,7 +9,7 @@ Es un trabajo universitario: todo debe ser **simple y didáctico**, y lo priorit
 ## Los 4 objetivos (todos cumplidos y funcionando)
 1. **Simulador visual del sensor.** Corre solo en la PC y envía las lecturas por internet, igual que lo haría el ESP32 + DS18B20.
 2. **App de teléfono instalable desde Chrome (PWA)**, con alarmas y avisos push.
-3. **Sitio público en páginas separadas** (D-006): `index.html`, `servicios.html`, `monitoreo.html` y `contacto.html`, más "Acceso clientes" (`login.html`). El texto es corto y sin detalles técnicos.
+3. **Sitio público comercial** (D-008, reemplaza a D-006): seis páginas, `index.html`, `hogar.html`, `comercio.html`, `monitoreo.html` ("Próximamente"), `como-trabajamos.html` y `trabajos.html`, más "Acceso clientes" (`login.html`). Trata de "tú". `servicios.html` y `contacto.html` solo redirigen al Inicio.
 4. **30 días de lecturas** guardados en Supabase (plan gratuito). Después de ese plazo queda solo el resumen diario.
 
 Las lecturas llegan **cada 5 min**.
@@ -43,6 +43,11 @@ Simulador (PC) / ESP32 ──POST rpc/ingesta──► Supabase (Postgres + RLS 
 | `js/portal/ui.js`, `charts.js`, `stats.js`, `reporte.js`, `push.js` | Interfaz, gráficas, resúmenes, PDF y avisos |
 | `js/portal/pages/*.js` | Lógica de cada página: portal, equipo, alarmas, bitácora y configuración |
 | `sw.js`, `manifest.webmanifest`, `js/pwa.js` | PWA. `sw.js` usa `cache:"no-cache"`; hay que subir `VERSION` cuando cambia |
+| `css/sitio.css`, `js/sitio.js` | Estilos y funciones del sitio público (reseñas y animaciones; sin carrusel por decisión de RZ). El portal usa `css/styles.css` + `css/portal.css` |
+| `data/resenas.json` | Reseñas de Google que se muestran (texto tal cual). Se escriben en el HTML al generar y `js/sitio.js` las vuelve a leer |
+| `imagenes/` | `originales/` (no se publica, .gitignore), `optimizadas/` (WebP que genera el script) y la guía `LEEME.md`. La lista de fotos está en el script |
+| `herramientas/optimizar-imagenes.mjs` + `.cmd` | `npm.cmd run imagenes` o doble clic: crea los WebP de 480/960/1600 px con sharp |
+| `sitemap.xml`, `robots.txt` | SEO del sitio público |
 | `simulador/` | Simulador visual: reloj en un Worker, latido, manejo de `en_pausa` |
 | `herramientas/abrir-simulador.cmd` + `servidor-simulador.mjs` | Abren el simulador en `http://127.0.0.1:5500` |
 | `servidor/servidor-local.js` | Laboratorio local sin internet (`npm.cmd run servidor`) |
@@ -98,6 +103,7 @@ Simulador (PC) / ESP32 ──POST rpc/ingesta──► Supabase (Postgres + RLS 
 - `npm.cmd test`: pruebas de Node (26 de 26).
 - `npm.cmd run servidor`: laboratorio local en http://localhost:8080.
 - `npm.cmd run claves-push`: genera claves VAPID.
+- `npm.cmd run imagenes`: optimiza las fotos del sitio (o doble clic en `herramientas\optimizar-imagenes.cmd`).
 - Simulador: doble clic en `herramientas\abrir-simulador.cmd` o en el acceso directo del escritorio.
 
 ## Fundamento de los cambios (decisiones y normativa)
