@@ -26,7 +26,7 @@ RZ las eligió el 2026-12-07. Vienen de Unsplash y Pexels: se pueden usar gratis
 
 | Archivo | Dónde se usa | Fuente |
 |---|---|---|
-| `fondo-inicio.jpg` | Inicio, fondo de arriba (y la imagen al compartir en redes) | https://www.pexels.com/photo/person-holding-a-pressure-gauge-6471912/ |
+| `fondo-inicio.jpeg` | Inicio, fondo de arriba (y la imagen al compartir en redes) | Foto que entregó RZ el 2026-12-07 (refrigerador de bebidas en un minisúper) |
 | `fondo-hogar.jpg` | Hogar, fondo de arriba | https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-stainless-steel-appliances-ln0Y-eVnrBc (Alex Tyson) |
 | `fondo-comercio.jpg` | Comercio, fondo de arriba | https://unsplash.com/photos/commercial-refrigerators-stocked-with-beverages-and-supplies-ulz0SOc8WoE (QIU DEXING) |
 | `fondo-monitoreo.jpg` | Monitoreo, fondo de arriba | https://unsplash.com/photos/refrigerated-yogurt-display-in-grocery-store-NRP0iTFLzPk (Eduardo Soares) |

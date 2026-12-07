@@ -168,6 +168,9 @@ a:hover { color: var(--azul); }
 .portada h1 { max-width: 20ch; color: var(--blanco); }
 .portada .lead, .portada .nota { color: #D5DEEA; }
 .portada .eyebrow { color: var(--ambar); }
+/* Provincias con ícono de lugar (Inicio) */
+.lugar { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 1rem; font-weight: 600; font-size: .95rem; color: var(--blanco); }
+.lugar .icon { color: var(--ambar); }
 .portada .confianza { color: var(--blanco); }
 .portada .confianza .icon { color: #5FD39A; }
 .portada .estrella { color: var(--ambar); }
