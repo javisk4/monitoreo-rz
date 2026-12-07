@@ -73,6 +73,27 @@ export async function crearProveedorSupabase(config) {
     return respuesta.data;
   }
 
+  /* ---------- Administrador de RZ (ficha D-007) ----------
+     Ve todos los comercios; trabaja con UNO a la vez, el que elige en la
+     lista de arriba (se recuerda en este navegador). */
+  const CLAVE_CLIENTE = "rz-cliente-admin";
+  let adminPromesa = null;
+  let comercioPromesa = null;
+  let idsEquipos = null; // equipos del cliente elegido (solo administrador)
+
+  function esAdmin() {
+    if (!adminPromesa) {
+      adminPromesa = sb.rpc("es_admin_rz")
+        .then(({ data, error }) => !error && data === true)
+        .catch(() => false);
+    }
+    return adminPromesa;
+  }
+
+  function leerCliente() {
+    try { return localStorage.getItem(CLAVE_CLIENTE); } catch { return null; }
+  }
+
   return {
     modo: "supabase",
 
@@ -113,7 +134,32 @@ export async function crearProveedorSupabase(config) {
       await verificar(await sb.auth.updateUser({ password: nueva }));
     },
 
+    esAdministrador() {
+      return esAdmin();
+    },
+
+    /** Administrador: elegir con qué cliente trabajar (la página se recarga después). */
+    elegirCliente(comercioId) {
+      try { localStorage.setItem(CLAVE_CLIENTE, comercioId); } catch { /* sin almacenamiento */ }
+      comercioPromesa = null;
+      idsEquipos = null;
+    },
+
     async getComercio() {
+      if (!comercioPromesa) {
+        comercioPromesa = this.leerComercio().catch((e) => { comercioPromesa = null; throw e; });
+      }
+      return comercioPromesa;
+    },
+
+    async leerComercio() {
+      if (await esAdmin()) {
+        const comercios = await verificar(await sb.from("comercios")
+          .select("id, nombre, tipo, provincia, telefono_contacto, representante, direccion").order("nombre"));
+        if (!comercios.length) throw new Error("Todavía no hay clientes registrados.");
+        const elegido = comercios.find((c) => c.id === leerCliente()) || comercios[0];
+        return { ...elegido, rol: "admin", admin: true, comercios };
+      }
       const sesion = await this.getSession();
       // Un usuario normalmente pertenece a un comercio; si tiene varios, se usa el primero.
       const fila = await verificar(await sb
@@ -127,12 +173,16 @@ export async function crearProveedorSupabase(config) {
     },
 
     async listEquipos() {
+      let consulta = sb.from("equipos").select("*").eq("activo", true).order("nombre");
+      const admin = await esAdmin();
+      if (admin) consulta = consulta.eq("comercio_id", (await this.getComercio()).id);
       const [filas, pausas] = await Promise.all([
-        verificar(await sb.from("equipos").select("*").eq("activo", true).order("nombre")),
+        verificar(await consulta),
         // Períodos apagados: los abiertos y los de los últimos 30 días
         verificar(await sb.from("pausas").select("equipo_id, inicio, fin, motivo")
           .or("fin.is.null,fin.gte." + iso(Date.now() - RETENCION_DIAS * DIA)).order("inicio"))
       ]);
+      if (admin) idsEquipos = new Set(filas.map((f) => f.id));
       return filas.map((f) => ({
         ...mapEquipo(f),
         pausas: pausas.filter((p) => p.equipo_id === f.id).map((p) => ({
@@ -161,6 +211,12 @@ export async function crearProveedorSupabase(config) {
     async listAlarmas({ equipoId = null, estados = null, desde = null } = {}) {
       let q = sb.from("alarmas").select("*").order("inicio", { ascending: false });
       if (equipoId) q = q.eq("equipo_id", equipoId);
+      else if (await esAdmin()) {
+        // Administrador: solo las alarmas del cliente elegido
+        if (!idsEquipos) await this.listEquipos();
+        if (!idsEquipos.size) return [];
+        q = q.in("equipo_id", [...idsEquipos]);
+      }
       if (estados) q = q.in("estado", estados);
       if (desde) q = q.or("fin.is.null,inicio.gte." + iso(desde));
       return (await verificar(await q)).map(mapAlarma);
@@ -266,6 +322,7 @@ export async function crearProveedorSupabase(config) {
     subscribe({ onLectura, onAlarma } = {}) {
       const canal = sb.channel("rz-portal")
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "lecturas" }, (p) => {
+          if (idsEquipos && !idsEquipos.has(p.new.equipo_id)) return; // otro cliente (administrador)
           if (onLectura) onLectura({ equipo_id: p.new.equipo_id, t: Date.parse(p.new.registrado_en), temp: Number(p.new.temperatura_c) });
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "alarmas" }, () => {

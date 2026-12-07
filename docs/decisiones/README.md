@@ -40,3 +40,4 @@ Qué archivos o partes cambian (portal, SQL, simulador, informe, presentación).
 | D-004 | Datos de lecturas por 30 días, luego resumen diario | aplicada | Objetivo (d) del proyecto |
 | D-005 | Registro de clientes, activación por enlace y recuperación de contraseña | aplicada | Indicación de RZ, 2026-12-07 |
 | D-006 | Sitio público en páginas separadas y con texto sutil | aplicada | Indicación de RZ, 2026-12-07 |
+| D-007 | Cuenta de administrador RZ (monitoreo@) que ve y configura a todos los clientes | aplicada | Indicación de RZ, 2026-12-07 |

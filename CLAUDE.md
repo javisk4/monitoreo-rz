@@ -68,7 +68,13 @@ Simulador (PC) / ESP32 ──POST rpc/ingesta──► Supabase (Postgres + RLS 
 - **Foto del remitente:**
   - contacto@ tiene una cuenta de Google sin Gmail propio, con el logo como foto de perfil. La foto se ve en Gmail.
   - avisos@ queda sin foto, por decisión del usuario: los correos automáticos no se tocan.
-- **Pendiente:** acceso total de RZ, que se revisará después.
+- **Administrador RZ (D-007):**
+  - La cuenta es `monitoreo@refrigeracionrz.com` y está en la tabla `admins_rz`. Ve todos los comercios.
+  - Arriba del portal aparece la lista "Cliente:" (localStorage `rz-cliente-admin`). El filtro se aplica en `data-supabase.js`.
+  - Los cambios siguen pidiendo la contraseña de técnico.
+- **Pendiente:**
+  - "Agregar equipo" (con su sensor) desde el panel;
+  - avisos push de todos los clientes para el administrador.
 
 ## Base de datos (resumen)
 - **Tablas:**

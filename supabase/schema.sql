@@ -174,11 +174,32 @@ create table if not exists public.bitacora_diaria (
 -- El navegador usa la anon key; nunca la service_role.
 -- =========================================================
 
+-- Administradores de Refrigeración RZ (ficha D-007): ven TODOS los comercios
+-- con su propia cuenta, sin conocer la contraseña de ningún cliente.
+-- Para dar acceso (en el SQL Editor, cuando la cuenta ya existe):
+--   insert into admins_rz (user_id) select id from auth.users
+--   where email = 'monitoreo@refrigeracionrz.com' on conflict do nothing;
+-- Para quitarlo: delete from admins_rz where user_id = (select id from auth.users where email = '...');
+create table if not exists public.admins_rz (
+  user_id   uuid primary key references auth.users (id) on delete cascade,
+  creado_en timestamptz not null default now()
+);
+alter table public.admins_rz enable row level security;  -- sin políticas: privada
+
+create or replace function public.es_admin_rz()
+returns boolean
+language sql stable security definer set search_path = public
+as $$
+  select exists (select 1 from admins_rz where user_id = auth.uid());
+$$;
+revoke execute on function public.es_admin_rz() from public, anon;
+grant execute on function public.es_admin_rz() to authenticated;
+
 create or replace function public.es_miembro(p_comercio_id uuid)
 returns boolean
 language sql stable security definer set search_path = public
 as $$
-  select exists (
+  select public.es_admin_rz() or exists (
     select 1 from usuarios_comercio
     where comercio_id = p_comercio_id and user_id = auth.uid()
   );
@@ -188,7 +209,7 @@ create or replace function public.puede_ver_equipo(p_equipo_id uuid)
 returns boolean
 language sql stable security definer set search_path = public
 as $$
-  select exists (
+  select public.es_admin_rz() or exists (
     select 1 from equipos e
     join usuarios_comercio u on u.comercio_id = e.comercio_id
     where e.id = p_equipo_id and u.user_id = auth.uid()

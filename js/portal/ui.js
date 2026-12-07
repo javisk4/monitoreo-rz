@@ -133,9 +133,8 @@ export async function iniciarPortal() {
       const enlace = document.createElement("a");
       enlace.href = "crear-contrasena.html";
       enlace.className = el.className + " portal-cuenta__enlace";
-      enlace.title = "Mi cuenta: cambiar contraseña";
-      enlace.innerHTML = icono("user", "icon--sm") + " <span></span>";
-      enlace.querySelector("span").textContent = "Mi cuenta · " + sesion.email;
+      enlace.title = "Mi cuenta (" + sesion.email + "): cambiar contraseña";
+      enlace.innerHTML = icono("user", "icon--sm") + " <span>Mi cuenta</span>";
       el.replaceWith(enlace);
     }
   });
@@ -148,8 +147,38 @@ export async function iniciarPortal() {
     });
   }
 
-  const [comercio, equipos] = await Promise.all([datos.getComercio(), datos.listEquipos()]);
-  document.querySelectorAll("[data-comercio]").forEach((el) => { el.textContent = comercio.nombre; });
+  let comercio, equipos;
+  try {
+    [comercio, equipos] = await Promise.all([datos.getComercio(), datos.listEquipos()]);
+  } catch (e) {
+    // Sin comercio asignado, sin clientes o sin conexión: mensaje en vez de página en blanco
+    console.error(e);
+    document.body.classList.remove("portal-cargando");
+    const main = document.getElementById("main");
+    main.setAttribute("aria-busy", "false");
+    main.innerHTML = '<div class="container portal-contenido"><div class="card portal-error"><h1>No pudimos cargar el monitoreo</h1><p></p>' +
+      '<p><a class="btn btn--primary" href="https://wa.me/50671738080" target="_blank" rel="noopener">' + icono("whatsapp") + " Escribir por WhatsApp</a></p></div></div>";
+    main.querySelector(".portal-error p").textContent = e.message || "Intente de nuevo en un momento.";
+    return new Promise(() => {}); // la página no sigue
+  }
+  document.querySelectorAll("[data-comercio]").forEach((el) => {
+    if (!comercio.admin) {
+      el.textContent = comercio.nombre;
+      return;
+    }
+    // Administrador de RZ: lista para elegir el cliente con el que trabaja
+    el.classList.add("cliente-admin");
+    el.innerHTML = '<label>' + icono("user", "icon--sm") + ' Administrador RZ · Cliente: <select data-elegir-cliente></select></label>';
+    const lista = el.querySelector("select");
+    comercio.comercios.forEach((c) => {
+      const op = new Option(c.nombre, c.id, false, c.id === comercio.id);
+      lista.add(op);
+    });
+    lista.addEventListener("change", () => {
+      datos.elegirCliente(lista.value);
+      location.reload();
+    });
+  });
 
   registrarNotificador(notificadorConsola);
   registrarNotificador(crearNotificadorPantalla(aviso));
