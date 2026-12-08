@@ -624,7 +624,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .footer-grid { display: grid; gap: 2rem; }
 .footer-brand .brand { color: var(--white); }
 .footer-brand .brand__tag { color: var(--gray-400); }
-.footer-brand p { margin-top: 1rem; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 .footer-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
 .footer-list li { display: flex; gap: .6rem; align-items: flex-start; }
 .footer-list .icon { color: var(--amber); margin-top: .15rem; }
