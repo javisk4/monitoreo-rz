@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
   // La alarma, su equipo y su comercio
   const { data: alarma, error } = await supabase
     .from("alarmas")
-    .select("id, tipo, inicio, fin, valor_max, equipo:equipos(id, nombre, comercio_id, comercio:comercios(nombre))")
+    .select("id, tipo, inicio, fin, valor_max, equipo:equipos(id, nombre, umbral_alarma, comercio_id, comercio:comercios(nombre))")
     .eq("id", alarma_id)
     .single();
   if (error || !alarma) return json({ error: "Alarma no encontrada" }, 404);
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
     cuerpo = `El sensor dejó de reportar desde las ${hora(alarma.inicio)}. Posible corte de luz o de internet. ${equipo.comercio.nombre}.`;
   } else {
     titulo = `🚨 ${equipo.nombre}: temperatura alta`;
-    cuerpo = `Llegó a ${temp(alarma.valor_max)} (alarma sobre −12 °C) desde las ${hora(alarma.inicio)}. ${equipo.comercio.nombre}.`;
+    cuerpo = `Llegó a ${temp(alarma.valor_max)} (alarma sobre ${temp(equipo.umbral_alarma)}) desde las ${hora(alarma.inicio)}. ${equipo.comercio.nombre}.`;
   }
   // La hora ya termina en punto ("p. m."): evitar "p. m.."
   cuerpo = cuerpo.replace(/\.\./g, ".");
