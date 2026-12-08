@@ -30,7 +30,8 @@ function mapAlarma(f) {
     fin: f.fin ? Date.parse(f.fin) : null,
     valorMax: f.valor_max === null ? null : Number(f.valor_max),
     estado: f.estado,
-    revisada_por: f.revisada_por,
+    // Se muestra el correo, nunca el ID interno del usuario
+    revisada_por: f.revisada_por_correo || "un usuario del portal",
     revisada_en: f.revisada_en ? Date.parse(f.revisada_en) : null
   };
 }

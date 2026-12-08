@@ -134,6 +134,11 @@ create table if not exists public.alarmas (
 -- Solo puede haber UNA alarma abierta por equipo y tipo
 create unique index if not exists alarmas_una_abierta on public.alarmas (equipo_id, tipo) where fin is null;
 create index if not exists alarmas_equipo_inicio_idx on public.alarmas (equipo_id, inicio desc);
+-- Correo de quien la marcó como revisada: el portal lo muestra en vez del ID interno
+alter table public.alarmas add column if not exists revisada_por_correo text;
+update public.alarmas a set revisada_por_correo = u.email
+  from auth.users u
+ where a.revisada_por = u.id and a.revisada_por_correo is null;
 
 -- Períodos en que un equipo estuvo APAGADO (mantenimiento o falla), con su motivo.
 -- Mientras está apagado no se guardan lecturas ni hay alarmas; el faltante
@@ -282,7 +287,8 @@ declare
   v_alarma alarmas;
 begin
   update alarmas
-     set estado = 'reconocida', revisada_por = auth.uid(), revisada_en = now()
+     set estado = 'reconocida', revisada_por = auth.uid(), revisada_en = now(),
+         revisada_por_correo = (select email from auth.users where id = auth.uid())
    where id = p_alarma_id
      and estado = 'activa'
      and puede_ver_equipo(equipo_id)
