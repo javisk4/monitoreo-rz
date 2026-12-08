@@ -21,11 +21,13 @@ const OPT = join(RAIZ, "imagenes", "optimizadas");
 const CALIDAD = 80;
 
 // Formas: f = fondo de la parte de arriba (2:1), h = horizontal 3:2, v = vertical 3:4,
+//         s = cuadrada 1:1 (foto redonda o con esquinas recortadas),
 //         c = carrusel 4:3 (la foto entera, sin recortar, con borde azul marino)
-const FORMA = { f: [2400, 1200], h: [1600, 1067], v: [1200, 1600], c: [1600, 1200] };
+//         p = parte derecha de la portada (casi cuadrada, sin agrandar)
+const FORMA = { f: [2400, 1200], h: [1600, 1067], v: [1200, 1600], s: [1200, 1200], c: [1600, 1200], p: [740, 720] };
 const ANCHOS = [480, 960, 1600, 2400];
 
-// Fotos de banco elegidas por RZ el 2026-12-07 (carpeta banco/): nombre, mínimo y forma
+// Fotos de banco elegidas por RZ el 2026-12-07 y 2026-12-08 (carpeta banco/): nombre, mínimo y forma
 const BANCO = [
   ["fondo-inicio", 1600, "f"],
   ["fondo-hogar", 1600, "f"],
@@ -36,15 +38,41 @@ const BANCO = [
   ["banco-congelador", 1600, "h"],
   ["banco-cocina-comercial", 1600, "h"],
   ["banco-multimetro", 1200, "v"],
-  ["banco-tecnico", 1200, "v"]
+  ["banco-tecnico", 1200, "v"],
+  // Fotos que entregó RZ el 2026-12-08 (Pexels, carpeta "fotos" del escritorio)
+  ["foto-refri-abierta", 1200, "h"],
+  ["foto-tienda-bebidas", 1200, "h"],
+  ["foto-botellas", 1200, "h"],
+  ["foto-vitrina-panaderia", 1200, "h"],
+  ["foto-chef-vitrina", 1200, "s"],
+  ["foto-refri-alacena", 1200, "v"],
+  ["foto-refri-madera", 1200, "s"],
+  ["foto-cocina-casa", 1200, "h"],
+  ["foto-vinos", 1200, "h"],
+  // Cambios pedidos por RZ el 2026-12-08 (comentarios.pdf)
+  ["portada-equipos", 700, "p"],          // parte derecha de la portada de Facebook, sin textos
+  ["foto-domicilio-carro", 1000, "s"],    // carro de RZ (foto real), para "Atención a domicilio"
+  ["foto-hogar-refri", 1200, "h"],        // la refrigeradora de la cocina, sin el resto
+  ["foto-manometros", 600, "h"]           // manómetros en uso (Cómo trabajamos, paso 2)
 ];
+// Fotos donde el recorte automático no acierta: se recortan por el centro
+const RECORTE_CENTRO = ["fondo-como"];
+// Recortes a mano (en píxeles de la foto original): qué parte de la foto se usa
+const RECORTE_MANUAL = {
+  "portada-equipos": { left: 900, top: 0, width: 740, height: 720 },
+  "foto-domicilio-carro": { left: 180, top: 330, width: 1200, height: 1200 },
+  "foto-hogar-refri": { left: 0, top: 720, width: 4380, height: 2920 },
+  "foto-refri-alacena": { left: 1063, top: 1600, width: 2475, height: 3300 },
+  "fondo-comercio": { left: 0, top: 1500, width: 2964, height: 1482 },
+  "foto-manometros": { left: 0, top: 60, width: 699, height: 466 }
+};
 // Fotos reales de RZ para el carrusel (carpeta principales/). Salen como "trabajo-<nombre>".
 const CARRUSEL = [
   "condensador-antes", "condensador-despues", "diagnostico-medicion", "herramientas-ordenadas",
   "refri-moderna-cocina", "camara-comercial", "vitrina-comercio", "congelador-comercial"
 ];
-// Esta foto también se usa para compartir en redes (Open Graph)
-const FOTO_REDES = "fondo-inicio";
+// La portada de Facebook completa también se usa para compartir en redes (Open Graph)
+const FOTO_REDES = "portada-facebook";
 
 const avisos = [];
 mkdirSync(OPT, { recursive: true });
@@ -67,13 +95,19 @@ function marcador(nombre, w, h) {
 }
 
 async function procesar(origen, nombre, forma, minimo, destino) {
-  const [w, h] = FORMA[forma];
+  let [w, h] = FORMA[forma];
   let base;
   if (origen) {
     const meta = await sharp(origen).metadata();
     const ancho = meta.orientation >= 5 ? meta.height : meta.width;
     if (minimo && ancho < minimo) avisos.push(`  ⚠ ${parse(origen).base}: mide ${ancho} px de ancho; se recomienda al menos ${minimo} px.`);
     base = sharp(origen).rotate().flatten({ background: "#ffffff" }); // respeta la orientación del celular; PNG sin transparencia
+    const r = RECORTE_MANUAL[nombre];
+    if (r) {
+      base = sharp(await base.extract(r).toBuffer());
+      // Si el recorte es más chico que el tamaño de salida, no se agranda (se vería borroso)
+      if (r.width < w) { h = Math.round(h * r.width / w); w = r.width; }
+    }
   } else {
     base = sharp(marcador(nombre + ".jpg", w, h));
   }
@@ -83,8 +117,8 @@ async function procesar(origen, nombre, forma, minimo, destino) {
   }
   const img = forma === "c"
     ? await base.resize(w, h, { fit: "contain", background: "#1B2A4A" }).toBuffer()
-    : await base.resize(w, h, { fit: "cover", position: "attention" }).toBuffer();
-  for (const a of ANCHOS.filter((x) => x <= w)) {
+    : await base.resize(w, h, { fit: "cover", position: RECORTE_CENTRO.includes(nombre) ? "centre" : "attention" }).toBuffer();
+  for (const a of ANCHOS.filter((x) => x < w).concat(w)) {
     await sharp(img).resize(a).webp({ quality: CALIDAD }).toFile(join(destino, `${nombre}-${a}.webp`));
   }
   return img;
@@ -96,13 +130,16 @@ let reales = 0;
 for (const [nombre, minimo, forma, carpeta, original] of TODAS) {
   const origen = buscar(join(ORIG, carpeta), original);
   if (origen) reales++;
-  const img = await procesar(origen, nombre, forma, minimo, OPT);
-  if (nombre === FOTO_REDES) {
-    // Imagen para compartir en redes (Open Graph): 1200 × 630, JPG
-    await sharp(img).resize(1200, 630, { fit: "cover", position: "attention" }).jpeg({ quality: 82 })
-      .toFile(join(OPT, "og-refrigeracion-rz.jpg"));
-  }
+  await procesar(origen, nombre, forma, minimo, OPT);
   console.log(`${origen ? "✓ foto   " : "· marcador"} ${nombre}`);
+}
+
+// Imagen para compartir en redes (Open Graph): 1200 × 630, JPG
+const redes = buscar(join(ORIG, "banco"), FOTO_REDES);
+if (redes) {
+  await sharp(redes).flatten({ background: "#ffffff" }).resize(1200, 630, { fit: "cover", position: "centre" })
+    .jpeg({ quality: 82 }).toFile(join(OPT, "og-refrigeracion-rz.jpg"));
+  console.log("✓ imagen para compartir en redes (og-refrigeracion-rz.jpg)");
 }
 
 console.log(`\nListo: ${reales} de ${TODAS.length} fotos.`);

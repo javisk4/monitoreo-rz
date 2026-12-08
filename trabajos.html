@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/sitio.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -47,12 +47,11 @@
             <li><a href="index.html">Inicio</a></li>
             <li><a href="hogar.html">Hogar</a></li>
             <li><a href="comercio.html">Comercio</a></li>
-            <li><a href="monitoreo.html">Monitoreo <span class="pronto">Próximamente</span></a></li>
             <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
             <li><a href="trabajos.html" aria-current="page">Trabajos y reseñas</a></li>
           </ul>
-          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a>
-          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> <span class="menu__clientes-texto">Acceso clientes</span></a>
+          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
         </div>
       </nav>
     </div>
@@ -65,15 +64,17 @@
         <div class="portada__texto">
           <p class="eyebrow">Trabajos y reseñas</p>
           <h1>Trabajos reales, clientes reales</h1>
-          <p class="lead">Fotos de nuestros trabajos y lo que dicen nuestros clientes.</p>
+          <p class="lead">Galería de fotos y lo que dicen nuestros clientes.</p>
         </div>
       </div>
     </section>
 
     <section class="seccion">
       <div class="contenedor aparece">
-        <h2>Nuestros trabajos</h2>
-        <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Fotos de nuestros trabajos">
+        <div class="titulo">
+          <h2>Galería de fotos</h2>
+        </div>
+        <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
           <ul class="carrusel__pista" data-carrusel-pista tabindex="0">
             <li class="carrusel__item"><figure>
               <img src="imagenes/optimizadas/trabajo-condensador-antes-960.webp" srcset="imagenes/optimizadas/trabajo-condensador-antes-480.webp 480w, imagenes/optimizadas/trabajo-condensador-antes-960.webp 960w, imagenes/optimizadas/trabajo-condensador-antes-1600.webp 1600w" sizes="(min-width: 64em) 60rem, 100vw" width="1600" height="1200" alt="Condensador de una refrigeradora con polvo acumulado" loading="lazy" decoding="async">
@@ -117,8 +118,11 @@
 
     <section class="seccion seccion--gris" data-seccion-resenas>
       <div class="contenedor aparece">
-        <h2>Reseñas</h2>
-        <div class="google-resumen" data-calificacion><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><div><span class="google-resumen__nota" data-calificacion-valor>5.0</span> <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><span class="google-resumen__total"><span data-total-resenas>8</span> reseñas en Google</span></div></div>
+        <div class="titulo">
+          <p class="eyebrow">Reseñas</p>
+          <h2>Lo que dicen nuestros clientes</h2>
+        </div>
+        <div class="google-resumen"><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><div><span class="estrellas" role="img" aria-label="5 estrellas">★★★★★</span><span class="google-resumen__total">Reseñas en Google</span></div></div>
         <div class="resenas" data-resenas><figure class="resena">
           <figcaption class="resena__cab"><span class="resena__avatar" style="background:#D93025" aria-hidden="true">L</span><span class="resena__quien"><strong>Lilyan D.</strong><span>Reseña en Google</span></span><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></figcaption>
           <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
@@ -136,25 +140,59 @@
       </div>
     </section>
 
-    <section class="seccion">
+    <section class="seccion seccion--oscura seccion--azul">
       <div class="contenedor cierre aparece">
+        <p class="eyebrow">¿Necesitas ayuda?</p>
         <h2>¿Tu equipo está fallando?</h2>
         <p class="lead">Escríbenos y coordinamos la visita.</p>
-        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
       </div>
     </section>
   </main>
 
   <footer class="pie">
     <div class="contenedor">
-      <p class="pie__marca"><img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40" loading="lazy"> <span><b>Refrigeración RZ</b> · San José · Cartago · Heredia</span></p>
-      <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
-      <ul class="pie__contacto">
-        <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
-        <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
-        <li><a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook</a></li>
-      </ul>
-      <p class="pie__final">© <span data-year>2026</span> Refrigeración RZ · <a href="login.html">Acceso clientes</a></p>
+      <div class="pie__columnas">
+        <div>
+          <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="48" height="48" loading="lazy"> <span><b>Refrigeración RZ</b><span>Residencial y comercial</span></span></p>
+          <p>Reparación y mantenimiento de refrigeración a domicilio.</p>
+          <div class="pie__redes">
+            <a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Facebook de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+            <a href="https://wa.me/50671738080" target="_blank" rel="noopener" aria-label="WhatsApp de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+          </div>
+        </div>
+        <nav aria-label="Servicios">
+          <h2>Servicios</h2>
+          <ul class="pie__lista">
+            <li><a href="hogar.html">Hogar</a></li>
+            <li><a href="comercio.html">Comercio</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Refrigeración RZ">
+          <h2>RZ</h2>
+          <ul class="pie__lista">
+            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+            <li><a href="trabajos.html">Trabajos y reseñas</a></li>
+            <li><a href="login.html">Acceso clientes</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="pie__lista">
+            <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
+            <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
+          </ul>
+          <p class="pie__zona"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José, Cartago y Heredia</p>
+          <dl class="pie__horario">
+            <div><dt>Lunes a sábado</dt><dd>6 am – 8 pm</dd></div>
+            <div><dt>Domingo</dt><dd>7 am – 7 pm</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pie__final">
+        <p>© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+        <p><a href="#main">Volver arriba ↑</a></p>
+      </div>
     </div>
   </footer>
 

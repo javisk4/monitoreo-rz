@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/sitio.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -47,12 +47,11 @@
             <li><a href="index.html">Inicio</a></li>
             <li><a href="hogar.html">Hogar</a></li>
             <li><a href="comercio.html" aria-current="page">Comercio</a></li>
-            <li><a href="monitoreo.html">Monitoreo <span class="pronto">Próximamente</span></a></li>
             <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
             <li><a href="trabajos.html">Trabajos y reseñas</a></li>
           </ul>
-          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a>
-          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20tengo%20un%20negocio%20y%20quisiera%20coordinar%20una%20revisi%C3%B3n%20de%20mis%20equipos." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> <span class="menu__clientes-texto">Acceso clientes</span></a>
+          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20tengo%20un%20negocio%20y%20quisiera%20coordinar%20una%20revisi%C3%B3n%20de%20mis%20equipos." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
         </div>
       </nav>
     </div>
@@ -66,52 +65,132 @@
           <p class="eyebrow">Para tu negocio</p>
           <h1>Refrigeración comercial: reparación y mantenimiento</h1>
           <p class="lead">Cuando una cámara o un congelador falla, no solo se pierde el equipo: se pierde la mercadería. Te ayudamos a resolverlo rápido y a evitar que vuelva a pasar.</p>
+          <div class="portada__accion">
+            <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20tengo%20un%20negocio%20y%20quisiera%20coordinar%20una%20revisi%C3%B3n%20de%20mis%20equipos." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Coordinemos una visita</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="seccion seccion--gris">
-      <div class="contenedor dos-columnas">
-        <div class="aparece">
-          <h2>Equipos</h2>
-          <ul class="chips"><li>Cámaras de enfriamiento</li><li>Congeladores</li><li>Vitrinas</li><li>Exhibidores</li></ul>
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">Equipos</p>
+          <h2>Equipos comerciales que atendemos</h2>
         </div>
-        <div class="aparece">
-          <h2>Negocios que atendemos</h2>
-          <ul class="chips"><li>Pulperías</li><li>Minisúper</li><li>Panaderías</li><li>Carnicerías</li><li>Restaurantes</li></ul>
+        <ul class="sectores sectores--fila aparece">
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg> Cámaras de enfriamiento</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-door"></use></svg> Cuartos fríos</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-fridge"></use></svg> Congeladores</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg> Vitrinas</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Exhibidores</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor foto-texto">
+        <figure class="foto-inclinada aparece">
+          <img src="imagenes/optimizadas/banco-cocina-comercial-960.webp" srcset="imagenes/optimizadas/banco-cocina-comercial-480.webp 480w, imagenes/optimizadas/banco-cocina-comercial-960.webp 960w, imagenes/optimizadas/banco-cocina-comercial-1600.webp 1600w" sizes="(min-width: 64em) 36rem, 100vw" width="960" height="640" alt="Cocina comercial con refrigeradores y congeladores de acero inoxidable" loading="lazy" decoding="async">
+        </figure>
+        <div class="foto-texto__texto aparece">
+          <p class="eyebrow">Negocios que atendemos</p>
+          <h2>Tu mercadería, siempre a la temperatura correcta</h2>
+          <p>Trabajamos con negocios donde un equipo detenido significa producto perdido.</p>
+          <ul class="sectores">
+            <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Pulperías</li>
+            <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg> Minisúper</li>
+            <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-cake"></use></svg> Panaderías y cafeterías</li>
+            <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg> Carnicerías</li>
+            <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-utensils"></use></svg> Restaurantes</li>
+            <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg> ¿Otro negocio? Escríbenos</li>
+          </ul>
         </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura">
+      <div class="contenedor banda">
+        <div class="banda__texto aparece">
+          <p class="eyebrow">Mantenimiento preventivo</p>
+          <h2>Un plan diseñado para tu negocio</h2>
+          <p>Revisamos tus equipos, te decimos en qué estado está cada uno y armamos un plan a la medida, con atención prioritaria cuando lo necesites.</p>
+          <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20tengo%20un%20negocio%20y%20quisiera%20coordinar%20una%20revisi%C3%B3n%20de%20mis%20equipos." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Coordinemos una visita</a>
+        </div>
+        <figure class="banda__foto aparece">
+          <img src="imagenes/optimizadas/foto-vitrina-panaderia-960.webp" srcset="imagenes/optimizadas/foto-vitrina-panaderia-480.webp 480w, imagenes/optimizadas/foto-vitrina-panaderia-960.webp 960w" sizes="(min-width: 64em) 22rem, 80vw" width="960" height="640" alt="Vitrina refrigerada de una panadería con repostería" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
     <section class="seccion">
       <div class="contenedor">
-        <div class="destacado aparece">
-          <h2>Plan de mantenimiento preventivo, diseñado para tu negocio</h2>
-          <p>Revisamos tus equipos, te decimos en qué estado está cada uno y armamos un plan a la medida, con atención prioritaria cuando lo necesites.</p>
-          <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20tengo%20un%20negocio%20y%20quisiera%20coordinar%20una%20revisi%C3%B3n%20de%20mis%20equipos." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Coordinemos una visita</a>
+        <div class="titulo aparece">
+          <p class="eyebrow">¿Por qué elegirnos?</p>
+          <h2>Respaldo para tu negocio</h2>
         </div>
-        <div class="fotos-dos aparece">
-          <figure class="foto">
-          <img src="imagenes/optimizadas/banco-congelador-960.webp" srcset="imagenes/optimizadas/banco-congelador-480.webp 480w, imagenes/optimizadas/banco-congelador-960.webp 960w, imagenes/optimizadas/banco-congelador-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" width="1600" height="1067" alt="Congelador horizontal de un comercio, lleno de producto" loading="lazy" decoding="async">
-        </figure>
-          <figure class="foto">
-          <img src="imagenes/optimizadas/banco-cocina-comercial-960.webp" srcset="imagenes/optimizadas/banco-cocina-comercial-480.webp 480w, imagenes/optimizadas/banco-cocina-comercial-960.webp 960w, imagenes/optimizadas/banco-cocina-comercial-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" width="1600" height="1067" alt="Cocina comercial con refrigeradores y congeladores de acero inoxidable" loading="lazy" decoding="async">
-        </figure>
-        </div>
+        <ul class="ventajas">
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg></span><h3>Diagnóstico preciso</h3><p>Medimos antes de decidir. No cambiamos piezas por probar.</p></li>
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span><h3>Cotización clara</h3><p>Opciones y precio antes de empezar.</p></li>
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg></span><h3>Reporte con fotos</h3><p>El detalle de cada trabajo, para tu control.</p></li>
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><h3>Garantía por escrito</h3><p>Todo trabajo queda con respaldo por escrito.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura seccion--azul">
+      <div class="contenedor cierre aparece">
+        <p class="eyebrow">¿Necesitas ayuda?</p>
+        <h2>¿Un equipo de tu negocio está fallando?</h2>
+        <p class="lead">Escríbenos y coordinamos la visita.</p>
+        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20tengo%20un%20negocio%20y%20quisiera%20coordinar%20una%20revisi%C3%B3n%20de%20mis%20equipos." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
       </div>
     </section>
   </main>
 
   <footer class="pie">
     <div class="contenedor">
-      <p class="pie__marca"><img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40" loading="lazy"> <span><b>Refrigeración RZ</b> · San José · Cartago · Heredia</span></p>
-      <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
-      <ul class="pie__contacto">
-        <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
-        <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
-        <li><a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook</a></li>
-      </ul>
-      <p class="pie__final">© <span data-year>2026</span> Refrigeración RZ · <a href="login.html">Acceso clientes</a></p>
+      <div class="pie__columnas">
+        <div>
+          <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="48" height="48" loading="lazy"> <span><b>Refrigeración RZ</b><span>Residencial y comercial</span></span></p>
+          <p>Reparación y mantenimiento de refrigeración a domicilio.</p>
+          <div class="pie__redes">
+            <a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Facebook de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+            <a href="https://wa.me/50671738080" target="_blank" rel="noopener" aria-label="WhatsApp de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+          </div>
+        </div>
+        <nav aria-label="Servicios">
+          <h2>Servicios</h2>
+          <ul class="pie__lista">
+            <li><a href="hogar.html">Hogar</a></li>
+            <li><a href="comercio.html">Comercio</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Refrigeración RZ">
+          <h2>RZ</h2>
+          <ul class="pie__lista">
+            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+            <li><a href="trabajos.html">Trabajos y reseñas</a></li>
+            <li><a href="login.html">Acceso clientes</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="pie__lista">
+            <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
+            <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
+          </ul>
+          <p class="pie__zona"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José, Cartago y Heredia</p>
+          <dl class="pie__horario">
+            <div><dt>Lunes a sábado</dt><dd>6 am – 8 pm</dd></div>
+            <div><dt>Domingo</dt><dd>7 am – 7 pm</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pie__final">
+        <p>© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+        <p><a href="#main">Volver arriba ↑</a></p>
+      </div>
     </div>
   </footer>
 

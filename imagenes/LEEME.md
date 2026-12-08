@@ -27,17 +27,35 @@ RZ las eligió el 2026-12-07. Vienen de Unsplash y Pexels: se pueden usar gratis
 | Archivo | Dónde se usa | Fuente |
 |---|---|---|
 | `fondo-inicio.jpeg` | Inicio, fondo de arriba (y la imagen al compartir en redes) | Foto que entregó RZ el 2026-12-07 (refrigerador de bebidas en un minisúper) |
-| `fondo-hogar.jpg` | Hogar, fondo de arriba | https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-stainless-steel-appliances-ln0Y-eVnrBc (Alex Tyson) |
-| `fondo-comercio.jpg` | Comercio, fondo de arriba | https://unsplash.com/photos/commercial-refrigerators-stocked-with-beverages-and-supplies-ulz0SOc8WoE (QIU DEXING) |
-| `fondo-monitoreo.jpg` | Monitoreo, fondo de arriba | https://unsplash.com/photos/refrigerated-yogurt-display-in-grocery-store-NRP0iTFLzPk (Eduardo Soares) |
-| `fondo-como.jpg` | Cómo trabajamos, fondo de arriba | https://www.pexels.com/photo/technician-handling-refrigerant-in-workshop-setting-38709544/ |
-| `fondo-trabajos.jpg` | Trabajos y reseñas, fondo de arriba | https://www.pexels.com/photo/repair-technicians-fixing-industrial-freezer-32391499/ |
-| `banco-congelador.jpg` | Comercio | https://unsplash.com/photos/assorted-food-in-silver-commercial-refrigerator-N6zB7z7MEvk (Eduardo Soares) |
-| `banco-cocina-comercial.jpg` | Comercio | https://unsplash.com/photos/empty-commercial-kitchen-featuring-refrigerators-counter-and-exhaust-hood-QAH-y8VCBHQ (Compagnons) |
-| `banco-multimetro.jpg` | Cómo trabajamos, paso 1 | https://www.pexels.com/photo/close-up-of-multimeter-and-tools-on-table-38292956/ |
-| `banco-tecnico.jpg` | Cómo trabajamos, paso 2 | https://www.pexels.com/photo/technician-performing-air-conditioning-maintenance-32588555/ |
+| `fondo-hogar.jpg` | Hogar, fondo de arriba | Pexels, Curtis Adams (entregada por RZ el 2026-12-08) |
+| `fondo-comercio.jpg` | Comercio, fondo de arriba | Pexels, Shiriru Jeen (entregada por RZ el 2026-12-08) |
+| `fondo-monitoreo.jpg` | Monitoreo, fondo de arriba | Pexels, Austen Russell (entregada por RZ el 2026-12-08) |
+| `fondo-como.jpg` | Cómo trabajamos, fondo de arriba (recorte por el centro) | Pexels, José Andrés Pacheco Cortés (entregada por RZ el 2026-12-08) |
+| `fondo-trabajos.jpg` | Trabajos y reseñas, fondo de arriba | Pexels, Funiki (entregada por RZ el 2026-12-08) |
+| `foto-refri-abierta.jpg` | Inicio, tarjeta "Hogar" | Pexels, Introspectivedsgn (2026-12-08) |
+| `foto-tienda-bebidas.jpg` | Inicio, tarjeta "Comercio" | Pexels, Aibek Skakov (2026-12-08) |
+| `foto-botellas.jpg` | Inicio, tarjeta "Monitoreo" | Pexels, Nicolás Rueda (2026-12-08) |
+| `foto-cocina-casa.jpg` | Inicio, bloque "A domicilio" | Pexels, Radis (2026-12-08) |
+| `foto-chef-vitrina.jpg` | (sin usar desde los comentarios del 2026-12-08) | Pexels, Keaven (2026-12-08) |
+| `foto-refri-madera.jpg` | (sin usar; Hogar ahora usa `foto-hogar-refri`) | Pexels, Jonathan Borba (2026-12-08) |
+| `foto-vitrina-panaderia.jpg` | Comercio, foto redonda del plan preventivo | Pexels, Crono (2026-12-08) |
+| `foto-refri-alacena.jpg` | Cómo trabajamos, paso 4 (recorte vertical que muestra la refrigeradora) | Pexels, Jonathan Borba (2026-12-08) |
+| `foto-vinos.jpg` | Monitoreo, "Para quién es" | Pexels, Valeriya (2026-12-08) |
+| `portada-facebook.png` | Imagen al compartir en redes | Portada de Facebook de RZ |
+| `portada-equipos.png` | Inicio, fondo de arriba (solo la parte derecha de la portada, sin textos) | Copia de la portada de Facebook de RZ |
+| `foto-domicilio-carro.jpg` | Inicio, foto redonda de "Cobertura" | Foto real de RZ (copia de `principales/herramientas-ordenadas`) |
+| `foto-hogar-refri.jpg` | Hogar, "Fallas más comunes" (recorte centrado en la refrigeradora) | Copia de `fondo-hogar.jpg` |
+| `foto-manometros.png` | Cómo trabajamos, paso 2 | Carpeta de fotos de RZ (es pequeña: 699 px) |
+| `banco-congelador.jpg` | (sin usar por ahora) | https://unsplash.com/photos/assorted-food-in-silver-commercial-refrigerator-N6zB7z7MEvk (Eduardo Soares) |
+| `banco-cocina-comercial.jpg` | Comercio, "Negocios que atendemos" | https://unsplash.com/photos/empty-commercial-kitchen-featuring-refrigerators-counter-and-exhaust-hood-QAH-y8VCBHQ (Compagnons) |
+| `banco-multimetro.jpg` | (sin usar; el paso 2 ahora usa `foto-manometros`) | https://www.pexels.com/photo/close-up-of-multimeter-and-tools-on-table-38292956/ |
+| `banco-tecnico.jpg` | Cómo trabajamos, paso 3 | https://www.pexels.com/photo/technician-performing-air-conditioning-maintenance-32588555/ |
 
-Los fondos se recortan en forma 2:1 (mín. 1600 px de ancho). Las fotos de la página se recortan en 3:2 (horizontal) o 3:4 (vertical).
+Los fondos anteriores (de Unsplash y Pexels) quedaron guardados como `anterior-fondo-….jpg`.
+
+Los recortes a mano están en `RECORTE_MANUAL`, dentro de `herramientas/optimizar-imagenes.mjs`.
+
+Los fondos se recortan en forma 2:1 (mín. 1600 px de ancho). Las fotos de la página se recortan en 3:2 (horizontal), 3:4 (vertical) o 1:1 (cuadrada, para las fotos redondas).
 
 ## Tus fotos reales: carrusel (`originales/principales/`)
 Se muestran enteras, sin recortar, en el carrusel de "Trabajos y reseñas". Si sobra espacio, se rellena con azul marino.
@@ -58,3 +76,14 @@ Se muestran enteras, sin recortar, en el carrusel de "Trabajos y reseñas". Si s
 - Enfocadas, con buena luz y sin filtros. Mínimo 800 px de ancho.
 - **Sin** placas de carros, números de casa, caras de clientes ni datos personales visibles.
 - **Sin** logos grandes y visibles de marcas de equipos. Si aparecen, hay que difuminarlos.
+
+## Logos de marcas (`assets/img/marcas/`)
+Se muestran en la cinta "Marcas que atendemos" del Inicio, en gris. Son PNG de 120 px de alto.
+- LG, Samsung, Frigidaire, Whirlpool y GE: Wikimedia Commons.
+- Kolpak: sitio oficial de Kolpak (el logo es blanco; la página lo oscurece).
+- Telstar: logo que entregó RZ el 2026-12-08 (imagen pequeña, sin fondo).
+- Atlas: logo que entregó RZ el 2026-12-08 (letras blancas pasadas a fondo transparente).
+- Criotec: logo que entregó RZ el 2026-12-08 (fondo blanco quitado).
+- Fogel: logo que entregó RZ el 2026-12-08 (partes blancas pasadas a fondo transparente).
+- Imbera se muestra como texto porque no hay un logo oficial descargable. Si RZ consigue los logos, se guardan aquí con el nombre de la marca.
+- Mabe: Wikimedia Commons, "Logotipo Mabe.svg" (vectorial, nítido).

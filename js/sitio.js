@@ -169,7 +169,36 @@
     }, 5000);
   }
 
+  /* ---------- 4. Preguntas frecuentes: botón "Cerrar todas" ---------- */
+  function iniciarPreguntas() {
+    document.querySelectorAll("[data-preguntas]").forEach(function (caja) {
+      var boton = caja.querySelector("[data-cerrar-todas]");
+      if (!boton) return;
+      var detalles = caja.querySelectorAll("details");
+      boton.addEventListener("click", function () {
+        detalles.forEach(function (d) { d.open = false; });
+      });
+    });
+  }
+
+  /* ---------- 5. Cinta de marcas (Inicio) ----------
+     Duplica la lista para que avance sin cortes. La copia se oculta a los
+     lectores de pantalla. Si la persona prefiere menos movimiento, queda quieta. */
+  function iniciarMarcas() {
+    var cinta = document.querySelector(".marcas__cinta");
+    if (!cinta || reducir.matches) return;
+    Array.prototype.slice.call(cinta.children).forEach(function (li) {
+      var copia = li.cloneNode(true);
+      copia.setAttribute("aria-hidden", "true");
+      copia.querySelectorAll("img").forEach(function (img) { img.alt = ""; });
+      cinta.appendChild(copia);
+    });
+    cinta.classList.add("is-animada");
+  }
+
   iniciarAparece();
   iniciarCarrusel();
+  iniciarPreguntas();
+  iniciarMarcas();
   iniciarResenas();
 })();

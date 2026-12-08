@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/sitio.css">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
@@ -71,99 +71,314 @@
             <li><a href="index.html" aria-current="page">Inicio</a></li>
             <li><a href="hogar.html">Hogar</a></li>
             <li><a href="comercio.html">Comercio</a></li>
-            <li><a href="monitoreo.html">Monitoreo <span class="pronto">Próximamente</span></a></li>
             <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
             <li><a href="trabajos.html">Trabajos y reseñas</a></li>
           </ul>
-          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a>
-          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> <span class="menu__clientes-texto">Acceso clientes</span></a>
+          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
         </div>
       </nav>
     </div>
   </header>
 
   <main id="main">
+    <!-- Portada: azul marino a la izquierda y, a la derecha, la foto de la portada de Facebook (sin sus textos) -->
     <section class="portada portada--inicio">
-      <img class="portada__fondo" src="imagenes/optimizadas/fondo-inicio-960.webp" srcset="imagenes/optimizadas/fondo-inicio-480.webp 480w, imagenes/optimizadas/fondo-inicio-960.webp 960w, imagenes/optimizadas/fondo-inicio-1600.webp 1600w, imagenes/optimizadas/fondo-inicio-2400.webp 2400w" sizes="100vw" width="2400" height="1200" alt="" fetchpriority="high">
+      <img class="portada__fondo portada__fondo--derecha" src="imagenes/optimizadas/portada-equipos-740.webp" srcset="imagenes/optimizadas/portada-equipos-480.webp 480w, imagenes/optimizadas/portada-equipos-740.webp 740w" sizes="(min-width: 64em) 55vw, 100vw" width="740" height="720" alt="" fetchpriority="high">
       <div class="contenedor portada__grid">
+        <span class="portada__insignia" aria-hidden="true"><img src="assets/img/logo-cuadrado-512.png" alt="" width="176" height="176"></span>
         <div class="portada__texto">
           <p class="lugar"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José · Cartago · Heredia</p>
-          <h1>¿Tu refri dejó de enfriar? Te la revisamos a domicilio<span class="punto" aria-hidden="true"></span></h1>
-          <p class="lead">Reparación y mantenimiento de refrigeradoras, congeladores, cámaras de enfriamiento y vitrinas.</p>
+          <h1>Especialistas en refrigeración residencial y comercial</h1>
+          <p class="lead">Reparación y mantenimiento en tu casa o negocio: refrigeradoras, congeladores, cámaras de enfriamiento, cuartos fríos y vitrinas.</p>
           <div class="portada__accion">
-            <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
-            <p class="nota">Respondemos rápido, lunes a domingo.</p>
+            <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
+            <a class="btn btn--claro" href="#servicios">Ver servicios</a>
           </div>
-          <ul class="confianza">
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg> Garantía por escrito</li>
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg> Reporte con fotos</li>
-            <li data-calificacion><span class="estrella" aria-hidden="true">★</span> <span data-calificacion-valor>5.0</span> en Google</li>
-          </ul>
         </div>
       </div>
     </section>
 
-    <section class="seccion seccion--gris" aria-label="Hogar y comercio">
-      <div class="contenedor dos-tarjetas">
-        <a class="tarjeta tarjeta--enlace aparece" href="hogar.html">
-          <span class="tarjeta__icono"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></span>
-          <h2>Hogar</h2>
-          <p>Refrigeradoras y congeladores de tu casa.</p>
-          <span class="tarjeta__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
-        </a>
-        <a class="tarjeta tarjeta--enlace aparece" href="comercio.html">
-          <span class="tarjeta__icono"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg></span>
-          <h2>Comercio</h2>
-          <p>Cámaras, congeladores y vitrinas de tu negocio.</p>
-          <span class="tarjeta__ir">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
-        </a>
+    <!-- Franja de datos -->
+    <section class="datos" aria-label="RZ en números">
+      <div class="contenedor">
+        <ul class="datos__lista">
+          <li><span class="datos__valor">+30</span><span class="datos__texto">Años de experiencia</span></li>
+          <li><span class="datos__valor">3</span><span class="datos__texto">Provincias a domicilio</span></li>
+          <li><span class="datos__valor">7 días</span><span class="datos__texto">Atención de lunes a domingo</span></li>
+          <li><span class="datos__valor">Garantía</span><span class="datos__texto">Por escrito en cada trabajo</span></li>
+        </ul>
       </div>
     </section>
 
+    <!-- Marcas que atendemos: cinta que se desplaza sola (se detiene con el mouse) -->
+    <section class="marcas" aria-labelledby="marcas-titulo">
+      <div class="contenedor">
+        <h2 class="marcas__titulo" id="marcas-titulo">Marcas que atendemos</h2>
+      </div>
+      <div class="marcas__ventana">
+        <ul class="marcas__cinta">
+          <li><img src="assets/img/marcas/lg.png" alt="LG" width="272" height="120" loading="lazy"></li>
+          <li><img src="assets/img/marcas/samsung.png" alt="Samsung" width="779" height="120" loading="lazy"></li>
+          <li><img src="assets/img/marcas/frigidaire.png" alt="Frigidaire" width="1035" height="120" loading="lazy"></li>
+          <li><img src="assets/img/marcas/atlas.png" alt="Atlas" width="742" height="120" loading="lazy"></li>
+          <li><img src="assets/img/marcas/mabe.png" alt="Mabe" width="401" height="120" loading="lazy"></li>
+          <li><img src="assets/img/marcas/whirlpool.png" alt="Whirlpool" width="360" height="120" loading="lazy"></li>
+          <li><img class="marcas__redondo" src="assets/img/marcas/ge.png" alt="General Electric" width="120" height="120" loading="lazy"></li>
+          <li><img class="marcas__redondo" src="assets/img/marcas/fogel.png" alt="Fogel" width="471" height="240" loading="lazy"></li>
+          <li><span class="marcas__nombre">Imbera</span></li>
+          <li><img src="assets/img/marcas/criotec.png" alt="Criotec" width="442" height="120" loading="lazy"></li>
+          <li><img src="assets/img/marcas/telstar.png" alt="Telstar" width="252" height="64" loading="lazy"></li>
+          <li><img class="marcas__blanco" src="assets/img/marcas/kolpak.png" alt="Kolpak" width="710" height="120" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Servicios: tarjetas con foto -->
+    <section class="seccion seccion--gris" id="servicios">
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">Lo que hacemos</p>
+          <h2>Nuestros servicios</h2>
+          <p>Reparación y mantenimiento de refrigeración para tu casa y tu negocio.</p>
+        </div>
+        <div class="servicios">
+          <a class="servicio aparece" href="hogar.html">
+            <span class="servicio__foto">
+              <img src="imagenes/optimizadas/foto-refri-abierta-960.webp" srcset="imagenes/optimizadas/foto-refri-abierta-480.webp 480w, imagenes/optimizadas/foto-refri-abierta-960.webp 960w" sizes="(min-width: 64em) 24rem, (min-width: 48em) 45vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async">
+              <span class="insignia" aria-hidden="true"><img src="assets/img/logo-rz-96.png" alt="" width="52" height="52"></span>
+            </span>
+            <span class="servicio__cuerpo">
+              <h3>Hogar</h3>
+              <p>Refrigeradoras de una hasta 4 puertas, con tecnología inverter, y congeladores de tu casa.</p>
+              <span class="ver-mas">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+          <a class="servicio aparece" href="comercio.html">
+            <span class="servicio__foto">
+              <img src="imagenes/optimizadas/foto-tienda-bebidas-960.webp" srcset="imagenes/optimizadas/foto-tienda-bebidas-480.webp 480w, imagenes/optimizadas/foto-tienda-bebidas-960.webp 960w" sizes="(min-width: 64em) 24rem, (min-width: 48em) 45vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async">
+              <span class="insignia" aria-hidden="true"><img src="assets/img/logo-rz-96.png" alt="" width="52" height="52"></span>
+            </span>
+            <span class="servicio__cuerpo">
+              <h3>Comercio</h3>
+              <p>Cámaras de enfriamiento, cuartos fríos, congeladores, vitrinas y exhibidores, con plan de mantenimiento preventivo.</p>
+              <span class="ver-mas">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+          <a class="servicio aparece" href="monitoreo.html">
+            <span class="servicio__foto">
+              <img src="imagenes/optimizadas/foto-botellas-960.webp" srcset="imagenes/optimizadas/foto-botellas-480.webp 480w, imagenes/optimizadas/foto-botellas-960.webp 960w" sizes="(min-width: 64em) 24rem, (min-width: 48em) 45vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async">
+              <span class="insignia" aria-hidden="true"><img src="assets/img/logo-rz-96.png" alt="" width="52" height="52"></span>
+            </span>
+            <span class="servicio__cuerpo">
+              <h3>Monitoreo 24/7 <span class="pronto">Próximamente</span></h3>
+              <p>Un sistema que vigila la temperatura de tus equipos y te avisa al celular si algo se sale de rango.</p>
+              <span class="ver-mas">Ver más <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Foto + texto -->
     <section class="seccion">
-      <div class="contenedor aparece">
-        <h2>Así trabajamos</h2>
-        <ol class="pasos">
-          <li class="paso"><h3>Diagnóstico preciso</h3><p>Revisamos y medimos antes de decidir.</p></li>
-          <li class="paso"><h3>Cotización clara</h3><p>Precio y opciones antes de empezar.</p></li>
-          <li class="paso"><h3>Reparación verificada</h3><p>Probamos todo y te enviamos un reporte con fotos.</p></li>
-        </ol>
-        <p class="mas"><a href="como-trabajamos.html">Conoce cómo trabajamos <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+      <div class="contenedor foto-texto">
+        <figure class="foto-inclinada aparece">
+          <img src="imagenes/optimizadas/foto-cocina-casa-960.webp" srcset="imagenes/optimizadas/foto-cocina-casa-480.webp 480w, imagenes/optimizadas/foto-cocina-casa-960.webp 960w, imagenes/optimizadas/foto-cocina-casa-1600.webp 1600w" sizes="(min-width: 64em) 36rem, 100vw" width="960" height="640" alt="Refrigeradora en la cocina de una casa" loading="lazy" decoding="async">
+        </figure>
+        <div class="foto-texto__texto aparece">
+          <p class="eyebrow">A domicilio</p>
+          <h2>Llegamos hasta tu casa o tu negocio</h2>
+          <p>Atendemos refrigeradoras, congeladores, cámaras de enfriamiento y vitrinas en San José, Cartago y Heredia.</p>
+          <p>Revisamos el equipo completo, te explicamos qué tiene y te damos el precio antes de empezar. Al terminar, te enviamos un reporte con fotos del trabajo.</p>
+          <a class="btn btn--azul" href="como-trabajamos.html">Conoce cómo trabajamos</a>
+        </div>
       </div>
     </section>
 
-    <section class="seccion seccion--gris" data-resena-destacada>
-      <div class="contenedor aparece">
-        <h2>Lo que dicen nuestros clientes</h2>
-        <div class="google-resumen" data-calificacion><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><div><span class="google-resumen__nota" data-calificacion-valor>5.0</span> <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><span class="google-resumen__total"><span data-total-resenas>8</span> reseñas en Google</span></div></div>
-        <div data-resena-lugar><figure class="resena resena--destacada">
+    <!-- Paso a paso -->
+    <section class="seccion seccion--gris">
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">Así trabajamos</p>
+          <h2>De tu mensaje a tu equipo funcionando</h2>
+        </div>
+        <ol class="linea aparece">
+          <li><h3>Nos escribes</h3><p>Mándanos por WhatsApp una foto y cuéntanos qué está haciendo el equipo.</p></li>
+          <li><h3>Diagnóstico preciso</h3><p>Revisamos y medimos antes de decidir. No cambiamos piezas por probar.</p></li>
+          <li><h3>Cotización clara</h3><p>Te damos opciones y el precio antes de empezar. Sin sorpresas.</p></li>
+          <li><h3>Reparación verificada</h3><p>Probamos todo y te enviamos un reporte con fotos, con garantía por escrito.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Bloque oscuro: cobertura -->
+    <section class="seccion seccion--oscura">
+      <div class="contenedor banda">
+        <div class="banda__texto aparece">
+          <p class="eyebrow">Cobertura</p>
+          <h2>Atención a domicilio en tres provincias</h2>
+          <p>Vamos a tu casa o a tu negocio para revisar el equipo donde está instalado.</p>
+          <ul class="provincias">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> Cartago</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> Heredia</li>
+          </ul>
+          <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Coordina tu visita</a>
+        </div>
+        <figure class="banda__foto aparece">
+          <img src="imagenes/optimizadas/foto-domicilio-carro-960.webp" srcset="imagenes/optimizadas/foto-domicilio-carro-480.webp 480w, imagenes/optimizadas/foto-domicilio-carro-960.webp 960w" sizes="(min-width: 64em) 22rem, 80vw" width="960" height="960" alt="Carro de servicio de Refrigeración RZ con el logo y el teléfono 7173-8080" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Por qué elegirnos -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">¿Por qué elegirnos?</p>
+          <h2>Respaldo que se nota</h2>
+        </div>
+        <ul class="ventajas">
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg></span><h3>A domicilio</h3><p>Revisamos el equipo donde está, sin que tengas que moverlo.</p></li>
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span><h3>Lunes a domingo</h3><p>Lunes a sábado de 6 am a 8 pm, y domingos de 7 am a 7 pm.</p></li>
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg></span><h3>Reporte con fotos</h3><p>Al terminar te enviamos el detalle del trabajo con fotos.</p></li>
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><h3>Garantía por escrito</h3><p>Todo trabajo queda con respaldo por escrito.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- A quién atendemos -->
+    <section class="seccion seccion--gris">
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">A quién atendemos</p>
+          <h2>Hogares y negocios</h2>
+          <p>Cada equipo trabaja distinto; adaptamos el servicio a lo que necesitas.</p>
+        </div>
+        <ul class="sectores aparece">
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg> Hogares</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg> Pulperías y minisúper</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-cake"></use></svg> Panaderías y cafeterías</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg> Carnicerías</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-utensils"></use></svg> Restaurantes y sodas</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-icecream"></use></svg> Heladerías</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section class="seccion" data-resena-destacada>
+      <div class="contenedor opiniones">
+        <div class="aparece">
+          <p class="eyebrow">Reseñas</p>
+          <h2>Lo que dicen nuestros clientes</h2>
+          <div class="google-resumen"><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><div><span class="estrellas" role="img" aria-label="5 estrellas">★★★★★</span><span class="google-resumen__total">Reseñas en Google</span></div></div>
+          <p class="mas"><a href="trabajos.html">Ver trabajos y reseñas <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+        </div>
+        <div class="aparece" data-resena-lugar><figure class="resena resena--destacada">
           <figcaption class="resena__cab"><span class="resena__avatar" style="background:#D93025" aria-hidden="true">L</span><span class="resena__quien"><strong>Lilyan D.</strong><span>Reseña en Google</span></span><svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></figcaption>
           <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
           <blockquote>Vinieron bastante rápido y solucionaron el problema rápidamente también, súper amable, quieren realmente ayudar a la gente, hizo un reporte detallado el mismo día que lo llamé y el mismo día que lo llamé reparó el refri. Súper buen servicio.</blockquote>
         </figure></div>
-        <p class="mas"><a href="trabajos.html">Ver trabajos y reseñas <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
       </div>
     </section>
 
-    <section class="seccion">
+    <!-- Preguntas frecuentes -->
+    <section class="seccion seccion--gris">
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Resolvemos tus dudas</h2>
+        </div>
+        <div class="preguntas aparece" data-preguntas>
+          <div class="preguntas__barra"><button class="boton-chico" type="button" data-cerrar-todas>Cerrar todas</button></div>
+          <details>
+            <summary>¿En qué zonas trabajan? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>En San José, Cartago y Heredia. Vamos a tu casa o a tu negocio.</p>
+          </details>
+          <details>
+            <summary>¿Qué horario tienen? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>Lunes a sábado de 6 am a 8 pm, y domingos de 7 am a 7 pm.</p>
+          </details>
+          <details>
+            <summary>¿Qué equipos reparan? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>Refrigeradoras de una hasta 4 puertas, refrigeradoras con tecnología inverter, congeladores, cámaras de enfriamiento, vitrinas y exhibidores, y cuartos fríos.</p>
+          </details>
+          <details>
+            <summary>¿Me pueden dar el precio por teléfono? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>Cada falla es distinta, por eso siempre revisamos el equipo antes de cotizar. Así el precio es real y no una suposición.</p>
+          </details>
+          <details>
+            <summary>¿Reparan algo sin avisarme? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>No. Primero te explicamos qué tiene el equipo y cuánto cuesta, y solo empezamos cuando tú lo apruebas.</p>
+          </details>
+          <details>
+            <summary>¿El trabajo tiene garantía? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>Sí, todo trabajo cuenta con garantía por escrito con su respectivo reporte de servicio.</p>
+          </details>
+          <details>
+            <summary>¿Cómo coordino una visita? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>Escríbenos por WhatsApp al 7173-8080. Si puedes, mándanos una foto del equipo y cuéntanos qué está haciendo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="seccion seccion--oscura seccion--azul">
       <div class="contenedor cierre aparece">
+        <p class="eyebrow">¿Necesitas ayuda?</p>
         <h2>¿Tu equipo está fallando?</h2>
         <p class="lead">Escríbenos y coordinamos la visita.</p>
-        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
       </div>
     </section>
   </main>
 
   <footer class="pie">
     <div class="contenedor">
-      <p class="pie__marca"><img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40" loading="lazy"> <span><b>Refrigeración RZ</b> · San José · Cartago · Heredia</span></p>
-      <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
-      <ul class="pie__contacto">
-        <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
-        <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
-        <li><a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook</a></li>
-      </ul>
-      <p class="pie__final">© <span data-year>2026</span> Refrigeración RZ · <a href="login.html">Acceso clientes</a></p>
+      <div class="pie__columnas">
+        <div>
+          <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="48" height="48" loading="lazy"> <span><b>Refrigeración RZ</b><span>Residencial y comercial</span></span></p>
+          <p>Reparación y mantenimiento de refrigeración a domicilio.</p>
+          <div class="pie__redes">
+            <a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Facebook de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+            <a href="https://wa.me/50671738080" target="_blank" rel="noopener" aria-label="WhatsApp de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+          </div>
+        </div>
+        <nav aria-label="Servicios">
+          <h2>Servicios</h2>
+          <ul class="pie__lista">
+            <li><a href="hogar.html">Hogar</a></li>
+            <li><a href="comercio.html">Comercio</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Refrigeración RZ">
+          <h2>RZ</h2>
+          <ul class="pie__lista">
+            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+            <li><a href="trabajos.html">Trabajos y reseñas</a></li>
+            <li><a href="login.html">Acceso clientes</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="pie__lista">
+            <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
+            <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
+          </ul>
+          <p class="pie__zona"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José, Cartago y Heredia</p>
+          <dl class="pie__horario">
+            <div><dt>Lunes a sábado</dt><dd>6 am – 8 pm</dd></div>
+            <div><dt>Domingo</dt><dd>7 am – 7 pm</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pie__final">
+        <p>© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+        <p><a href="#main">Volver arriba ↑</a></p>
+      </div>
     </div>
   </footer>
 

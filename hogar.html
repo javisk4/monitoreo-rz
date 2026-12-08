@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/sitio.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -47,12 +47,11 @@
             <li><a href="index.html">Inicio</a></li>
             <li><a href="hogar.html" aria-current="page">Hogar</a></li>
             <li><a href="comercio.html">Comercio</a></li>
-            <li><a href="monitoreo.html">Monitoreo <span class="pronto">Próximamente</span></a></li>
             <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
             <li><a href="trabajos.html">Trabajos y reseñas</a></li>
           </ul>
-          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a>
-          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> <span class="menu__clientes-texto">Acceso clientes</span></a>
+          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
         </div>
       </nav>
     </div>
@@ -66,48 +65,115 @@
           <p class="eyebrow">Para tu hogar</p>
           <h1>Reparación de refrigeradoras a domicilio</h1>
           <p class="lead">Llegamos a tu casa, revisamos el equipo completo y te explicamos qué tiene antes de hacer cualquier cosa.</p>
+          <div class="portada__accion">
+            <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="seccion seccion--gris">
-      <div class="contenedor dos-columnas">
-        <div class="aparece">
-          <h2>Equipos que atendemos</h2>
-          <ul class="chips"><li>Refrigeradoras de una o dos puertas</li><li>Side by side</li><li>French door</li><li>Congeladores</li></ul>
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">Equipos que atendemos</p>
+          <h2>Refrigeradoras y congeladores de tu casa</h2>
         </div>
-        <div class="aparece">
-          <h2>Fallas más comunes</h2>
-          <ul class="lista-iconos">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-thermo"></use></svg> <span>No enfría o enfría poco</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-sound"></use></svg> <span>Hace ruido o suena distinto</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg> <span>Gotea agua o acumula hielo</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg> <span>No enciende o se apaga sola</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg> <span>Dejó de funcionar después de un apagón</span></li>
+        <ul class="sectores sectores--4 aparece">
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-fridge"></use></svg> Refrigeradoras de una hasta 4 puertas</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-fridge"></use></svg> Side by side y french door</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg> Tecnología inverter</li>
+          <li class="sector"><svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg> Congeladores</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor foto-texto">
+        <figure class="foto-inclinada aparece">
+          <img src="imagenes/optimizadas/foto-hogar-refri-960.webp" srcset="imagenes/optimizadas/foto-hogar-refri-480.webp 480w, imagenes/optimizadas/foto-hogar-refri-960.webp 960w, imagenes/optimizadas/foto-hogar-refri-1600.webp 1600w" sizes="(min-width: 64em) 36rem, 100vw" width="960" height="640" alt="Refrigeradora french door de acero inoxidable en una cocina" loading="lazy" decoding="async">
+        </figure>
+        <div class="foto-texto__texto aparece">
+          <p class="eyebrow">Fallas más comunes</p>
+          <h2>¿Tu refri hace alguna de estas cosas?</h2>
+          <ul class="lista-iconos">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-thermo"></use></svg> <span>No enfría o enfría poco</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-sound"></use></svg> <span>Hace ruido o suena distinto</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg> <span>Gotea agua o acumula hielo</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg> <span>No enciende o se apaga sola</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg> <span>Dejó de funcionar después de un apagón</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="seccion seccion--gris">
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">La visita</p>
+          <h2>Así atendemos tu refri</h2>
+        </div>
+        <ol class="linea aparece" style="--pasos: 3">
+          <li><h3>Nos escribes</h3><p>Mándanos una foto y cuéntanos qué está haciendo.</p></li>
+          <li><h3>Revisamos en tu casa</h3><p>Medimos, te explicamos qué tiene y te damos el precio antes de empezar.</p></li>
+          <li><h3>Reparamos con respaldo</h3><p>Probamos que todo funcione y te enviamos un reporte con fotos, con garantía por escrito.</p></li>
+        </ol>
+        <p class="mas aparece"><a href="como-trabajamos.html">Conoce cómo trabajamos <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura seccion--azul">
       <div class="contenedor cierre aparece">
+        <p class="eyebrow">¿Necesitas ayuda?</p>
         <h2>¿Tu refri está fallando?</h2>
         <p class="lead">Mándanos una foto y cuéntanos qué está haciendo.</p>
-        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
       </div>
     </section>
   </main>
 
   <footer class="pie">
     <div class="contenedor">
-      <p class="pie__marca"><img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40" loading="lazy"> <span><b>Refrigeración RZ</b> · San José · Cartago · Heredia</span></p>
-      <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
-      <ul class="pie__contacto">
-        <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
-        <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
-        <li><a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook</a></li>
-      </ul>
-      <p class="pie__final">© <span data-year>2026</span> Refrigeración RZ · <a href="login.html">Acceso clientes</a></p>
+      <div class="pie__columnas">
+        <div>
+          <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="48" height="48" loading="lazy"> <span><b>Refrigeración RZ</b><span>Residencial y comercial</span></span></p>
+          <p>Reparación y mantenimiento de refrigeración a domicilio.</p>
+          <div class="pie__redes">
+            <a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Facebook de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+            <a href="https://wa.me/50671738080" target="_blank" rel="noopener" aria-label="WhatsApp de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+          </div>
+        </div>
+        <nav aria-label="Servicios">
+          <h2>Servicios</h2>
+          <ul class="pie__lista">
+            <li><a href="hogar.html">Hogar</a></li>
+            <li><a href="comercio.html">Comercio</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Refrigeración RZ">
+          <h2>RZ</h2>
+          <ul class="pie__lista">
+            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+            <li><a href="trabajos.html">Trabajos y reseñas</a></li>
+            <li><a href="login.html">Acceso clientes</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="pie__lista">
+            <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
+            <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
+          </ul>
+          <p class="pie__zona"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José, Cartago y Heredia</p>
+          <dl class="pie__horario">
+            <div><dt>Lunes a sábado</dt><dd>6 am – 8 pm</dd></div>
+            <div><dt>Domingo</dt><dd>7 am – 7 pm</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pie__final">
+        <p>© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+        <p><a href="#main">Volver arriba ↑</a></p>
+      </div>
     </div>
   </footer>
 

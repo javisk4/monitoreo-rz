@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/sitio.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -47,12 +47,11 @@
             <li><a href="index.html">Inicio</a></li>
             <li><a href="hogar.html">Hogar</a></li>
             <li><a href="comercio.html">Comercio</a></li>
-            <li><a href="monitoreo.html">Monitoreo <span class="pronto">Próximamente</span></a></li>
             <li><a href="como-trabajamos.html" aria-current="page">Cómo trabajamos</a></li>
             <li><a href="trabajos.html">Trabajos y reseñas</a></li>
           </ul>
-          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a>
-          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> <span class="menu__clientes-texto">Acceso clientes</span></a>
+          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
         </div>
       </nav>
     </div>
@@ -72,69 +71,136 @@
 
     <section class="seccion seccion--gris">
       <div class="contenedor">
-        <ol class="pasos-detalle">
-          <li class="paso-detalle aparece">
-            <div class="paso-detalle__texto">
-              <h2>Diagnóstico preciso</h2>
-              <p>Revisamos el equipo completo y medimos antes de decidir. No adivinamos ni cambiamos piezas por probar.</p>
-            </div>
-            <figure class="foto foto--vertical">
-          <img src="imagenes/optimizadas/banco-multimetro-960.webp" srcset="imagenes/optimizadas/banco-multimetro-480.webp 480w, imagenes/optimizadas/banco-multimetro-960.webp 960w" sizes="(min-width: 64em) 28rem, (min-width: 48em) 45vw, 100vw" width="1200" height="1600" alt="Multímetro y herramientas sobre una mesa de trabajo" loading="lazy" decoding="async">
-        </figure>
-          </li>
-          <li class="paso-detalle aparece">
-            <div class="paso-detalle__texto">
-              <h2>Cotización clara</h2>
-              <p>Te explicamos qué tiene, te damos opciones y el precio antes de empezar. Sin sorpresas.</p>
-            </div>
-            <figure class="foto foto--vertical">
-          <img src="imagenes/optimizadas/banco-tecnico-960.webp" srcset="imagenes/optimizadas/banco-tecnico-480.webp 480w, imagenes/optimizadas/banco-tecnico-960.webp 960w" sizes="(min-width: 64em) 28rem, (min-width: 48em) 45vw, 100vw" width="1200" height="1600" alt="Técnico revisando las presiones de un equipo con un juego de manómetros" loading="lazy" decoding="async">
-        </figure>
-          </li>
-          <li class="paso-detalle paso-detalle--sin-foto aparece">
-            <div class="paso-detalle__texto">
-              <h2>Reparación verificada</h2>
-              <p>Probamos que todo funcione antes de irnos y te enviamos un reporte con fotos del trabajo.</p>
-            </div>
-          </li>
+        <div class="titulo aparece">
+          <p class="eyebrow">Paso a paso</p>
+          <h2>De tu mensaje a tu equipo funcionando</h2>
+        </div>
+        <ol class="linea aparece">
+          <li><h3>Nos escribes</h3><p>Mándanos por WhatsApp una foto y cuéntanos qué está haciendo el equipo.</p></li>
+          <li><h3>Diagnóstico preciso</h3><p>Revisamos el equipo completo y medimos antes de decidir.</p></li>
+          <li><h3>Cotización clara</h3><p>Te explicamos qué tiene y te damos opciones y precio.</p></li>
+          <li><h3>Reparación verificada</h3><p>Probamos todo y te enviamos un reporte con fotos.</p></li>
         </ol>
-        <p class="respaldo aparece"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> <span><strong>Respaldo por escrito:</strong> todo trabajo queda con garantía.</span></p>
-      </div>
-    </section>
-
-    <section class="seccion seccion--gris">
-      <div class="contenedor preguntas aparece">
-        <h2>Preguntas frecuentes</h2>
-        <details>
-          <summary>¿Me pueden dar el precio por teléfono? <svg class="icon chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary>
-          <p>Cada falla es distinta, por eso siempre revisamos el equipo antes de cotizar. Así el precio es real y no una suposición.</p>
-        </details>
-        <details>
-          <summary>¿Hacen algo sin avisarme? <svg class="icon chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary>
-          <p>No. Primero te explicamos qué tiene el equipo y cuánto cuesta, y solo empezamos cuando tú lo apruebas.</p>
-        </details>
       </div>
     </section>
 
     <section class="seccion">
+      <div class="contenedor foto-texto">
+        <figure class="foto-inclinada aparece">
+          <img src="imagenes/optimizadas/foto-manometros-699.webp" srcset="imagenes/optimizadas/foto-manometros-480.webp 480w, imagenes/optimizadas/foto-manometros-699.webp 699w" sizes="(min-width: 64em) 36rem, 100vw" width="699" height="466" alt="Juego de manómetros conectado para medir las presiones del sistema" loading="lazy" decoding="async">
+        </figure>
+        <div class="foto-texto__texto aparece">
+          <p class="eyebrow">Paso 2</p>
+          <h2>Diagnóstico preciso</h2>
+          <p>Revisamos el equipo completo y medimos antes de decidir. No adivinamos ni cambiamos piezas por probar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--gris">
+      <div class="contenedor foto-texto foto-texto--invertido">
+        <figure class="foto-inclinada aparece">
+          <img src="imagenes/optimizadas/banco-tecnico-960.webp" srcset="imagenes/optimizadas/banco-tecnico-480.webp 480w, imagenes/optimizadas/banco-tecnico-960.webp 960w" sizes="(min-width: 64em) 36rem, 100vw" width="960" height="1280" alt="Técnico revisando las presiones de un equipo con un juego de manómetros" loading="lazy" decoding="async">
+        </figure>
+        <div class="foto-texto__texto aparece">
+          <p class="eyebrow">Paso 3</p>
+          <h2>Cotización clara</h2>
+          <p>Te explicamos qué tiene, te damos opciones y el precio antes de empezar. Sin sorpresas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor foto-texto">
+        <figure class="foto-inclinada foto-inclinada--vertical aparece">
+          <img src="imagenes/optimizadas/foto-refri-alacena-960.webp" srcset="imagenes/optimizadas/foto-refri-alacena-480.webp 480w, imagenes/optimizadas/foto-refri-alacena-960.webp 960w" sizes="(min-width: 64em) 26rem, 100vw" width="960" height="1280" alt="Refrigeradora de acero inoxidable en una casa" loading="lazy" decoding="async">
+        </figure>
+        <div class="foto-texto__texto aparece">
+          <p class="eyebrow">Paso 4</p>
+          <h2>Reparación verificada</h2>
+          <p>Probamos que todo funcione antes de irnos y te enviamos un reporte con fotos del trabajo.</p>
+          <p class="respaldo"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> <span><strong>Respaldo por escrito:</strong> todo trabajo queda con garantía.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--gris">
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Resolvemos tus dudas</h2>
+        </div>
+        <div class="preguntas aparece" data-preguntas>
+          <div class="preguntas__barra"><button class="boton-chico" type="button" data-cerrar-todas>Cerrar todas</button></div>
+          <details>
+            <summary>¿Me pueden dar el precio por teléfono? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>Cada falla es distinta, por eso siempre revisamos el equipo antes de cotizar. Así el precio es real y no una suposición.</p>
+          </details>
+          <details>
+            <summary>¿Reparan algo sin avisarme? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>No. Primero te explicamos qué tiene el equipo y cuánto cuesta, y solo empezamos cuando tú lo apruebas.</p>
+          </details>
+          <details>
+            <summary>¿El trabajo tiene garantía? <span class="mas-menos" aria-hidden="true"></span></summary>
+            <p>Sí, todo trabajo cuenta con garantía por escrito con su respectivo reporte de servicio.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura seccion--azul">
       <div class="contenedor cierre aparece">
+        <p class="eyebrow">¿Necesitas ayuda?</p>
         <h2>¿Tu equipo está fallando?</h2>
         <p class="lead">Escríbenos y coordinamos la visita.</p>
-        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+        <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
       </div>
     </section>
   </main>
 
   <footer class="pie">
     <div class="contenedor">
-      <p class="pie__marca"><img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40" loading="lazy"> <span><b>Refrigeración RZ</b> · San José · Cartago · Heredia</span></p>
-      <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
-      <ul class="pie__contacto">
-        <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
-        <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
-        <li><a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook</a></li>
-      </ul>
-      <p class="pie__final">© <span data-year>2026</span> Refrigeración RZ · <a href="login.html">Acceso clientes</a></p>
+      <div class="pie__columnas">
+        <div>
+          <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="48" height="48" loading="lazy"> <span><b>Refrigeración RZ</b><span>Residencial y comercial</span></span></p>
+          <p>Reparación y mantenimiento de refrigeración a domicilio.</p>
+          <div class="pie__redes">
+            <a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Facebook de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+            <a href="https://wa.me/50671738080" target="_blank" rel="noopener" aria-label="WhatsApp de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+          </div>
+        </div>
+        <nav aria-label="Servicios">
+          <h2>Servicios</h2>
+          <ul class="pie__lista">
+            <li><a href="hogar.html">Hogar</a></li>
+            <li><a href="comercio.html">Comercio</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Refrigeración RZ">
+          <h2>RZ</h2>
+          <ul class="pie__lista">
+            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+            <li><a href="trabajos.html">Trabajos y reseñas</a></li>
+            <li><a href="login.html">Acceso clientes</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="pie__lista">
+            <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
+            <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
+          </ul>
+          <p class="pie__zona"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José, Cartago y Heredia</p>
+          <dl class="pie__horario">
+            <div><dt>Lunes a sábado</dt><dd>6 am – 8 pm</dd></div>
+            <div><dt>Domingo</dt><dd>7 am – 7 pm</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pie__final">
+        <p>© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+        <p><a href="#main">Volver arriba ↑</a></p>
+      </div>
     </div>
   </footer>
 

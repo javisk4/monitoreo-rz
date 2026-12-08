@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/sitio.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -47,12 +47,11 @@
             <li><a href="index.html">Inicio</a></li>
             <li><a href="hogar.html">Hogar</a></li>
             <li><a href="comercio.html">Comercio</a></li>
-            <li><a href="monitoreo.html" aria-current="page">Monitoreo <span class="pronto">Próximamente</span></a></li>
             <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
             <li><a href="trabajos.html">Trabajos y reseñas</a></li>
           </ul>
-          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> Acceso clientes</a>
-          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20anotarme%20para%20el%20servicio%20de%20monitoreo%20de%20temperatura." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Escríbenos por WhatsApp</a>
+          <a class="menu__clientes" href="login.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg> <span class="menu__clientes-texto">Acceso clientes</span></a>
+          <a class="btn btn--primary menu__wa" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20anotarme%20para%20el%20servicio%20de%20monitoreo%20de%20temperatura." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 7173-8080"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> 7173-8080</a>
         </div>
       </nav>
     </div>
@@ -72,28 +71,39 @@
     </section>
 
     <section class="seccion seccion--gris">
-      <div class="contenedor dos-columnas">
-        <div class="aparece">
-          <h2>Para quién es</h2>
+      <div class="contenedor foto-texto">
+        <figure class="foto-inclinada aparece">
+          <img src="imagenes/optimizadas/foto-vinos-960.webp" srcset="imagenes/optimizadas/foto-vinos-480.webp 480w, imagenes/optimizadas/foto-vinos-960.webp 960w, imagenes/optimizadas/foto-vinos-1600.webp 1600w" sizes="(min-width: 64em) 36rem, 100vw" width="960" height="640" alt="Botellas dentro de un enfriador con repisas metálicas" loading="lazy" decoding="async">
+        </figure>
+        <div class="foto-texto__texto aparece">
+          <p class="eyebrow">Para quién es</p>
+          <h2>Para negocios que no pueden perder mercadería</h2>
           <ul class="lista-iconos">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg> <span>Carnicerías, heladerías, minisúper, sodas y restaurantes</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg> <span>Negocios con mercadería que no se puede perder</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> <span>Equipos que se quedan solos de noche, fines de semana o feriados</span></li>
-        </ul>
-        </div>
-        <div class="aparece">
-          <h2>Qué vas a tener</h2>
-          <ul class="lista-iconos">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg> <span>Alerta al celular si la temperatura se sale de rango</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> <span>Historial de temperaturas de cada equipo</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> <span>Tranquilidad cuando el negocio está cerrado</span></li>
-        </ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg> <span>Carnicerías, heladerías, minisúper, sodas y restaurantes</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg> <span>Negocios con mercadería que no se puede perder</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> <span>Equipos que se quedan solos de noche, fines de semana o feriados</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="seccion">
+      <div class="contenedor">
+        <div class="titulo aparece">
+          <p class="eyebrow">Qué vas a tener</p>
+          <h2>Tus equipos vigilados todo el tiempo</h2>
+        </div>
+        <ul class="ventajas ventajas--3">
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg></span><h3>Alerta al celular</h3><p>Te avisamos si la temperatura se sale de rango.</p></li>
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span><h3>Historial de temperaturas</h3><p>El registro de cada equipo, para revisarlo cuando quieras.</p></li>
+          <li class="ventaja aparece"><span class="circulo"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><h3>Tranquilidad</h3><p>Sabes cómo están tus equipos aunque el negocio esté cerrado.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura seccion--azul">
       <div class="contenedor cierre aparece">
+        <p class="eyebrow">Próximamente</p>
         <h2>¿Te interesa para tu negocio?</h2>
         <p class="lead">Todavía no está disponible. Escríbenos y te avisamos cuando esté listo.</p>
         <a class="btn btn--primary" href="https://wa.me/50671738080?text=Hola%2C%20quiero%20anotarme%20para%20el%20servicio%20de%20monitoreo%20de%20temperatura." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Anótate para ser de los primeros</a>
@@ -103,14 +113,47 @@
 
   <footer class="pie">
     <div class="contenedor">
-      <p class="pie__marca"><img class="marca__logo" src="assets/img/logo-rz-96.png" alt="" width="40" height="40" loading="lazy"> <span><b>Refrigeración RZ</b> · San José · Cartago · Heredia</span></p>
-      <p>Lunes a sábado de 6 a. m. a 8 p. m. · Domingos de 7 a. m. a 7 p. m.</p>
-      <ul class="pie__contacto">
-        <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
-        <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
-        <li><a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook</a></li>
-      </ul>
-      <p class="pie__final">© <span data-year>2026</span> Refrigeración RZ · <a href="login.html">Acceso clientes</a></p>
+      <div class="pie__columnas">
+        <div>
+          <p class="pie__marca"><img src="assets/img/logo-rz-96.png" alt="" width="48" height="48" loading="lazy"> <span><b>Refrigeración RZ</b><span>Residencial y comercial</span></span></p>
+          <p>Reparación y mantenimiento de refrigeración a domicilio.</p>
+          <div class="pie__redes">
+            <a href="https://www.facebook.com/refrigeracionrz.cr" target="_blank" rel="noopener" aria-label="Facebook de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+            <a href="https://wa.me/50671738080" target="_blank" rel="noopener" aria-label="WhatsApp de Refrigeración RZ"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+          </div>
+        </div>
+        <nav aria-label="Servicios">
+          <h2>Servicios</h2>
+          <ul class="pie__lista">
+            <li><a href="hogar.html">Hogar</a></li>
+            <li><a href="comercio.html">Comercio</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Refrigeración RZ">
+          <h2>RZ</h2>
+          <ul class="pie__lista">
+            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+            <li><a href="trabajos.html">Trabajos y reseñas</a></li>
+            <li><a href="login.html">Acceso clientes</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="pie__lista">
+            <li><a href="https://wa.me/50671738080?text=Hola%2C%20mi%20equipo%20est%C3%A1%20fallando%20y%20quisiera%20que%20lo%20revisen." target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp 7173-8080</a></li>
+            <li><a href="mailto:contacto@refrigeracionrz.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"></use></svg> contacto@refrigeracionrz.com</a></li>
+          </ul>
+          <p class="pie__zona"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"></use></svg> San José, Cartago y Heredia</p>
+          <dl class="pie__horario">
+            <div><dt>Lunes a sábado</dt><dd>6 am – 8 pm</dd></div>
+            <div><dt>Domingo</dt><dd>7 am – 7 pm</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pie__final">
+        <p>© <span data-year>2026</span> Refrigeración RZ. Todos los derechos reservados.</p>
+        <p><a href="#main">Volver arriba ↑</a></p>
+      </div>
     </div>
   </footer>
 
