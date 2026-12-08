@@ -65,10 +65,11 @@ export function formatFecha(ms) {
   return limpiar(diaSemanaFmt.format(ms)) + " " + p.dia + " " + limpiar(mesFmt.format(ms));
 }
 
-/** "2/11/2026" (para bitácora e impresión) */
+/** "02-nov-2026" (dd-mmm-aaaa): formato de los reportes, la bitácora y el PDF */
+const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 export function formatFechaCorta(ms) {
   const p = partesCR(ms);
-  return p.dia + "/" + p.mes + "/" + p.anio;
+  return String(p.dia).padStart(2, "0") + "-" + MESES_CORTOS[p.mes - 1] + "-" + p.anio;
 }
 
 /** "hoy 9:05 p. m.", "ayer 11:20 a. m." o "lun 2 nov, 9:05 p. m." */

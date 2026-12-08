@@ -8,7 +8,7 @@
    Al cambiar archivos del portal, suba VERSION para renovar la copia.
    También recibe los AVISOS (push) aunque la app esté cerrada.
    ========================================================= */
-const VERSION = "rz-v7";
+const VERSION = "rz-v8";
 const BASICOS = ["portal.html", "login.html", "sin-conexion.html", "css/styles.css", "css/portal.css",
   "js/main.js", "assets/img/logo-rz.png", "assets/img/icono-192.png"];
 

@@ -5,7 +5,7 @@ import {
   descripcionEquipo, tipoAlarmaTexto
 } from "../ui.js";
 import {
-  formatNumero, formatFecha, formatFechaCorta, formatHora, formatDuracion,
+  formatNumero, formatFechaCorta, formatHora, formatDuracion,
   partesCR, inicioDiaCR, claveDiaCR
 } from "../format.js";
 import { HORAS_REFERENCIA } from "../stats.js";
@@ -57,7 +57,7 @@ function tablaHTML(equipo, filas, ahora, textoPeriodo) {
   const hoy = claveDiaCR(ahora);
   const cuerpo = filas.map((f) =>
     "<tr>" +
-      '<th scope="row">' + formatFecha(f.inicio) + (f.fecha === hoy ? ' <span class="parcial">(hoy, parcial)</span>' : "") + "</th>" +
+      '<th scope="row">' + formatFechaCorta(f.inicio) + (f.fecha === hoy ? ' <span class="parcial">(hoy, parcial)</span>' : "") + "</th>" +
       celdaTemp(f.min, equipo) + celdaTemp(f.max, equipo) + celdaTemp(f.prom, equipo) +
       f.referencias.map((r) => celdaTemp(r.temp, equipo)).join("") +
       '<td class="num">' + (f.n ? f.minutosFuera + " min" : "—") + "</td>" +
@@ -140,7 +140,7 @@ document.getElementById("exportar-csv").addEventListener("click", () => {
   for (const { equipo, filas } of ultimoResultado.resultados) {
     for (const f of filas) {
       lineas.push([
-        f.fecha, equipo.nombre, numCSV(f.min), numCSV(f.max), numCSV(f.prom),
+        formatFechaCorta(f.inicio), equipo.nombre, numCSV(f.min), numCSV(f.max), numCSV(f.prom),
         ...f.referencias.map((r) => numCSV(r.temp)),
         f.n ? f.minutosFuera : "", f.n, numCSV(equipo.umbral_alarma), numCSV(equipo.meta), observaciones(f)
       ]);

@@ -79,7 +79,8 @@ function destino() {
       headers: { "Content-Type": "application/json", apikey: config.clave,
         ...(config.clave.startsWith("eyJ") ? { Authorization: "Bearer " + config.clave } : {}) },
       token: (eq) => (eq.n === 1 ? config.token1 : config.token2),
-      portal: config.portal || "../login.html"
+      // El portal publicado: si se abre en 127.0.0.1, los avisos quedarían a nombre de esta PC
+      portal: config.portal || "https://refrigeracionrz.com/login.html"
     };
   }
   const base = (config.urlLocal || CONFIG_INICIAL.urlLocal).replace(/\/$/, "");
@@ -506,3 +507,17 @@ try {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
 reiniciarCiclo();
 setTimeout(cicloLecturas, 1500);
+
+/* ---------- Limpieza: avisos activados por error en esta PC ----------
+   Si alguna vez se activaron los avisos en el portal abierto desde
+   127.0.0.1:5500, Chrome los muestra como si vinieran de esta PC. Aquí se
+   cancela esa suscripción; al siguiente aviso, Supabase ve que ya no
+   existe y la borra sola (enviar-avisos borra las respuestas 404/410). */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then(async (registros) => {
+    for (const reg of registros) {
+      const sub = await reg.pushManager?.getSubscription();
+      if (sub) await sub.unsubscribe();
+    }
+  }).catch(() => {});
+}

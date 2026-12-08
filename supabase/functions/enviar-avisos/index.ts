@@ -64,6 +64,8 @@ Deno.serve(async (req) => {
     titulo = `🚨 ${equipo.nombre}: temperatura alta`;
     cuerpo = `Llegó a ${temp(alarma.valor_max)} (alarma sobre −12 °C) desde las ${hora(alarma.inicio)}. ${equipo.comercio.nombre}.`;
   }
+  // La hora ya termina en punto ("p. m."): evitar "p. m.."
+  cuerpo = cuerpo.replace(/\.\./g, ".");
   const carga = JSON.stringify({
     title: titulo,
     body: cuerpo,

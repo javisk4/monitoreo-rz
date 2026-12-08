@@ -29,6 +29,19 @@ function nombreDispositivo() {
 
 export async function montarBotonAvisos(boton, datos, config) {
   if (!boton || datos.modo !== "supabase" || !config.vapidPublicKey) return;
+  // En una copia local (127.0.0.1 / localhost) no se ofrecen avisos, y si quedó
+  // una suscripción de antes se cancela: los avisos se activan en refrigeracionrz.com
+  if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
+    if (soportado()) {
+      const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+      const sub = reg && (await reg.pushManager.getSubscription().catch(() => null));
+      if (sub) {
+        await datos.borrarSuscripcion(sub.endpoint).catch(() => {});
+        await sub.unsubscribe().catch(() => {});
+      }
+    }
+    return;
+  }
   boton.hidden = false;
 
   const registro = async () => navigator.serviceWorker.getRegistration();
