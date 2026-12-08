@@ -92,48 +92,6 @@
       <!-- Paso 2: un formulario por equipo -->
       <section data-editor hidden aria-label="Equipos">
         <div class="config-equipos" data-equipos-config></div>
-        <!-- Registrar cliente nuevo (ficha D-005) -->
-        <section class="card config-equipo config-cliente" aria-labelledby="cliente-titulo" data-registro hidden>
-          <h2 id="cliente-titulo">Registrar cliente nuevo</h2>
-          <p class="config-equipo__sensor">Con los datos que entregó el cliente. Al registrar, le llega un correo para activar su cuenta y crear su contraseña (el enlace vence en 2 horas).</p>
-          <form class="config-cliente__form" id="form-cliente" novalidate>
-            <div class="field">
-              <label for="cli-nombre">Nombre del negocio</label>
-              <input id="cli-nombre" name="nombre" type="text" maxlength="80" required autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="cli-tipo">Tipo de negocio <span class="opcional">(opcional)</span></label>
-              <input id="cli-tipo" name="tipo" type="text" maxlength="40" placeholder="Ej.: Carnicería, minisúper" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="cli-representante">Nombre del representante</label>
-              <input id="cli-representante" name="representante" type="text" maxlength="80" required autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="cli-telefono">Teléfono del representante</label>
-              <input id="cli-telefono" name="telefono" type="tel" inputmode="tel" maxlength="15" placeholder="8888-8888" required autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="cli-correo">Correo (será su usuario)</label>
-              <input id="cli-correo" name="correo" type="email" inputmode="email" maxlength="120" required autocomplete="off">
-              <p class="field__ayuda" id="cli-correo-ayuda">A este correo llega la invitación. El cliente entra con el correo completo.</p>
-            </div>
-            <div class="field">
-              <label for="cli-provincia">Provincia</label>
-              <select id="cli-provincia" name="provincia" required>
-                <option value="">Elija…</option><option>San José</option><option>Cartago</option><option>Heredia</option>
-              </select>
-            </div>
-            <div class="field config-cliente__ancho">
-              <label for="cli-direccion">Dirección</label>
-              <input id="cli-direccion" name="direccion" type="text" maxlength="200" required autocomplete="off" placeholder="Cantón, distrito y señas">
-            </div>
-            <div class="config-equipo__pie config-cliente__ancho">
-              <button type="submit" class="btn btn--primary">Registrar y enviar invitación</button>
-              <p class="form-status" id="cliente-estado" role="status" aria-live="polite"></p>
-            </div>
-          </form>
-        </section>
         <p class="config-nota"><button type="button" class="link-boton" data-salir-config>Salir de la configuración</button></p>
       </section>
     </div>

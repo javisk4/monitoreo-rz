@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes | Portal Refrigeración RZ</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B2A4A">
+  <link rel="icon" type="image/png" href="assets/img/logo-rz.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="portal portal-cargando">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= ENCABEZADO DEL PORTAL ================= -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="portal.html">
+        <img class="brand__logo" src="assets/img/logo-rz.png" alt="Logo RZ" width="48" height="48">
+        <span class="brand__text">
+          <span class="brand__name">Refrigeración RZ</span>
+          <span class="brand__tag">Portal de clientes</span>
+        </span>
+      </a>
+      <nav aria-label="Portal">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div class="site-nav" id="site-nav">
+          <ul>
+            <li><a href="portal.html"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Panel</a></li>
+            <li><a href="alarmas.html"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg> Alarmas <span class="contador" data-alarmas-badge hidden></span></a></li>
+            <li><a href="bitacora.html"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Bitácora</a></li>
+            <li><a href="configuracion.html"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Configuración</a></li>
+            <li><a href="clientes.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg> Clientes</a></li>
+          </ul>
+          <div class="portal-cuenta">
+            <span class="portal-cuenta__usuario" data-usuario></span>
+            <button type="button" class="portal-salir" data-logout>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-logout"></use></svg> Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="demo-strip" data-demo-strip hidden>
+    <div class="container">
+      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>
+      <span><strong>Modo demo:</strong> datos simulados.</span>
+      <a href="portal.html#simular">Simular eventos</a>
+    </div>
+  </div>
+  <p class="aviso-file" data-aviso-file hidden>
+    El portal necesita abrirse desde un servidor: en VS Code haz clic derecho sobre portal.html y elige «Open with Live Server».
+  </p>
+
+  <main id="main" aria-busy="true">
+    <section class="portal-top">
+      <div class="container">
+        <p class="eyebrow">Administrador RZ</p>
+        <h1>Clientes</h1>
+        <p style="margin:0;max-width:42rem">Comercios registrados en el monitoreo y registro de clientes nuevos. Los equipos de cada cliente se ajustan en «Configuración».</p>
+      </div>
+    </section>
+
+    <div class="container portal-contenido">
+      <p class="config-aviso" data-solo-nube hidden>El registro de clientes solo está disponible con el portal conectado a la nube (Supabase).</p>
+
+      <section class="card config-equipo" aria-labelledby="lista-titulo" data-lista hidden>
+        <h2 id="lista-titulo">Clientes registrados</h2>
+        <ul class="clientes-lista" data-clientes></ul>
+      </section>
+
+      <!-- Registrar cliente nuevo (ficha D-005) -->
+      <section class="card config-equipo config-cliente" aria-labelledby="cliente-titulo" data-registro hidden>
+        <h2 id="cliente-titulo">Registrar cliente nuevo</h2>
+        <p class="config-equipo__sensor">Con los datos que entregó el cliente. Al registrar, le llega un correo para activar su cuenta y crear su contraseña (el enlace vence en 2 horas).</p>
+        <form class="config-cliente__form" id="form-cliente" novalidate>
+          <div class="field">
+            <label for="cli-nombre">Nombre del negocio</label>
+            <input id="cli-nombre" name="nombre" type="text" maxlength="80" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cli-tipo">Tipo de negocio <span class="opcional">(opcional)</span></label>
+            <input id="cli-tipo" name="tipo" type="text" maxlength="40" placeholder="Ej.: Carnicería, minisúper" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cli-representante">Nombre del representante</label>
+            <input id="cli-representante" name="representante" type="text" maxlength="80" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cli-telefono">Teléfono del representante</label>
+            <input id="cli-telefono" name="telefono" type="tel" inputmode="tel" maxlength="15" placeholder="8888-8888" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cli-correo">Correo (será su usuario)</label>
+            <input id="cli-correo" name="correo" type="email" inputmode="email" maxlength="120" required autocomplete="off">
+            <p class="field__ayuda" id="cli-correo-ayuda">A este correo llega la invitación. El cliente entra con el correo completo.</p>
+          </div>
+          <div class="field">
+            <label for="cli-provincia">Provincia</label>
+            <select id="cli-provincia" name="provincia" required>
+              <option value="">Elija…</option><option>San José</option><option>Cartago</option><option>Heredia</option>
+            </select>
+          </div>
+          <div class="field config-cliente__ancho">
+            <label for="cli-direccion">Dirección</label>
+            <input id="cli-direccion" name="direccion" type="text" maxlength="200" required autocomplete="off" placeholder="Cantón, distrito y señas">
+          </div>
+          <div class="config-equipo__pie config-cliente__ancho">
+            <button type="submit" class="btn btn--primary">Registrar y enviar invitación</button>
+            <p class="form-status" id="cliente-estado" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= PIE DEL PORTAL ================= -->
+  <footer class="site-footer portal-footer">
+    <div class="container">
+      <p>¿Necesitas ayuda con tu monitoreo? <a href="https://wa.me/50671738080?text=Hola%2C%20necesito%20ayuda%20con%20el%20portal%20de%20monitoreo." target="_blank" rel="noopener">WhatsApp 7173-8080</a> · <a href="mailto:contacto@refrigeracionrz.com">contacto@refrigeracionrz.com</a></p>
+      <p class="footer-bottom">© <span data-year>2026</span> Refrigeración RZ · <a href="index.html">Ir al sitio</a></p>
+    </div>
+  </footer>
+  <div class="avisos" id="avisos"></div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+  <script type="module" src="js/portal/pages/clientes.js"></script>
+</body>
+</html>

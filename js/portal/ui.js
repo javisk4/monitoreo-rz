@@ -163,7 +163,16 @@ export async function iniciarPortal() {
   }
   // En la nube, "Configuración" es solo del administrador RZ (ficha D-009)
   if (typeof datos.esAdministrador === "function" && !comercio.admin) {
-    document.querySelectorAll('a[href="configuracion.html"]').forEach((a) => (a.closest("li") || a).remove());
+    document.querySelectorAll('a[href="configuracion.html"], a[href="clientes.html"]').forEach((a) => (a.closest("li") || a).remove());
+  }
+  // El administrador tiene además la página "Clientes" (registro de clientes nuevos)
+  if (comercio.admin) {
+    document.querySelectorAll(".site-nav ul").forEach((ul) => {
+      if (ul.querySelector('a[href="clientes.html"]')) return;
+      const li = document.createElement("li");
+      li.innerHTML = '<a href="clientes.html">' + icono("user") + " Clientes</a>";
+      ul.appendChild(li);
+    });
   }
   document.querySelectorAll("[data-comercio]").forEach((el) => {
     if (!comercio.admin) {

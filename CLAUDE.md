@@ -63,7 +63,7 @@ Simulador (PC) / ESP32 ──POST rpc/ingesta──► Supabase (Postgres + RLS 
   Acepta `?token_hash=…&type=invite|recovery`, que es el formato de las plantillas de RZ. `js/main.js` redirige a esta página los enlaces viejos que llegan con `#…type=`.
 - **Correos:** las plantillas en español están en `supabase/correos/`. El usuario las pega en Supabase → Authentication → Emails → Templates. Usan entidades HTML en lugar de tildes y el logo `assets/img/logo-correo.png`.
 - **Envío:** se hace por Resend (SMTP) desde `avisos@refrigeracionrz.com`. Los enlaces vencen en 2 h.
-- **"Registrar cliente"** en `configuracion.html`:
+- **"Registrar cliente"** en `clientes.html` (`js/portal/pages/clientes.js`), página "Clientes" que solo ve el administrador (`ui.js` agrega el enlace al menú). Lista los comercios y tiene el formulario:
   - Edge Function `supabase/functions/registrar-cliente`, con Verify JWT apagado.
   - Verifica la contraseña de técnico como el usuario que llama, crea el comercio (con `representante` y `direccion`), invita al cliente y lo une con rol "dueño".
   - Los equipos del cliente nuevo todavía se agregan aparte, por SQL.
