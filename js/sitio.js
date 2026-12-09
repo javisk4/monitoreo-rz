@@ -4,6 +4,9 @@
    1. Reseñas (data/resenas.json, se edita a mano)
    2. Animación suave de los bloques al entrar en pantalla
    3. Carrusel de trabajos
+   4. Preguntas frecuentes
+   5. Cinta de marcas
+   6. Google Analytics: evento "whatsapp_click"
    ========================================================= */
 (function () {
   "use strict";
@@ -196,6 +199,64 @@
     cinta.classList.add("is-animada");
   }
 
+  /* ---------- 6. Google Analytics: evento "whatsapp_click" ----------
+     Cada vez que alguien toca un enlace a WhatsApp (wa.me o api.whatsapp.com)
+     se envía el evento con dos datos:
+       - pagina: "inicio", "hogar", "comercio"…
+       - ubicacion_boton: "menu", "principal", "banda", "cierre", "pie_redes",
+         "pie_contacto" o "flotante".
+     El evento sale con "beacon": el navegador lo entrega aunque WhatsApp ya se
+     esté abriendo. Si algún enlace abriera WhatsApp en la MISMA pestaña, se
+     espera a que Google confirme (máximo 1 s) antes de salir de la página. */
+  function nombrePagina() {
+    var archivo = location.pathname.split("/").pop().replace(/\.html$/, "");
+    return archivo === "" || archivo === "index" ? "inicio" : archivo;
+  }
+
+  function ubicacionBoton(a) {
+    if (a.dataset.waUbicacion) return a.dataset.waUbicacion;
+    if (a.classList.contains("wa-flotante")) return "flotante";
+    if (a.closest(".cab")) return "menu";
+    if (a.closest(".portada")) return "principal";
+    if (a.closest(".pie__redes")) return "pie_redes";
+    if (a.closest(".pie")) return "pie_contacto";
+    if (a.closest(".seccion--azul")) return "cierre";
+    if (a.closest(".seccion--oscura")) return "banda";
+    return "otro";
+  }
+
+  function iniciarAnalitica() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || !/wa\.me|api\.whatsapp\.com/i.test(a.href)) return;
+      if (typeof window.gtag !== "function") return;   // Analytics bloqueado: WhatsApp abre igual
+
+      var datos = {
+        pagina: nombrePagina(),
+        ubicacion_boton: ubicacionBoton(a),
+        transport_type: "beacon"
+      };
+
+      // Se abre en otra pestaña: esta página sigue viva y el evento sale solo.
+      var otraPestana = a.target === "_blank";
+      var conTeclas = e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0;
+      if (otraPestana || conTeclas) {
+        window.gtag("event", "whatsapp_click", datos);
+        return;
+      }
+
+      // Misma pestaña: primero el evento, después WhatsApp.
+      e.preventDefault();
+      var destino = a.href;
+      var listo = false;
+      function abrir() { if (!listo) { listo = true; location.href = destino; } }
+      datos.event_callback = abrir;
+      window.gtag("event", "whatsapp_click", datos);
+      setTimeout(abrir, 1000);
+    }, true);
+  }
+
+  iniciarAnalitica();
   iniciarAparece();
   iniciarCarrusel();
   iniciarPreguntas();
