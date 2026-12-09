@@ -270,6 +270,8 @@ a:hover { color: var(--azul); }
 .foto-texto--invertido .foto-inclinada img { transform: rotateY(-10deg) rotateZ(1.5deg); border-radius: 8px 28px 8px 28px; }
 .foto-inclinada--vertical { max-width: 24rem; justify-self: center; width: 100%; }
 .foto-inclinada--vertical img { aspect-ratio: 3 / 4; }
+.foto-inclinada--cuadrada { max-width: 30rem; justify-self: center; width: 100%; }
+.foto-inclinada--cuadrada img { aspect-ratio: 1 / 1; }
 .foto-texto__texto p { color: var(--gris-600); }
 .foto-texto__texto .btn { margin-top: .5rem; }
 

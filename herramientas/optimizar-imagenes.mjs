@@ -37,6 +37,7 @@ const BANCO = [
   ["fondo-trabajos", 1600, "f"],
   ["banco-congelador", 1600, "h"],
   ["banco-cocina-comercial", 1600, "h"],
+  ["foto-cuarto-frio", 1425, "h"],   // RZ, 2026-12-09: solo la parte de arriba, sin textos ni logo
   ["banco-multimetro", 1200, "v"],
   ["banco-tecnico", 1200, "v"],
   // Fotos que entregó RZ el 2026-12-08 (Pexels, carpeta "fotos" del escritorio)
@@ -44,6 +45,14 @@ const BANCO = [
   ["foto-tienda-bebidas", 1200, "h"],
   ["foto-botellas", 1200, "h"],
   ["foto-vitrina-panaderia", 1200, "h"],
+  ["foto-puerta-cuarto-frio", 941, "s"],   // RZ, 2026-12-09: técnico revisando el empaque de la puerta
+  ["foto-equipos-cocina", 930, "v"],   // RZ, 2026-12-09: equipos comerciales en una cocina
+  ["foto-refri-cocina-casa", 1125, "v"],   // RZ, 2026-12-09: refrigeradora en la cocina de una casa
+  ["foto-tarjeta-hogar", 1200, "h"],      // Inicio, tarjeta Hogar (Pexels, Radis; misma foto que foto-cocina-casa)
+  ["foto-tarjeta-comercio", 1200, "h"],   // Inicio, tarjeta Comercio (RZ, 2026-12-09)
+  ["foto-tarjeta-monitoreo", 1200, "h"],  // Inicio, tarjeta Monitoreo (RZ, 2026-12-09: computadora y celular, sin el logo grande)
+  ["foto-plan-reporte", 960, "s"],        // Comercio, foto redonda del plan preventivo (RZ, 2026-12-09)
+  ["foto-zonas-gam", 1200, "s"],          // Inicio, bloque "A domicilio" (RZ, 2026-12-09: Cartago, Heredia y San José; se muestra entera)
   ["foto-chef-vitrina", 1200, "s"],
   ["foto-refri-alacena", 1200, "v"],
   ["foto-refri-madera", 1200, "s"],
@@ -51,7 +60,7 @@ const BANCO = [
   ["foto-vinos", 1200, "h"],
   // Cambios pedidos por RZ el 2026-12-08 (comentarios.pdf)
   ["portada-equipos", 700, "p"],          // parte derecha de la portada de Facebook, sin textos
-  ["foto-domicilio-carro", 1000, "s"],    // carro de RZ (foto real), para "Atención a domicilio"
+  ["foto-domicilio-carro", 1000, "s"],    // carro de RZ con su rotulación (RZ, 2026-12-09), para "Cobertura"
   ["foto-hogar-refri", 1200, "h"],        // la refrigeradora de la cocina, sin el resto
   ["foto-manometros", 600, "h"]           // manómetros en uso (Cómo trabajamos, paso 2)
 ];
@@ -60,11 +69,19 @@ const RECORTE_CENTRO = ["fondo-como"];
 // Recortes a mano (en píxeles de la foto original): qué parte de la foto se usa
 const RECORTE_MANUAL = {
   "portada-equipos": { left: 900, top: 0, width: 740, height: 720 },
-  "foto-domicilio-carro": { left: 180, top: 330, width: 1200, height: 1200 },
+  "foto-domicilio-carro": { left: 0, top: 200, width: 1888, height: 1888 },
   "foto-hogar-refri": { left: 0, top: 720, width: 4380, height: 2920 },
   "foto-refri-alacena": { left: 1063, top: 1600, width: 2475, height: 3300 },
   "fondo-comercio": { left: 0, top: 1500, width: 2964, height: 1482 },
-  "foto-manometros": { left: 0, top: 60, width: 699, height: 466 }
+  "foto-manometros": { left: 0, top: 60, width: 699, height: 466 },
+  "foto-cuarto-frio": { left: 560, top: 0, width: 1425, height: 950 },
+  "foto-puerta-cuarto-frio": { left: 320, top: 0, width: 941, height: 941 },
+  "foto-equipos-cocina": { left: 40, top: 160, width: 930, height: 1240 },
+  "foto-refri-cocina-casa": { left: 150, top: 0, width: 1125, height: 1500 },
+  "foto-tarjeta-hogar": { left: 0, top: 900, width: 2342, height: 1561 },
+  "foto-tarjeta-comercio": { left: 0, top: 700, width: 1950, height: 1300 },
+  "foto-tarjeta-monitoreo": { left: 0, top: 470, width: 2048, height: 1365 },
+  "foto-plan-reporte": { left: 280, top: 0, width: 960, height: 960 }
 };
 // Fotos reales de RZ para el carrusel (carpeta principales/). Salen como "trabajo-<nombre>".
 const CARRUSEL = [

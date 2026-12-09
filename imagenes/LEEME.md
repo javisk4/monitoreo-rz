@@ -27,27 +27,36 @@ RZ las eligió el 2026-12-07. Vienen de Unsplash y Pexels: se pueden usar gratis
 | Archivo | Dónde se usa | Fuente |
 |---|---|---|
 | `fondo-inicio.jpeg` | Inicio, fondo de arriba (y la imagen al compartir en redes) | Foto que entregó RZ el 2026-12-07 (refrigerador de bebidas en un minisúper) |
-| `fondo-hogar.jpg` | Hogar, fondo de arriba | Pexels, Curtis Adams (entregada por RZ el 2026-12-08) |
+| `fondo-hogar.jpg` | Hogar, fondo de arriba (volteada como espejo para que la refrigeradora quede a la derecha; la original está en `fondo-hogar-original-rz.jpg`) | Imagen que entregó RZ el 2026-12-09. La anterior (Pexels, Curtis Adams) quedó como `anterior-fondo-hogar-2.jpg` |
 | `fondo-comercio.jpg` | Comercio, fondo de arriba | Pexels, Shiriru Jeen (entregada por RZ el 2026-12-08) |
 | `fondo-monitoreo.jpg` | Monitoreo, fondo de arriba | Pexels, Austen Russell (entregada por RZ el 2026-12-08) |
 | `fondo-como.jpg` | Cómo trabajamos, fondo de arriba (recorte por el centro) | Pexels, José Andrés Pacheco Cortés (entregada por RZ el 2026-12-08) |
 | `fondo-trabajos.jpg` | Trabajos y reseñas, fondo de arriba | Pexels, Funiki (entregada por RZ el 2026-12-08) |
-| `foto-refri-abierta.jpg` | Inicio, tarjeta "Hogar" | Pexels, Introspectivedsgn (2026-12-08) |
-| `foto-tienda-bebidas.jpg` | Inicio, tarjeta "Comercio" | Pexels, Aibek Skakov (2026-12-08) |
-| `foto-botellas.jpg` | Inicio, tarjeta "Monitoreo" | Pexels, Nicolás Rueda (2026-12-08) |
-| `foto-cocina-casa.jpg` | Inicio, bloque "A domicilio" | Pexels, Radis (2026-12-08) |
+| `foto-refri-abierta.jpg` | (sin usar desde el 2026-12-09) | Pexels, Introspectivedsgn (2026-12-08) |
+| `foto-tienda-bebidas.jpg` | (sin usar desde el 2026-12-09) | Pexels, Aibek Skakov (2026-12-08) |
+| `foto-botellas.jpg` | (sin usar desde el 2026-12-09) | Pexels, Nicolás Rueda (2026-12-08) |
+| `foto-cocina-casa.jpg` | (sin usar desde el 2026-12-09; la misma foto sigue en la tarjeta Hogar como `foto-tarjeta-hogar`) | Pexels, Radis (2026-12-08) |
 | `foto-chef-vitrina.jpg` | (sin usar desde los comentarios del 2026-12-08) | Pexels, Keaven (2026-12-08) |
-| `foto-refri-madera.jpg` | (sin usar; Hogar ahora usa `foto-hogar-refri`) | Pexels, Jonathan Borba (2026-12-08) |
-| `foto-vitrina-panaderia.jpg` | Comercio, foto redonda del plan preventivo | Pexels, Crono (2026-12-08) |
+| `foto-refri-madera.jpg` | (sin usar) | Pexels, Jonathan Borba (2026-12-08) |
+| `foto-vitrina-panaderia.jpg` | (sin usar) | Pexels, Crono (2026-12-08) |
 | `foto-refri-alacena.jpg` | Cómo trabajamos, paso 4 (recorte vertical que muestra la refrigeradora) | Pexels, Jonathan Borba (2026-12-08) |
 | `foto-vinos.jpg` | Monitoreo, "Para quién es" | Pexels, Valeriya (2026-12-08) |
 | `portada-facebook.png` | Imagen al compartir en redes | Portada de Facebook de RZ |
 | `portada-equipos.png` | Inicio, fondo de arriba (solo la parte derecha de la portada, sin textos) | Copia de la portada de Facebook de RZ |
-| `foto-domicilio-carro.jpg` | Inicio, foto redonda de "Cobertura" | Foto real de RZ (copia de `principales/herramientas-ordenadas`) |
-| `foto-hogar-refri.jpg` | Hogar, "Fallas más comunes" (recorte centrado en la refrigeradora) | Copia de `fondo-hogar.jpg` |
+| `foto-domicilio-carro.png` | Inicio, foto redonda de "Cobertura" | Carro de RZ con su rotulación (entregada por RZ el 2026-12-09). La anterior quedó como `anterior-foto-domicilio-carro.jpg` |
+| `foto-hogar-refri.jpg` | (sin usar; se cambió por `foto-refri-cocina-casa` el 2026-12-09) | Copia de `fondo-hogar.jpg` |
+| `foto-cuarto-frio.jpg` | (sin usar; se cambió por `foto-equipos-cocina` el 2026-12-09) | Imagen que entregó RZ el 2026-12-09 |
+| `foto-puerta-cuarto-frio.png` | (sin usar desde el 2026-12-09) | Imagen que entregó RZ el 2026-12-09 |
+| `foto-equipos-cocina.png` | Comercio, "Tu mercadería, siempre a la temperatura correcta" (recorte vertical) | Imagen que entregó RZ el 2026-12-09 |
+| `foto-refri-cocina-casa.png` | Hogar, "Fallas más comunes" (recorte vertical) | Imagen que entregó RZ el 2026-12-09 |
+| `foto-tarjeta-hogar.jpg` | Inicio, tarjeta "Hogar" | Pexels, Radis (copia de `foto-cocina-casa.jpg`) |
+| `foto-tarjeta-comercio.jpg` | Inicio, tarjeta "Comercio" (recorte sin el letrero de la derecha) | Imagen que entregó RZ el 2026-12-09 |
+| `foto-tarjeta-monitoreo.png` | Inicio, tarjeta "Monitoreo" (computadora y celular, sin el logo grande de arriba) | Imagen que entregó RZ el 2026-12-09 |
+| `foto-plan-reporte.png` | Comercio, foto redonda del plan preventivo (recorte cuadrado en la mano y el reporte) | Imagen que entregó RZ el 2026-12-09 |
+| `foto-zonas-gam.png` | Inicio, bloque "A domicilio" (se muestra entera, en marco cuadrado) | Imagen que entregó RZ el 2026-12-09 |
 | `foto-manometros.png` | Cómo trabajamos, paso 2 | Carpeta de fotos de RZ (es pequeña: 699 px) |
 | `banco-congelador.jpg` | (sin usar por ahora) | https://unsplash.com/photos/assorted-food-in-silver-commercial-refrigerator-N6zB7z7MEvk (Eduardo Soares) |
-| `banco-cocina-comercial.jpg` | Comercio, "Negocios que atendemos" | https://unsplash.com/photos/empty-commercial-kitchen-featuring-refrigerators-counter-and-exhaust-hood-QAH-y8VCBHQ (Compagnons) |
+| `banco-cocina-comercial.jpg` | (sin usar; Comercio ahora usa `foto-cuarto-frio`) | https://unsplash.com/photos/empty-commercial-kitchen-featuring-refrigerators-counter-and-exhaust-hood-QAH-y8VCBHQ (Compagnons) |
 | `banco-multimetro.jpg` | (sin usar; el paso 2 ahora usa `foto-manometros`) | https://www.pexels.com/photo/close-up-of-multimeter-and-tools-on-table-38292956/ |
 | `banco-tecnico.jpg` | Cómo trabajamos, paso 3 | https://www.pexels.com/photo/technician-performing-air-conditioning-maintenance-32588555/ |
 
