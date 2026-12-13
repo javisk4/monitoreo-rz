@@ -184,19 +184,29 @@
     });
   }
 
-  /* ---------- 5. Cinta de marcas (Inicio) ----------
-     Duplica la lista para que avance sin cortes. La copia se oculta a los
-     lectores de pantalla. Si la persona prefiere menos movimiento, queda quieta. */
+  /* ---------- 5. Cinta de marcas (Inicio y Hogar) ----------
+     Repite los logos para que avance sin cortes: cada mitad de la cinta debe
+     ser al menos tan ancha como la pantalla (si hay pocas marcas, se repiten
+     más veces). Las copias se ocultan a los lectores de pantalla. La velocidad
+     es siempre la misma (45 px por segundo). Si la persona prefiere menos
+     movimiento, queda quieta. */
   function iniciarMarcas() {
     var cinta = document.querySelector(".marcas__cinta");
     if (!cinta || reducir.matches) return;
-    Array.prototype.slice.call(cinta.children).forEach(function (li) {
-      var copia = li.cloneNode(true);
-      copia.setAttribute("aria-hidden", "true");
-      copia.querySelectorAll("img").forEach(function (img) { img.alt = ""; });
-      cinta.appendChild(copia);
-    });
+    var originales = Array.prototype.slice.call(cinta.children);
     cinta.classList.add("is-animada");
+    var ancho = cinta.scrollWidth;                       // ancho de una vuelta de logos
+    var pantalla = cinta.parentElement.clientWidth;
+    var veces = ancho > 0 ? Math.max(1, Math.ceil(pantalla / ancho)) : 1;
+    for (var i = 1; i < veces * 2; i++) {
+      originales.forEach(function (li) {
+        var copia = li.cloneNode(true);
+        copia.setAttribute("aria-hidden", "true");
+        copia.querySelectorAll("img").forEach(function (img) { img.alt = ""; });
+        cinta.appendChild(copia);
+      });
+    }
+    if (ancho > 0) cinta.style.animationDuration = Math.round(ancho * veces / 45) + "s";
   }
 
   /* ---------- 6. Google Analytics: evento "whatsapp_click" ----------
