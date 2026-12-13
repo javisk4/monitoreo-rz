@@ -73,7 +73,7 @@ const RECORTE_MANUAL = {
   "foto-hogar-refri": { left: 0, top: 720, width: 4380, height: 2920 },
   "foto-refri-alacena": { left: 1063, top: 1600, width: 2475, height: 3300 },
   "fondo-comercio": { left: 0, top: 1500, width: 2964, height: 1482 },
-  "foto-manometros": { left: 0, top: 60, width: 699, height: 466 },
+  "foto-manometros": { left: 0, top: 120, width: 1000, height: 667 },   // RZ, 2026-12-13: manómetro digital en un compresor
   "foto-cuarto-frio": { left: 560, top: 0, width: 1425, height: 950 },
   "foto-puerta-cuarto-frio": { left: 320, top: 0, width: 941, height: 941 },
   "foto-equipos-cocina": { left: 40, top: 160, width: 930, height: 1240 },
