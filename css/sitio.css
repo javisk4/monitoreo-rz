@@ -217,6 +217,11 @@ a:hover { color: var(--azul); }
 .marcas__ventana:hover .marcas__cinta.is-animada { animation-play-state: paused; }
 .marcas__ventana:has(.is-animada) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marcas--sin-titulo { background: transparent; border-bottom: 0; padding-block: 2.5rem 0; }   /* Hogar: cinta dentro de la sección gris, bajo las tarjetas */
+/* Hogar en el celular: la cinta sube y queda justo debajo de la portada */
+@media (max-width: 47.99em) {
+  .seccion--marcas { display: flex; flex-direction: column; padding-top: 1.25rem; }
+  .seccion--marcas .marcas--sin-titulo { order: -1; padding-block: 0 2rem; }
+}
 @keyframes marcas-avanza { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Franja de datos bajo la portada del Inicio */
