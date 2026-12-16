@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1b2a4a">
+  <title>Agenda RZ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono-192.png">
+  <link rel="stylesheet" href="agenda.css">
+</head>
+<body>
+  <header>
+    <h1>Agenda <span>RZ</span></h1>
+    <p id="fecha-hoy"></p>
+  </header>
+
+  <div id="aviso-respaldo" class="aviso" hidden>
+    <span id="texto-respaldo"></span>
+    <button type="button" data-accion="respaldar">Respaldar</button>
+  </div>
+
+  <main id="vista"></main>
+
+  <button type="button" id="nuevo" data-accion="nueva" aria-label="Agregar">+</button>
+
+  <nav>
+    <button type="button" data-vista="hoy">Hoy</button>
+    <button type="button" data-vista="calendario">Calendario</button>
+    <button type="button" data-vista="clientes">Clientes</button>
+    <button type="button" data-vista="respaldo">Respaldo</button>
+  </nav>
+
+  <dialog id="dialogo">
+    <form id="formulario" method="dialog">
+      <h2 id="titulo-form"></h2>
+
+      <label>Qué es
+        <select name="tipo"></select>
+      </label>
+
+      <fieldset id="campos-cliente">
+        <label>Cliente
+          <input name="cliente" list="lista-clientes" autocomplete="off">
+        </label>
+        <datalist id="lista-clientes"></datalist>
+        <label>Teléfono
+          <input name="telefono" type="tel" inputmode="tel">
+        </label>
+        <label>Dirección o señas
+          <input name="lugar">
+        </label>
+        <label>Enlace del mapa (opcional)
+          <input name="mapa" type="url" placeholder="Pegar la ubicación que mandó el cliente">
+        </label>
+      </fieldset>
+
+      <fieldset id="campos-equipo">
+        <label>Equipo
+          <select name="equipo"></select>
+        </label>
+        <label>Falla que reporta
+          <select name="sintoma"></select>
+        </label>
+      </fieldset>
+
+      <label id="campo-titulo">Qué hay que hacer
+        <input name="titulo">
+      </label>
+
+      <div class="dos">
+        <label>Fecha
+          <input name="fecha" type="date">
+        </label>
+        <label>Hora
+          <select name="hora"></select>
+        </label>
+      </div>
+      <p class="nota">Si no tiene día todavía, deja la fecha vacía.</p>
+
+      <label>Notas
+        <textarea name="notas" rows="3"></textarea>
+      </label>
+
+      <div class="botones">
+        <button type="button" data-accion="cerrar">Cancelar</button>
+        <button type="submit" class="principal">Guardar</button>
+      </div>
+      <button type="button" id="borrar" class="peligro" data-accion="borrar">Borrar</button>
+    </form>
+  </dialog>
+
+  <input type="file" id="archivo" accept=".txt,.json,text/plain,application/json" hidden>
+
+  <script src="agenda.js"></script>
+</body>
+</html>

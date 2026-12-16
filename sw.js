@@ -8,7 +8,7 @@
    Al cambiar archivos del portal, suba VERSION para renovar la copia.
    También recibe los AVISOS (push) aunque la app esté cerrada.
    ========================================================= */
-const VERSION = "rz-v16";
+const VERSION = "rz-v17";
 const BASICOS = ["portal.html", "login.html", "sin-conexion.html", "css/styles.css", "css/portal.css",
   "js/main.js", "assets/img/logo-rz.png", "assets/img/icono-192.png"];
 
@@ -18,7 +18,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((claves) => Promise.all(claves.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    .then((claves) => Promise.all(claves.filter((k) => k.startsWith("rz-") && k !== VERSION).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
