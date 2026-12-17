@@ -49,7 +49,7 @@ const BANCO = [
   ["foto-equipos-cocina", 930, "v"],   // RZ, 2026-12-09: equipos comerciales en una cocina
   ["foto-refri-cocina-casa", 1125, "v"],   // RZ, 2026-12-09: refrigeradora en la cocina de una casa
   ["foto-tarjeta-hogar", 1200, "h"],      // Inicio, tarjeta Hogar (Pexels, Radis; misma foto que foto-cocina-casa)
-  ["foto-tarjeta-comercio", 1200, "h"],   // Inicio, tarjeta Comercio (RZ, 2026-12-09)
+  ["foto-tarjeta-comercio", 1200, "h"],   // Inicio, tarjeta Comercio (RZ, 2026-12: exhibidor de 3 puertas)
   ["foto-tarjeta-monitoreo", 1200, "h"],  // Inicio, tarjeta Monitoreo (RZ, 2026-12-09: computadora y celular, sin el logo grande)
   ["foto-plan-reporte", 960, "s"],        // Comercio, foto redonda del plan preventivo (RZ, 2026-12-09)
   ["foto-zonas-gam", 1200, "s"],          // Inicio, bloque "A domicilio" (RZ, 2026-12-09: Cartago, Heredia y San José; se muestra entera)
@@ -79,7 +79,7 @@ const RECORTE_MANUAL = {
   "foto-equipos-cocina": { left: 40, top: 160, width: 930, height: 1240 },
   "foto-refri-cocina-casa": { left: 150, top: 0, width: 1125, height: 1500 },
   "foto-tarjeta-hogar": { left: 0, top: 900, width: 2342, height: 1561 },
-  "foto-tarjeta-comercio": { left: 0, top: 700, width: 1950, height: 1300 },
+  "foto-tarjeta-comercio": { left: 0, top: 370, width: 1200, height: 800 },   // RZ, 2026-12: exhibidor de 3 puertas con verduras
   "foto-tarjeta-monitoreo": { left: 0, top: 470, width: 2048, height: 1365 },
   "foto-plan-reporte": { left: 280, top: 0, width: 960, height: 960 }
 };

@@ -50,7 +50,7 @@ RZ las eligió el 2026-12-07. Vienen de Unsplash y Pexels: se pueden usar gratis
 | `foto-equipos-cocina.png` | Comercio, "Tu mercadería, siempre a la temperatura correcta" (recorte vertical) | Imagen que entregó RZ el 2026-12-09 |
 | `foto-refri-cocina-casa.png` | Hogar, "Fallas más comunes" (recorte vertical) | Imagen que entregó RZ el 2026-12-09 |
 | `foto-tarjeta-hogar.jpg` | Inicio, tarjeta "Hogar" | Pexels, Radis (copia de `foto-cocina-casa.jpg`) |
-| `foto-tarjeta-comercio.jpg` | Inicio, tarjeta "Comercio" (recorte sin el letrero de la derecha) | Imagen que entregó RZ el 2026-12-09 |
+| `foto-tarjeta-comercio.png` | Inicio, tarjeta "Comercio" (exhibidor de 3 puertas, recorte horizontal) | Imagen que entregó RZ en diciembre de 2026 |
 | `foto-tarjeta-monitoreo.png` | Inicio, tarjeta "Monitoreo" (computadora y celular, sin el logo grande de arriba) | Imagen que entregó RZ el 2026-12-09 |
 | `foto-plan-reporte.png` | Comercio, foto redonda del plan preventivo (recorte cuadrado en la mano y el reporte) | Imagen que entregó RZ el 2026-12-09 |
 | `foto-zonas-gam.png` | Inicio, bloque "A domicilio" (se muestra entera, en marco cuadrado) | Imagen que entregó RZ el 2026-12-09 |
@@ -91,6 +91,7 @@ Se muestran en la cinta "Marcas que atendemos" del Inicio, en gris. Son PNG de 1
 - LG, Samsung, Frigidaire, Whirlpool y GE: Wikimedia Commons.
 - Kolpak: sitio oficial de Kolpak (el logo es blanco; la página lo oscurece).
 - Telstar: logo que entregó RZ el 2026-12-08 (imagen pequeña, sin fondo).
+- Oster y U-Star: logos que entregó RZ en diciembre de 2026 (se les quitó el fondo; las letras blancas de U-Star se oscurecieron para verse sobre fondo claro).
 - Atlas: logo que entregó RZ el 2026-12-08 (letras blancas pasadas a fondo transparente).
 - Criotec: logo que entregó RZ el 2026-12-08 (fondo blanco quitado).
 - Fogel: logo que entregó RZ el 2026-12-08 (partes blancas pasadas a fondo transparente).

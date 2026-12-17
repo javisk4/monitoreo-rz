@@ -23,7 +23,7 @@ RZ quiere un sitio pensado para quien llega desde Google Maps en el teléfono co
 4. **Colores:** se mantienen los originales de RZ, azul marino `#1B2A4A` y ámbar `#F2A900`. El documento proponía `#0F2340` y `#F2A63A`, pero el usuario decidió dejar los de siempre.
 5. **Letra:** solo Inter, también en el portal.
 6. **Correo del sitio:** `contacto@refrigeracionrz.com`.
-7. **WhatsApp:** cada botón abre wa.me/50671738080 con un mensaje según la página: general, de comercio o de monitoreo.
+7. **WhatsApp:** cada botón abre wa.me/50671738080 sin mensaje escrito, para que el cliente use sus propias palabras (cambio de RZ, 2026-12; antes llevaba un mensaje según la página).
 8. **Visita de diagnóstico:** ₡10.000 + IVA, y no se cobra si se hace la reparación. Es el único precio que aparece.
 9. **Reseñas:** se toman de `data/resenas.json`, que se edita a mano. Solo reseñas reales y con el texto tal cual.
 10. **Fotos:**
